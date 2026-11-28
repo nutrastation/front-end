@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+:root {
+  --ns-green: #1E7D4F;
+  --ns-green-hover: #17603D;
+  --ns-green-50: #EFF9F4;
+  --ns-green-100: #DAF0E5;
+  --ns-green-200: #CFE6D6;
+  --ns-hero-center: #F4FCF7;
+  --ns-hero-edge: #C9E9D6;
+  --ns-ink: #1D1E17;
+  --ns-muted: #5C5C5C;
+  --ns-muted-2: rgba(29, 30, 23, 0.72);
+  --ns-line: #DFDFDF;
+  --ns-surface: #FFFFFF;
+  --ns-section-soft: #FBFBFB;
+  --ns-star: #F2A900;
+  --ns-whatsapp: #25D366;
+
+  --ns-radius-card: 30px;
+  --ns-radius-panel: 20px;
+  --ns-radius-input: 12px;
+  --ns-radius-pill: 999px;
+}
+
+@theme {
+  --color-ns-green: #1E7D4F;
+  --color-ns-green-hover: #17603D;
+  --color-ns-green-50: #EFF9F4;
+  --color-ns-green-100: #DAF0E5;
+  --color-ns-green-200: #CFE6D6;
+  --color-ns-hero-center: #F4FCF7;
+  --color-ns-hero-edge: #C9E9D6;
+  --color-ns-ink: #1D1E17;
+  --color-ns-muted: #5C5C5C;
+  --color-ns-muted-2: rgba(29, 30, 23, 0.72);
+  --color-ns-line: #DFDFDF;
+  --color-ns-surface: #FFFFFF;
+  --color-ns-section-soft: #FBFBFB;
+  --color-ns-star: #F2A900;
+  --color-ns-whatsapp: #25D366;
+
+  --font-sans: var(--font-figtree), system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--ns-surface);
+  color: var(--ns-ink);
+  font-family: var(--font-figtree), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings specification (§3.2): Weight 900, -0.015em letter-spacing, line-height 1.2, balance */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Container specification (§3.3): 1320px max, 40px padding (18px < 640px) */
+.ns-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+@media (min-width: 640px) {
+  .ns-container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+/* Card outlines (§3.3): 1.5px solid --ns-line and 30px radius */
+.ns-card {
+  border: 1.5px solid var(--ns-line);
+  border-radius: var(--ns-radius-card);
+  background-color: var(--ns-surface);
+}
+
+.ns-card-interactive {
+  border: 1.5px solid var(--ns-line);
+  border-radius: var(--ns-radius-card);
+  background-color: var(--ns-surface);
+  transition: all 0.25s ease;
+}
+
+.ns-card-interactive:hover {
+  box-shadow: 0 10px 30px rgba(29, 30, 23, 0.08);
+}
+
+/* Button styles (§4) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--ns-green);
+  color: #FFFFFF;
+  border: 1.5px solid var(--ns-green);
+  border-radius: var(--ns-radius-pill);
+  min-height: 50px;
+  padding: 0 30px;
+  font-size: 17px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--ns-green-hover);
+  border-color: var(--ns-green-hover);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #FFFFFF;
+  color: var(--ns-ink);
+  border: 1.5px solid var(--ns-green);
+  border-radius: var(--ns-radius-pill);
+  min-height: 50px;
+  padding: 0 30px;
+  font-size: 17px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--ns-green);
+  color: #FFFFFF;
+}
+
+/* Slider chevron arrow buttons (§4) */
+.slider-arrow-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--ns-green);
+  color: var(--ns-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.slider-arrow-btn:hover {
+  background-color: var(--ns-green);
+  color: #FFFFFF;
+}
+
+/* Respect prefers-reduced-motion (§10) */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

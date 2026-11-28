@@ -1,0 +1,313 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import { useEffect } from 'react';
+import { X, Trash2, ArrowRight, ShoppingBag, Sparkles, Truck } from 'lucide-react';
+import { useCartStore } from '@/lib/cart-store';
+import { formatPKR } from '@/lib/format';
+import { QtyStepper } from './QtyStepper';
+import { FREE_DELIVERY_THRESHOLD } from '@/lib/pricing';
+import { PRODUCTS } from '@/lib/seed-data';
+
+export function CartDrawer() {
+  const {
+    items,
+    isOpen,
+    closeCart,
+    updateQty,
+    removeItem,
+    getTotals,
+    addItem,
+  } = useCartStore();
+
+  const totals = getTotals();
+  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923000000000';
+
+  // Prevent background scrolling when drawer is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  // Single products units for buy 4 get 1 calculation
+  const singleUnitsNeeded = 5 - (totals.qualifyingUnitsCount % 5);
+  const isBuy4Get1Unlocked = totals.freeUnitsCount > 0;
+
+  // Calculate free delivery progress percentage (0 - 100%)
+  const deliveryProgress = Math.min(
+    100,
+    Math.round((totals.afterDiscount / FREE_DELIVERY_THRESHOLD) * 100)
+  );
+
+  // Suggested upsell item: Earth Glow or Turmeric powder
+  const upsellProduct = PRODUCTS.find(
+    (p) => !items.some((i) => i.id === p.id)
+  ) || PRODUCTS[1];
+
+  // WhatsApp order message prefilled
+  const waMessageLines = items.map(
+    (i) => `• ${i.name} (${i.variantLabel}) x ${i.qty} = ${formatPKR(i.unitPrice * i.qty)}`
+  );
+  const waMessage = `Hi NutraStation! I would like to place an order via Cash on Delivery:\n\n${waMessageLines.join(
+    '\n'
+  )}\n\nSubtotal: ${formatPKR(totals.subtotal)}${
+    totals.buy4get1Discount > 0
+      ? `\nBuy 4 Get 1 Free Discount: -${formatPKR(totals.buy4get1Discount)}`
+      : ''
+  }\nShipping: ${
+    totals.shipping === 0 ? 'FREE' : formatPKR(totals.shipping)
+  }\nTotal: ${formatPKR(totals.total)}`;
+
+  return (
+    <div className="fixed inset-0 z-50 overflow-hidden">
+      {/* Backdrop */}
+      <div
+        className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
+        onClick={closeCart}
+      />
+
+      <div className="fixed inset-y-0 right-0 flex max-w-full">
+        <div className="w-screen max-w-[440px] bg-white shadow-2xl flex flex-col justify-between sm:rounded-l-[24px] z-10 animate-in slide-in-from-right duration-250">
+          {/* Header */}
+          <div className="px-6 py-5 border-b border-[var(--ns-line)] flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <ShoppingBag className="w-5 h-5 text-[var(--ns-green)]" />
+              <h2 className="text-[20px] font-black text-[var(--ns-ink)]">
+                Your cart ({totals.itemsCount})
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={closeCart}
+              className="p-2 -mr-2 text-[var(--ns-ink)] hover:text-[var(--ns-green)] rounded-full hover:bg-[var(--ns-green-50)] transition-colors"
+              aria-label="Close cart"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Drawer Body */}
+          <div className="flex-1 overflow-y-auto px-6 py-4 flex flex-col gap-5">
+            {/* 1. Free Delivery Progress Bar */}
+            <div className="bg-[var(--ns-green-50)] border border-[var(--ns-green-100)] rounded-[16px] p-3.5">
+              <div className="flex items-center gap-2 text-[13.5px] font-semibold text-[var(--ns-green)] mb-2">
+                <Truck className="w-4 h-4 shrink-0" />
+                <span>
+                  {totals.freeDeliveryUnlocked
+                    ? 'You have unlocked free delivery!'
+                    : `You are ${formatPKR(
+                        totals.amountAwayFromFreeDelivery
+                      )} away from free delivery`}
+                </span>
+              </div>
+              <div className="w-full h-[6px] bg-[#DAF0E5] rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-[var(--ns-green)] transition-all duration-300"
+                  style={{ width: `${deliveryProgress}%` }}
+                />
+              </div>
+            </div>
+
+            {/* 2. Buy 4 Get 1 Free Nudge */}
+            <div className="flex items-center gap-2 text-[13px] px-3 py-2 rounded-[12px] bg-[var(--ns-green-50)] text-[var(--ns-green)] border border-[var(--ns-green-100)]">
+              <Sparkles className="w-4 h-4 shrink-0" />
+              <span>
+                {isBuy4Get1Unlocked
+                  ? `Your free item is applied! (${totals.freeUnitsCount} free item${
+                      totals.freeUnitsCount > 1 ? 's' : ''
+                    })`
+                  : `Add ${singleUnitsNeeded} more single product${
+                      singleUnitsNeeded > 1 ? 's' : ''
+                    } and the lowest-priced one is free.`}
+              </span>
+            </div>
+
+            {/* 3. Items List */}
+            {items.length === 0 ? (
+              <div className="py-12 text-center flex flex-col items-center justify-center gap-3">
+                <ShoppingBag className="w-12 h-12 text-[var(--ns-muted)] stroke-1" />
+                <p className="text-[16px] font-semibold text-[var(--ns-ink)]">
+                  Your cart is empty
+                </p>
+                <p className="text-[14px] text-[var(--ns-muted)] max-w-[240px]">
+                  Explore our natural face masks and superfoods to begin.
+                </p>
+                <button
+                  type="button"
+                  onClick={closeCart}
+                  className="mt-2 btn-primary !min-h-[44px] !px-6 text-[15px]"
+                >
+                  Start shopping
+                </button>
+              </div>
+            ) : (
+              <div className="flex flex-col divide-y divide-[var(--ns-line)]">
+                {items.map((item) => (
+                  <div key={item.variantId} className="py-4 flex gap-3.5 items-center">
+                    {/* Thumbnail (84px square on white) */}
+                    <div className="relative w-[84px] h-[84px] rounded-[14px] bg-white border border-[var(--ns-line)] overflow-hidden shrink-0">
+                      <Image
+                        src={item.imageUrl}
+                        alt={item.name}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+
+                    {/* Details */}
+                    <div className="flex-1 min-w-0 flex flex-col gap-1">
+                      <div className="flex items-start justify-between gap-1">
+                        <Link
+                          href={`/products/${item.slug}`}
+                          onClick={closeCart}
+                          className="text-[15px] font-bold text-[var(--ns-ink)] hover:text-[var(--ns-green)] truncate transition-colors"
+                        >
+                          {item.name}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => removeItem(item.variantId)}
+                          className="text-[var(--ns-muted)] hover:text-red-600 transition-colors p-1"
+                          aria-label={`Remove ${item.name}`}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+
+                      <p className="text-[13px] text-[var(--ns-muted-2)]">
+                        {item.variantLabel} · {formatPKR(item.unitPrice)}
+                      </p>
+
+                      <div className="flex items-center justify-between mt-1">
+                        <QtyStepper
+                          size="sm"
+                          qty={item.qty}
+                          onIncrease={() => updateQty(item.variantId, item.qty + 1)}
+                          onDecrease={() => updateQty(item.variantId, item.qty - 1)}
+                        />
+                        <span className="text-[15px] font-semibold text-[var(--ns-ink)]">
+                          {formatPKR(item.unitPrice * item.qty)}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* 4. Pairs Well With (Upsell row) */}
+            {items.length > 0 && upsellProduct && (
+              <div className="border border-[var(--ns-line)] rounded-[20px] p-3.5 bg-white flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="relative w-[50px] h-[50px] rounded-[10px] overflow-hidden bg-white border border-[var(--ns-line)] shrink-0">
+                    <Image
+                      src={upsellProduct.imageUrl}
+                      alt={upsellProduct.name}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div>
+                    <p className="text-[12px] font-semibold text-[var(--ns-green)]">
+                      Pairs well with
+                    </p>
+                    <p className="text-[14px] font-bold text-[var(--ns-ink)] truncate max-w-[170px]">
+                      {upsellProduct.name}
+                    </p>
+                    <p className="text-[13px] text-[var(--ns-muted)]">
+                      {formatPKR(upsellProduct.variants[0].price)}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const variant = upsellProduct.variants[0];
+                    addItem({
+                      id: upsellProduct.id,
+                      slug: upsellProduct.slug,
+                      name: upsellProduct.name,
+                      subtitle: upsellProduct.subtitle,
+                      variantId: variant.id,
+                      variantLabel: variant.label,
+                      unitPrice: variant.price,
+                      imageUrl: upsellProduct.imageUrl,
+                      isCombo: upsellProduct.isCombo,
+                    });
+                  }}
+                  className="px-4 py-1.5 rounded-full border-[1.5px] border-[var(--ns-green)] text-[13px] font-semibold text-[var(--ns-green)] hover:bg-[var(--ns-green)] hover:text-white transition-colors"
+                >
+                  Add
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Footer */}
+          {items.length > 0 && (
+            <div className="p-6 border-t border-[var(--ns-line)] bg-white flex flex-col gap-3">
+              {/* Subtotal */}
+              <div className="flex items-center justify-between text-[14px]">
+                <span className="text-[var(--ns-muted)]">Subtotal</span>
+                <span className="font-semibold text-[var(--ns-ink)]">
+                  {formatPKR(totals.subtotal)}
+                </span>
+              </div>
+
+              {/* Discount row if applicable */}
+              {totals.buy4get1Discount > 0 && (
+                <div className="flex items-center justify-between text-[14px] text-[var(--ns-green)]">
+                  <span>Buy 4, Get 1 Free</span>
+                  <span className="font-semibold">
+                    -{formatPKR(totals.buy4get1Discount)}
+                  </span>
+                </div>
+              )}
+
+              {/* Total */}
+              <div className="flex items-center justify-between text-[17px] font-bold border-t border-[var(--ns-line)] pt-2.5">
+                <span>Estimated total</span>
+                <span className="text-[20px] font-black text-[var(--ns-ink)]">
+                  {formatPKR(totals.afterDiscount)}
+                </span>
+              </div>
+
+              <p className="text-[12.5px] text-[var(--ns-muted)] leading-tight">
+                Delivery calculated at checkout. Cash on Delivery available across Pakistan.
+              </p>
+
+              {/* Primary Checkout Button */}
+              <Link
+                href="/checkout"
+                onClick={closeCart}
+                className="w-full btn-primary !min-h-[52px] text-[16px] font-semibold"
+              >
+                <span>Check out · {formatPKR(totals.afterDiscount)}</span>
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+
+              {/* WhatsApp Alternative */}
+              <a
+                href={`https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-center text-[13.5px] font-medium text-[var(--ns-green)] hover:underline pt-1"
+              >
+                Order on WhatsApp instead
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
