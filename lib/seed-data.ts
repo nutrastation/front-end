@@ -60,10 +60,12 @@ export interface HeroSlide {
 
 export interface UGCReel {
   id: string;
-  handle: string;
-  caption: string;
-  productSlug: string;
-  posterUrl: string;
+  instagramUrl: string;
+  reelId: string;
+  handle?: string;
+  caption?: string;
+  productSlug?: string;
+  posterUrl?: string;
   videoUrl?: string;
 }
 
@@ -579,30 +581,52 @@ export const BENEFIT_PILLS = [
 export const UGC_REELS: UGCReel[] = [
   {
     id: 'reel-1',
-    handle: '@ayeshaskincare',
-    caption: 'My Sunday ubtan ritual with @nutrastation Dust Glow ✨',
-    productSlug: 'dust-glow',
-    posterUrl: '/products/dust.jpg',
+    instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/Db5cwjcNeAZ/',
+    reelId: 'Db5cwjcNeAZ',
   },
   {
     id: 'reel-2',
-    handle: '@dr.wellness_pk',
-    caption: 'Why organic turmeric in golden milk beats regular supplements',
-    productSlug: 'turmeric-powder',
-    posterUrl: '/products/turmeric.jpg',
+    instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DbVd1idNlGG/',
+    reelId: 'DbVd1idNlGG',
   },
   {
     id: 'reel-3',
-    handle: '@glowwithfatima',
-    caption: 'Multani Mitti without overdrying! Here is how I mix Earth Glow',
-    productSlug: 'earth-glow',
-    posterUrl: '/products/earth.jpg',
+    instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DbOkXfNNN9N/',
+    reelId: 'DbOkXfNNN9N',
   },
   {
     id: 'reel-4',
-    handle: '@raworganicpk',
-    caption: 'Unboxing 5 Shades of Glow combo box — the perfect skincare gift',
-    productSlug: '5-shades-of-glow',
-    posterUrl: '/products/5-shades-of-glow.jpg',
+    instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DbEFPFySKFY/',
+    reelId: 'DbEFPFySKFY',
+  },
+  {
+    id: 'reel-5',
+    instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DayZlBUN2vB/',
+    reelId: 'DayZlBUN2vB',
+  },
+  {
+    id: 'reel-6',
+    instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/Daf0s4gS5m8/',
+    reelId: 'Daf0s4gS5m8',
+  },
+  {
+    id: 'reel-7',
+    instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DaC4nN4tSWe/',
+    reelId: 'DaC4nN4tSWe',
+  },
+  {
+    id: 'reel-8',
+    instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DZ2pWqYtWel/',
+    reelId: 'DZ2pWqYtWel',
+  },
+  {
+    id: 'reel-9',
+    instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DZ0wQQDt_0P/',
+    reelId: 'DZ0wQQDt_0P',
+  },
+  {
+    id: 'reel-10',
+    instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DZxoGEcyqNl/',
+    reelId: 'DZxoGEcyqNl',
   },
 ];

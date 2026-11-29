@@ -49,8 +49,8 @@ export function ReviewsSection() {
                   ))}
                 </div>
 
-                {/* Quote (18px/900) */}
-                <p className="text-[18px] font-black text-[var(--ns-ink)] leading-snug">
+                {/* Quote (Regular weight) */}
+                <p className="text-[16px] sm:text-[17px] font-normal text-[var(--ns-ink)] leading-relaxed">
                   &ldquo;{review.body}&rdquo;
                 </p>
               </div>

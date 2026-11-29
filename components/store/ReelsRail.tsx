@@ -1,203 +1,92 @@
 'use client';
 
-import { useState, useRef } from 'react';
-import Image from 'next/image';
-import { Play, X, ShoppingBag } from 'lucide-react';
-import { UGC_REELS, UGCReel, PRODUCTS } from '@/lib/seed-data';
-import { useCartStore } from '@/lib/cart-store';
-import { formatPKR } from '@/lib/format';
+import { useRef } from 'react';
+import { UGC_REELS } from '@/lib/seed-data';
 
 export function ReelsRail() {
-  const [activeReel, setActiveReel] = useState<UGCReel | null>(null);
   const railRef = useRef<HTMLDivElement>(null);
-  const { addItem } = useCartStore();
 
   const handleScroll = (direction: 'left' | 'right') => {
     if (!railRef.current) return;
-    const scrollAmount = direction === 'left' ? -320 : 320;
+    const scrollAmount = direction === 'left' ? -340 : 340;
     railRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-  };
-
-  const getReelProduct = (slug: string) => {
-    return PRODUCTS.find((p) => p.slug === slug) || PRODUCTS[0];
   };
 
   return (
     <section className="py-20 bg-[var(--ns-green-50)] border-y border-[var(--ns-green-100)]">
       <div className="ns-container">
-        {/* Header (§5.1) */}
+        {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <h2 className="text-[clamp(28px,2.6vw,38px)] font-black text-[var(--ns-ink)]">
               Real routines, real glow
             </h2>
             <p className="text-[17px] text-[var(--ns-muted)] mt-1">
-              Tag @nutrastation on Instagram or TikTok to be featured.
+              Watch authentic skincare and wellness rituals from @nutrastation.co on Instagram.
             </p>
           </div>
 
-          {/* Navigation Arrows (§4: 60px circle) */}
-          <div className="hidden sm:flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => handleScroll('left')}
-              className="slider-arrow-btn !w-[50px] !h-[50px]"
-              aria-label="Scroll reels left"
+          {/* Action Links & Navigation Arrows */}
+          <div className="flex items-center gap-3">
+            <a
+              href="https://www.instagram.com/nutrastation.co/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary !min-h-[46px] !px-4 text-[14px] flex items-center gap-2"
             >
-              <svg width="10" height="16" viewBox="0 0 11 18" fill="none">
-                <path d="M10 17L2 9.4L10 1.8" stroke="currentColor" strokeWidth="2.5" />
+              <svg className="w-4 h-4 text-[var(--ns-green)] fill-current" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
               </svg>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleScroll('right')}
-              className="slider-arrow-btn !w-[50px] !h-[50px]"
-              aria-label="Scroll reels right"
-            >
-              <svg width="10" height="16" viewBox="0 0 11 18" fill="none">
-                <path d="M1 17L9 9.4L1 1.8" stroke="currentColor" strokeWidth="2.5" />
-              </svg>
-            </button>
+              <span>@nutrastation.co</span>
+            </a>
+
+            <div className="hidden sm:flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleScroll('left')}
+                className="slider-arrow-btn !w-[46px] !h-[46px]"
+                aria-label="Scroll reels left"
+              >
+                <svg width="10" height="16" viewBox="0 0 11 18" fill="none">
+                  <path d="M10 17L2 9.4L10 1.8" stroke="currentColor" strokeWidth="2.5" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleScroll('right')}
+                className="slider-arrow-btn !w-[46px] !h-[46px]"
+                aria-label="Scroll reels right"
+              >
+                <svg width="10" height="16" viewBox="0 0 11 18" fill="none">
+                  <path d="M1 17L9 9.4L1 1.8" stroke="currentColor" strokeWidth="2.5" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Horizontal Snap Rail of 9:16 cards (§5.1) */}
+        {/* Horizontal Snap Rail of 10 Embedded Instagram Reels (NO text overlay) */}
         <div
           ref={railRef}
           className="flex items-center gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-none"
         >
-          {UGC_REELS.map((reel) => {
-            const product = getReelProduct(reel.productSlug);
-
-            return (
-              <div
-                key={reel.id}
-                onClick={() => setActiveReel(reel)}
-                className="group relative w-[240px] sm:w-[280px] aspect-[9/16] shrink-0 ns-card overflow-hidden cursor-pointer snap-start transition-transform hover:-translate-y-1 shadow-sm"
-              >
-                {/* Poster image */}
-                <Image
-                  src={reel.posterUrl}
-                  alt={reel.caption}
-                  fill
-                  className="object-cover group-hover:scale-104 transition-transform duration-500"
-                />
-
-                {/* Dark gradient for text visibility */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-                {/* Product chip top-left */}
-                <div className="absolute top-4 left-4 z-10">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[12px] font-bold text-[var(--ns-ink)] shadow-xs">
-                    {product.name}
-                  </span>
-                </div>
-
-                {/* Play Button Centre */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-full bg-white/90 group-hover:bg-[var(--ns-green)] text-[var(--ns-green)] group-hover:text-white flex items-center justify-center transition-all shadow-md group-hover:scale-110">
-                    <Play className="w-6 h-6 fill-current stroke-none ml-1" />
-                  </div>
-                </div>
-
-                {/* Handle + Caption Bottom */}
-                <div className="absolute bottom-4 inset-x-4 z-10 text-white">
-                  <p className="text-[14px] font-bold">{reel.handle}</p>
-                  <p className="text-[12.5px] opacity-90 line-clamp-2 mt-0.5">
-                    {reel.caption}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+          {UGC_REELS.map((reel, index) => (
+            <div
+              key={reel.id}
+              className="relative w-[300px] sm:w-[328px] h-[520px] sm:h-[560px] shrink-0 rounded-[24px] border border-[var(--ns-line)] bg-white overflow-hidden snap-start shadow-xs flex items-center justify-center"
+            >
+              <iframe
+                src={`https://www.instagram.com/reel/${reel.reelId}/embed/`}
+                className="w-full h-full border-0"
+                scrolling="no"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                title={`NutraStation Instagram Reel ${index + 1}`}
+                loading="lazy"
+              />
+            </div>
+          ))}
         </div>
       </div>
-
-      {/* Reel Modal Player */}
-      {activeReel && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
-          <div className="relative w-full max-w-[420px] aspect-[9/16] bg-black rounded-[30px] overflow-hidden shadow-2xl flex flex-col justify-between">
-            {/* Close button */}
-            <button
-              type="button"
-              onClick={() => setActiveReel(null)}
-              className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/80 transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            {/* Poster / Video display */}
-            <div className="relative w-full h-full">
-              <Image
-                src={activeReel.posterUrl}
-                alt={activeReel.caption}
-                fill
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/30" />
-            </div>
-
-            {/* Overlay Info & Mini Product Row */}
-            <div className="absolute bottom-0 inset-x-0 p-5 flex flex-col gap-3.5 z-10">
-              <div className="text-white">
-                <p className="text-[15px] font-bold">{activeReel.handle}</p>
-                <p className="text-[13px] opacity-90 mt-0.5">{activeReel.caption}</p>
-              </div>
-
-              {/* Add to cart mini row */}
-              {(() => {
-                const prod = getReelProduct(activeReel.productSlug);
-                const variant = prod.variants[0];
-
-                return (
-                  <div className="bg-white/95 backdrop-blur-md rounded-[20px] p-3 flex items-center justify-between gap-3 shadow-lg">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="relative w-11 h-11 rounded-[10px] overflow-hidden bg-white border border-[var(--ns-line)] shrink-0">
-                        <Image
-                          src={prod.imageUrl}
-                          alt={prod.name}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-[13.5px] font-bold text-[var(--ns-ink)] truncate">
-                          {prod.name}
-                        </p>
-                        <p className="text-[12.5px] text-[var(--ns-muted)]">
-                          {formatPKR(variant.price)}
-                        </p>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        addItem({
-                          id: prod.id,
-                          slug: prod.slug,
-                          name: prod.name,
-                          subtitle: prod.subtitle,
-                          variantId: variant.id,
-                          variantLabel: variant.label,
-                          unitPrice: variant.price,
-                          imageUrl: prod.imageUrl,
-                          isCombo: prod.isCombo,
-                        });
-                        setActiveReel(null);
-                      }}
-                      className="px-4 py-2 rounded-full bg-[var(--ns-green)] text-white text-[13px] font-semibold hover:bg-[var(--ns-green-hover)] flex items-center gap-1.5 shrink-0"
-                    >
-                      <ShoppingBag className="w-3.5 h-3.5" />
-                      <span>Add to cart</span>
-                    </button>
-                  </div>
-                );
-              })()}
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
