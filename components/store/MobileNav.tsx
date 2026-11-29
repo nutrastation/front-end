@@ -3,16 +3,23 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { X, MessageCircle, ArrowRight } from 'lucide-react';
+import { X, MessageCircle, ArrowRight, Search } from 'lucide-react';
 
 interface MobileNavProps {
   isOpen: boolean;
   onClose: () => void;
+  onOpenSearch?: () => void;
   links: { label: string; href: string }[];
   waNumber: string;
 }
 
-export function MobileNav({ isOpen, onClose, links, waNumber }: MobileNavProps) {
+export function MobileNav({
+  isOpen,
+  onClose,
+  onOpenSearch,
+  links,
+  waNumber,
+}: MobileNavProps) {
   const pathname = usePathname();
 
   if (!isOpen) return null;
@@ -48,8 +55,20 @@ export function MobileNav({ isOpen, onClose, links, waNumber }: MobileNavProps) 
             </button>
           </div>
 
+          {/* Quick Search Button in Mobile Nav */}
+          {onOpenSearch && (
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              className="w-full mt-4 flex items-center gap-3 px-4 py-3 rounded-full bg-[var(--ns-green-50)] border border-[var(--ns-green-100)] text-[var(--ns-muted)] text-[14.5px] font-medium hover:text-[var(--ns-green)] hover:border-[var(--ns-green)] transition-colors"
+            >
+              <Search className="w-4 h-4 text-[var(--ns-green)]" />
+              <span>Search products...</span>
+            </button>
+          )}
+
           {/* Navigation Links */}
-          <nav className="mt-6 flex flex-col gap-1">
+          <nav className="mt-5 flex flex-col gap-1">
             {links.map((link) => {
               const isActive =
                 link.href === '/'

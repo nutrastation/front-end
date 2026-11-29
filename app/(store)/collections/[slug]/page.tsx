@@ -8,7 +8,7 @@ import { getProducts } from '@/lib/data/products';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ concern?: string; sort?: string }>;
+  searchParams: Promise<{ concern?: string; sort?: string; q?: string }>;
 }
 
 const DESCRIPTIONS: Record<string, string> = {
@@ -51,7 +51,7 @@ export async function generateStaticParams() {
 
 export default async function CollectionPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
-  const { concern, sort } = await searchParams;
+  const { concern, sort, q } = await searchParams;
 
   const validSlugs = ['all', 'nutraglow', 'nutrahealth', 'nutracare', 'combos'];
   if (!validSlugs.includes(slug)) {
@@ -65,6 +65,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
   const products = await getProducts({
     category: slug,
     concern,
+    query: q,
     sort: (sort as 'featured' | 'price-asc' | 'price-desc' | 'newest') || 'featured',
   });
 

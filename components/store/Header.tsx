@@ -3,10 +3,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
-import { ShoppingBag, Search, Menu, X, MessageCircle } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { ShoppingBag, Search, Menu, MessageCircle } from 'lucide-react';
 import { useCartStore } from '@/lib/cart-store';
 import { MobileNav } from './MobileNav';
+import { SearchModal } from './SearchModal';
 
 const NAV_LINKS = [
   { label: 'Shop all', href: '/collections/all' },
@@ -23,10 +24,21 @@ export function Header() {
   const { openCart, items } = useCartStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
 
   const totalItemsCount = items.reduce((acc, item) => acc + item.qty, 0);
   const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923000000000';
+
+  // Support Cmd+K / Ctrl+K keyboard shortcut to open search
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   return (
     <>
@@ -97,7 +109,7 @@ export function Header() {
             {/* Search Trigger */}
             <button
               type="button"
-              onClick={() => setSearchOpen(!searchOpen)}
+              onClick={() => setSearchOpen(true)}
               className="w-[44px] h-[44px] rounded-full flex items-center justify-center text-[var(--ns-ink)] hover:bg-[var(--ns-green-50)] hover:text-[var(--ns-green)] transition-colors"
               aria-label="Search products"
             >
@@ -120,48 +132,22 @@ export function Header() {
             </button>
           </div>
         </div>
-
-        {/* Expandable Search Input Bar */}
-        {searchOpen && (
-          <div className="w-full bg-white border-b border-[var(--ns-line)] px-4 py-3 shadow-md animate-in slide-in-from-top-2 duration-200">
-            <div className="ns-container">
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (searchQuery.trim()) {
-                    window.location.href = `/collections/all?concern=${encodeURIComponent(
-                      searchQuery.trim()
-                    )}`;
-                  }
-                }}
-                className="flex items-center gap-3"
-              >
-                <Search className="w-5 h-5 text-[var(--ns-muted)]" />
-                <input
-                  type="text"
-                  placeholder="Search ubtan, turmeric, multani mitti, acne..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  autoFocus
-                  className="w-full bg-transparent border-none text-[16px] outline-none text-[var(--ns-ink)] placeholder:text-[var(--ns-muted)]"
-                />
-                <button
-                  type="button"
-                  onClick={() => setSearchOpen(false)}
-                  className="p-1 text-[var(--ns-muted)] hover:text-[var(--ns-ink)]"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </form>
-            </div>
-          </div>
-        )}
       </header>
+
+      {/* Global Interactive Search Modal */}
+      <SearchModal
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+      />
 
       {/* Mobile Navigation Drawer Sheet */}
       <MobileNav
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
+        onOpenSearch={() => {
+          setMobileMenuOpen(false);
+          setSearchOpen(true);
+        }}
         links={NAV_LINKS}
         waNumber={waNumber}
       />

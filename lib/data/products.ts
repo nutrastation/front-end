@@ -10,6 +10,7 @@ import {
   Review,
   UGCReel,
 } from '@/lib/seed-data';
+import { searchProducts } from '@/lib/search';
 
 export async function getCategories(): Promise<Category[]> {
   return CATEGORIES;
@@ -23,12 +24,17 @@ export async function getCategoryBySlug(slug: string): Promise<Category | null> 
 export interface GetProductsOptions {
   category?: string;
   concern?: string;
+  query?: string;
   sort?: 'featured' | 'price-asc' | 'price-desc' | 'newest';
   limit?: number;
 }
 
 export async function getProducts(options?: GetProductsOptions): Promise<Product[]> {
   let list = [...PRODUCTS];
+
+  if (options?.query && options.query.trim()) {
+    list = searchProducts(options.query.trim(), list);
+  }
 
   if (options?.category && options.category !== 'all') {
     list = list.filter((p) => p.category === options.category);
