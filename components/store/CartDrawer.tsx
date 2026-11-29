@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { X, Trash2, ArrowRight, ShoppingBag, Sparkles, Truck } from 'lucide-react';
 import { useCartStore } from '@/lib/cart-store';
 import { formatPKR } from '@/lib/format';
@@ -36,6 +36,46 @@ export function CartDrawer() {
     };
   }, [isOpen]);
 
+  // Dynamic category-based product recommendation
+  const cartProductIdsKey = items.map((i) => i.id).sort().join(',');
+  const upsellProduct = useMemo(() => {
+    if (items.length === 0) return null;
+
+    // Get product details for all items currently in cart
+    const inCartProducts = items
+      .map((item) => PRODUCTS.find((p) => p.id === item.id || p.slug === item.slug))
+      .filter((p): p is (typeof PRODUCTS)[0] => Boolean(p));
+
+    // Get unique categories currently represented in the cart
+    const uniqueCategories = Array.from(new Set(inCartProducts.map((p) => p.category)));
+
+    // Candidate products that are NOT already in the cart
+    const availableProducts = PRODUCTS.filter(
+      (p) => !items.some((i) => i.id === p.id || i.slug === p.slug)
+    );
+
+    if (availableProducts.length === 0) return null;
+
+    // 1. If all products in cart belong to one specific category, recommend from that same category
+    if (uniqueCategories.length === 1) {
+      const targetCategory = uniqueCategories[0];
+      const sameCategoryProducts = availableProducts.filter(
+        (p) => p.category === targetCategory
+      );
+
+      if (sameCategoryProducts.length > 0) {
+        return sameCategoryProducts[
+          Math.floor(Math.random() * sameCategoryProducts.length)
+        ];
+      }
+    }
+
+    // 2. If products in the cart belong to 2 or more different categories (or as fallback),
+    // recommend a random product across any category
+    return availableProducts[Math.floor(Math.random() * availableProducts.length)];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cartProductIdsKey]);
+
   if (!isOpen) return null;
 
   // Single products units for buy 4 get 1 calculation
@@ -47,11 +87,6 @@ export function CartDrawer() {
     100,
     Math.round((totals.afterDiscount / FREE_DELIVERY_THRESHOLD) * 100)
   );
-
-  // Suggested upsell item: Earth Glow or Turmeric powder
-  const upsellProduct = PRODUCTS.find(
-    (p) => !items.some((i) => i.id === p.id)
-  ) || PRODUCTS[1];
 
   // WhatsApp order message prefilled
   const waMessageLines = items.map(
