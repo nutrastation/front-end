@@ -21,6 +21,7 @@ export interface Product {
   helpsWith: string[];
   badge?: 'Bestseller' | 'New' | 'Save 20%' | 'Save 33%';
   imageUrl: string;
+  lifestyleImageUrl?: string;
   gallery: string[];
   isCombo: boolean;
   comboItems?: string[];
@@ -120,7 +121,8 @@ export const PRODUCTS: Product[] = [
     helpsWith: ['Bridal glow', 'Exfoliates'],
     badge: 'Bestseller',
     imageUrl: '/products/dust.jpg',
-    gallery: ['/products/dust.jpg'],
+    lifestyleImageUrl: '/products/dust-glow-lifestyle.webp',
+    gallery: ['/products/dust.jpg', '/products/dust-glow-lifestyle.webp'],
     isCombo: false,
     featured: true,
     variants: [
@@ -149,7 +151,8 @@ export const PRODUCTS: Product[] = [
     concerns: ['oily', 'acne', 'pores'],
     helpsWith: ['Oily skin', 'Pores'],
     imageUrl: '/products/earth.jpg',
-    gallery: ['/products/earth.jpg'],
+    lifestyleImageUrl: '/products/earth-glow-lifestyle.webp',
+    gallery: ['/products/earth.jpg', '/products/earth-glow-lifestyle.webp'],
     isCombo: false,
     featured: true,
     variants: [
@@ -179,7 +182,8 @@ export const PRODUCTS: Product[] = [
     concerns: ['dull', 'tan'],
     helpsWith: ['Even tone'],
     imageUrl: '/products/beet.jpg',
-    gallery: ['/products/beet.jpg'],
+    lifestyleImageUrl: '/products/beet-glow-lifestyle.webp',
+    gallery: ['/products/beet.jpg', '/products/beet-glow-lifestyle.webp'],
     isCombo: false,
     featured: true,
     variants: [
@@ -207,7 +211,8 @@ export const PRODUCTS: Product[] = [
     concerns: ['tan', 'oily', 'dull'],
     helpsWith: ['Deep cleanse'],
     imageUrl: '/products/citrus.jpg',
-    gallery: ['/products/citrus.jpg'],
+    lifestyleImageUrl: '/products/citrus-glow-lifestyle.webp',
+    gallery: ['/products/citrus.jpg', '/products/citrus-glow-lifestyle.webp'],
     isCombo: false,
     featured: true,
     variants: [
@@ -235,7 +240,8 @@ export const PRODUCTS: Product[] = [
     concerns: ['acne', 'tan', 'dull'],
     helpsWith: ['Acne', 'Brightening'],
     imageUrl: '/products/golden.jpg',
-    gallery: ['/products/golden.jpg'],
+    lifestyleImageUrl: '/products/golden-glow-lifestyle.webp',
+    gallery: ['/products/golden.jpg', '/products/golden-glow-lifestyle.webp'],
     isCombo: false,
     featured: true,
     variants: [
@@ -264,7 +270,8 @@ export const PRODUCTS: Product[] = [
     helpsWith: ['Immunity'],
     badge: 'Bestseller',
     imageUrl: '/products/turmeric.jpg',
-    gallery: ['/products/turmeric.jpg'],
+    lifestyleImageUrl: '/products/turmeric-powder-lifestyle.webp',
+    gallery: ['/products/turmeric.jpg', '/products/turmeric-powder-lifestyle.webp'],
     isCombo: false,
     featured: true,
     variants: [
@@ -293,7 +300,8 @@ export const PRODUCTS: Product[] = [
     concerns: ['digestion', 'immunity'],
     helpsWith: ['Digestion'],
     imageUrl: '/products/ginger.jpg',
-    gallery: ['/products/ginger.jpg'],
+    lifestyleImageUrl: '/products/ginger-powder-lifestyle.webp',
+    gallery: ['/products/ginger.jpg', '/products/ginger-powder-lifestyle.webp'],
     isCombo: false,
     featured: true,
     variants: [
@@ -321,7 +329,8 @@ export const PRODUCTS: Product[] = [
     concerns: ['energy'],
     helpsWith: ['Stamina'],
     imageUrl: '/products/beetroot.jpg',
-    gallery: ['/products/beetroot.jpg'],
+    lifestyleImageUrl: '/products/beetroot-powder-lifestyle.webp',
+    gallery: ['/products/beetroot.jpg', '/products/beetroot-powder-lifestyle.webp'],
     isCombo: false,
     featured: true,
     variants: [
@@ -349,7 +358,8 @@ export const PRODUCTS: Product[] = [
     concerns: ['energy', 'immunity'],
     helpsWith: ['Energy', 'Immunity'],
     imageUrl: '/products/moringa.jpg',
-    gallery: ['/products/moringa.jpg'],
+    lifestyleImageUrl: '/products/moringa-capsules-lifestyle.webp',
+    gallery: ['/products/moringa.jpg', '/products/moringa-capsules-lifestyle.webp'],
     isCombo: false,
     featured: true,
     variants: [
@@ -378,7 +388,8 @@ export const PRODUCTS: Product[] = [
     helpsWith: ['Digestion', 'Calm'],
     badge: 'New',
     imageUrl: '/products/tea.jpg',
-    gallery: ['/products/tea.jpg'],
+    lifestyleImageUrl: '/products/herbal-bliss-tea-lifestyle.webp',
+    gallery: ['/products/tea.jpg', '/products/herbal-bliss-tea-lifestyle.webp'],
     isCombo: false,
     featured: true,
     variants: [
@@ -409,7 +420,8 @@ export const PRODUCTS: Product[] = [
     helpsWith: ['Gift box'],
     badge: 'Save 20%',
     imageUrl: '/products/5-shades-of-glow.jpg',
-    gallery: ['/products/5-shades-of-glow.jpg'],
+    lifestyleImageUrl: '/products/5-shades-of-glow-lifestyle.webp',
+    gallery: ['/products/5-shades-of-glow.jpg', '/products/5-shades-of-glow-lifestyle.webp'],
     isCombo: true,
     comboItems: ['dust-glow', 'earth-glow', 'beet-glow', 'citrus-glow', 'golden-glow'],
     featured: true,
@@ -447,7 +459,8 @@ export const PRODUCTS: Product[] = [
     helpsWith: ['Gift box'],
     badge: 'Save 33%',
     imageUrl: '/products/5-roots-of-wellness.jpg',
-    gallery: ['/products/5-roots-of-wellness.jpg'],
+    lifestyleImageUrl: '/products/5-roots-of-wellness-lifestyle.webp',
+    gallery: ['/products/5-roots-of-wellness.jpg', '/products/5-roots-of-wellness-lifestyle.webp'],
     isCombo: true,
     comboItems: [
       'turmeric-powder',

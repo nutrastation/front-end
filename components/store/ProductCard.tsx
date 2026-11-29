@@ -47,13 +47,29 @@ export function ProductCard({ product }: ProductCardProps) {
         href={`/products/${product.slug}`}
         className="relative w-full aspect-square bg-white flex items-center justify-center overflow-hidden"
       >
+        {/* Primary Product Image */}
         <Image
           src={product.imageUrl}
           alt={product.name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-104"
+          className={`object-cover transition-all duration-500 ${
+            product.lifestyleImageUrl
+              ? 'opacity-100 group-hover:opacity-0 group-hover:scale-105'
+              : 'group-hover:scale-104'
+          }`}
         />
+
+        {/* Secondary Lifestyle Image on Hover */}
+        {product.lifestyleImageUrl && (
+          <Image
+            src={product.lifestyleImageUrl}
+            alt={`${product.name} lifestyle`}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw"
+            className="object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+          />
+        )}
 
         {/* Optional Badge top-left */}
         {product.badge && (
