@@ -53,14 +53,24 @@ export function ComboCard({ combo }: ComboCardProps) {
       {/* Right: Info Panel (75% on desktop) */}
       <div className="p-6 sm:p-8 lg:p-9 bg-[var(--ns-green-50)] flex flex-col justify-between gap-5 sm:gap-6">
         <div className="flex flex-col gap-2.5 sm:gap-3">
-          <div className="flex items-center justify-between gap-4 flex-wrap">
+          <div className="flex items-center justify-between gap-3 flex-wrap">
             <span className="text-[13px] sm:text-[14px] font-semibold text-[var(--ns-green)] tracking-wider uppercase">
               Gift Box Combo
             </span>
             {combo.helpsWith && combo.helpsWith.length > 0 && (
-              <span className="px-3 py-1 rounded-full bg-white text-[var(--ns-green)] text-[12.5px] font-semibold border border-[var(--ns-green-100)]">
-                {combo.helpsWith[0]}
-              </span>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-[12.5px] font-semibold text-[var(--ns-ink)]/60">
+                  Helps with:
+                </span>
+                {combo.helpsWith.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-2.5 py-0.5 rounded-full bg-white text-[var(--ns-green)] text-[12px] font-semibold border border-[var(--ns-green-100)]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             )}
           </div>
 
