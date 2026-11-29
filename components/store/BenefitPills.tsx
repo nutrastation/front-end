@@ -3,7 +3,7 @@ import { BENEFIT_PILLS } from '@/lib/seed-data';
 
 export function BenefitPills() {
   return (
-    <div className="relative z-20 -mt-[24px] sm:-mt-[32px] lg:-mt-[42px] ns-container">
+    <div className="relative z-20 mt-4 sm:mt-6 md:-mt-[28px] lg:-mt-[42px] ns-container">
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
         {BENEFIT_PILLS.map((pill) => (
           <div

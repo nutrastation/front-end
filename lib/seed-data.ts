@@ -54,6 +54,7 @@ export interface HeroSlide {
   ctaLabel: string;
   ctaHref: string;
   imageUrl: string;
+  mobileImageUrl?: string;
 }
 
 export interface UGCReel {
@@ -480,6 +481,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLabel: 'Shop NutraGlow',
     ctaHref: '/collections/nutraglow',
     imageUrl: '/hero/slide-1-nutraglow.webp',
+    mobileImageUrl: '/hero/slidem-1-nutraglow.webp',
   },
   {
     id: 2,
@@ -490,6 +492,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLabel: 'Shop NutraHealth',
     ctaHref: '/collections/nutrahealth',
     imageUrl: '/hero/slide-2-nutrahealth.webp',
+    mobileImageUrl: '/hero/slidem-2-nutrahealth.webp',
   },
 ];
 
