@@ -133,26 +133,6 @@ export function HeroSlider() {
           <path d="M1 17L9 9.4L1 1.8" stroke="currentColor" strokeWidth="2.5" />
         </svg>
       </button>
-
-      {/* Dots Indicator */}
-      <div className="absolute bottom-2 sm:bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2">
-        {slides.map((_, idx) => (
-          <button
-            key={idx}
-            type="button"
-            onClick={() => {
-              autoPlayRef.current = false;
-              setCurrent(idx);
-            }}
-            aria-label={`Go to slide ${idx + 1}`}
-            className={`h-[6px] sm:h-[8px] md:h-[10px] rounded-full transition-all duration-300 ${
-              idx === current
-                ? 'w-[20px] sm:w-[26px] md:w-[30px] bg-[var(--ns-green)]'
-                : 'w-[6px] sm:w-[8px] md:w-[10px] bg-[rgba(30,125,79,0.35)] hover:bg-[var(--ns-green)]/60'
-            }`}
-          />
-        ))}
-      </div>
     </div>
   );
 }
