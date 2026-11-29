@@ -473,33 +473,23 @@ export const PRODUCTS: Product[] = [
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 1,
-    eyebrow: 'NutraGlow · from Rs 299',
+    eyebrow: 'NutraGlow',
     title: 'Glow that grows from the earth',
     subtitle:
       'Ubtans and clay masks made in Pakistan from whole natural ingredients.',
     ctaLabel: 'Shop NutraGlow',
     ctaHref: '/collections/nutraglow',
-    imageUrl: '/hero/slide-1-nutraglow.jpg',
+    imageUrl: '/hero/slide-1-nutraglow.webp',
   },
   {
     id: 2,
-    eyebrow: 'NutraHealth · from Rs 349',
+    eyebrow: 'NutraHealth',
     title: 'Superfoods for every day',
     subtitle:
       'Organic turmeric, ginger, beetroot, moringa and herbal tea.',
     ctaLabel: 'Shop NutraHealth',
     ctaHref: '/collections/nutrahealth',
-    imageUrl: '/hero/slide-2-nutrahealth.jpg',
-  },
-  {
-    id: 3,
-    eyebrow: 'Combos · save up to 33%',
-    title: 'Five favourites, one box',
-    subtitle:
-      '5 Shades of Glow and 5 Roots of Wellness, Rs 1,999 each with free delivery.',
-    ctaLabel: 'Shop combos',
-    ctaHref: '/collections/combos',
-    imageUrl: '/hero/slide-3-combos.jpg',
+    imageUrl: '/hero/slide-2-nutrahealth.webp',
   },
 ];
 
