@@ -1,8 +1,9 @@
 'use client';
 
+import { useState, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingBag } from 'lucide-react';
+import { ShoppingBag, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Product } from '@/lib/seed-data';
 import { useCartStore } from '@/lib/cart-store';
 import { PriceTag } from './PriceTag';
@@ -15,6 +16,59 @@ interface ProductCardProps {
 export function ProductCard({ product }: ProductCardProps) {
   const { addItem } = useCartStore();
   const defaultVariant = product.variants[0];
+  const [activeSlide, setActiveSlide] = useState(0);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const hasSwipedRef = useRef(false);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (!product.lifestyleImageUrl) return;
+    touchStartRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+    };
+    hasSwipedRef.current = false;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!touchStartRef.current || !product.lifestyleImageUrl) return;
+    const deltaX = e.touches[0].clientX - touchStartRef.current.x;
+    const deltaY = e.touches[0].clientY - touchStartRef.current.y;
+    if (Math.abs(deltaX) > 15 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      hasSwipedRef.current = true;
+    }
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (!touchStartRef.current || !product.lifestyleImageUrl) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartRef.current.x;
+    const deltaY = e.changedTouches[0].clientY - touchStartRef.current.y;
+
+    if (Math.abs(deltaX) > 25 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      hasSwipedRef.current = true;
+      if (deltaX < 0) {
+        // Swipe left -> advance to next slide
+        setActiveSlide((prev) => (prev === 0 ? 1 : 0));
+      } else {
+        // Swipe right -> return to previous slide
+        setActiveSlide((prev) => (prev === 1 ? 0 : 1));
+      }
+    }
+
+    touchStartRef.current = null;
+    if (hasSwipedRef.current) {
+      setTimeout(() => {
+        hasSwipedRef.current = false;
+      }, 250);
+    }
+  };
+
+  const handleLinkClick = (e: React.MouseEvent) => {
+    if (hasSwipedRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
+      hasSwipedRef.current = false;
+    }
+  };
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -43,41 +97,159 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <div className="ns-card-interactive flex flex-col justify-between overflow-hidden group">
       {/* 1. Image Area: Square, pure white background (§3.1, §4) */}
-      <Link
-        href={`/products/${product.slug}`}
-        className="relative w-full aspect-square bg-white flex items-center justify-center overflow-hidden"
+      <div
+        className="relative w-full aspect-square bg-white flex items-center justify-center overflow-hidden touch-pan-y select-none"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
       >
-        {/* Primary Product Image */}
-        <Image
-          src={product.imageUrl}
-          alt={product.name}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw"
-          className={`object-cover transition-all duration-500 ${
-            product.lifestyleImageUrl
-              ? 'opacity-100 group-hover:opacity-0 group-hover:scale-105'
-              : 'group-hover:scale-104'
-          }`}
-        />
+        <Link
+          href={`/products/${product.slug}`}
+          onClick={handleLinkClick}
+          className="absolute inset-0 z-0 block w-full h-full"
+          aria-label={`View ${product.name}`}
+        >
+          {/* Mobile Slide Track (< sm): Translates horizontally based on activeSlide */}
+          <div
+            className="sm:hidden absolute inset-0 flex transition-transform duration-300 ease-out"
+            style={{
+              transform: `translateX(-${activeSlide * 100}%)`,
+            }}
+          >
+            <div className="relative w-full h-full shrink-0">
+              <Image
+                src={product.imageUrl}
+                alt={product.name}
+                fill
+                sizes="(max-width: 640px) 100vw, 25vw"
+                className="object-cover"
+              />
+            </div>
 
-        {/* Secondary Lifestyle Image on Hover */}
-        {product.lifestyleImageUrl && (
-          <Image
-            src={product.lifestyleImageUrl}
-            alt={`${product.name} lifestyle`}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw"
-            className="object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
-          />
-        )}
+            {product.lifestyleImageUrl && (
+              <div className="relative w-full h-full shrink-0">
+                <Image
+                  src={product.lifestyleImageUrl}
+                  alt={`${product.name} lifestyle`}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 25vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Desktop Hover Gallery (>= sm): Preserves existing zoom & fade interaction */}
+          <div className="hidden sm:block absolute inset-0">
+            <Image
+              src={product.imageUrl}
+              alt={product.name}
+              fill
+              sizes="(max-width: 1100px) 50vw, 25vw"
+              className={`object-cover transition-all duration-500 ${
+                product.lifestyleImageUrl
+                  ? 'opacity-100 group-hover:opacity-0 group-hover:scale-105'
+                  : 'group-hover:scale-104'
+              }`}
+            />
+
+            {product.lifestyleImageUrl && (
+              <Image
+                src={product.lifestyleImageUrl}
+                alt={`${product.name} lifestyle`}
+                fill
+                sizes="(max-width: 1100px) 50vw, 25vw"
+                className="object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+              />
+            )}
+          </div>
+        </Link>
 
         {/* Optional Badge top-left */}
         {product.badge && (
-          <div className="absolute top-3.5 left-3.5 z-10">
+          <div className="absolute top-3.5 left-3.5 z-10 pointer-events-none">
             <Badge label={product.badge} />
           </div>
         )}
-      </Link>
+
+        {/* Mobile Slide Controls & Dots (Only on mobile when lifestyleImageUrl exists) */}
+        {product.lifestyleImageUrl && (
+          <div className="sm:hidden pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-2.5">
+            {/* Arrows row in middle */}
+            <div className="my-auto flex items-center justify-between w-full pointer-events-auto">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setActiveSlide((prev) => (prev === 0 ? 1 : 0));
+                }}
+                onTouchStart={(e) => e.stopPropagation()}
+                onTouchEnd={(e) => e.stopPropagation()}
+                className={`w-7 h-7 rounded-full bg-white/90 backdrop-blur-xs text-[var(--ns-ink)] border border-[var(--ns-line)] flex items-center justify-center shadow-xs active:scale-90 transition-opacity ${
+                  activeSlide === 0 ? 'opacity-40 hover:opacity-100' : 'opacity-90'
+                }`}
+                aria-label="Previous slide"
+              >
+                <ChevronLeft className="w-4 h-4 stroke-[2.2]" />
+              </button>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setActiveSlide((prev) => (prev === 0 ? 1 : 0));
+                }}
+                onTouchStart={(e) => e.stopPropagation()}
+                onTouchEnd={(e) => e.stopPropagation()}
+                className={`w-7 h-7 rounded-full bg-white/90 backdrop-blur-xs text-[var(--ns-ink)] border border-[var(--ns-line)] flex items-center justify-center shadow-xs active:scale-90 transition-opacity ${
+                  activeSlide === 1 ? 'opacity-40 hover:opacity-100' : 'opacity-90'
+                }`}
+                aria-label="Next slide"
+              >
+                <ChevronRight className="w-4 h-4 stroke-[2.2]" />
+              </button>
+            </div>
+
+            {/* Dots at bottom */}
+            <div className="mx-auto flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/85 backdrop-blur-xs border border-[var(--ns-line)]/60 shadow-2xs pointer-events-auto">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setActiveSlide(0);
+                }}
+                onTouchStart={(e) => e.stopPropagation()}
+                onTouchEnd={(e) => e.stopPropagation()}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  activeSlide === 0
+                    ? 'w-4 bg-[var(--ns-green)]'
+                    : 'w-1.5 bg-black/20 hover:bg-black/40'
+                }`}
+                aria-label="View product image"
+              />
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setActiveSlide(1);
+                }}
+                onTouchStart={(e) => e.stopPropagation()}
+                onTouchEnd={(e) => e.stopPropagation()}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  activeSlide === 1
+                    ? 'w-4 bg-[var(--ns-green)]'
+                    : 'w-1.5 bg-black/20 hover:bg-black/40'
+                }`}
+                aria-label="View lifestyle image"
+              />
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* 2. Metadata Section: padding 18px 20px 20px, gap 8px (§4) */}
       <div className="p-[18px_20px_20px] flex flex-col flex-1 justify-between gap-2.5">

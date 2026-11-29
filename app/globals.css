@@ -92,7 +92,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .ns-card-interactive:hover {
-  box-shadow: 0 10px 30px rgba(29, 30, 23, 0.08);
+  box-shadow: none;
 }
 
 /* Button styles (§4) */
