@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923000000000';
+  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923258960036';
 
   return (
     <div className="ns-container py-6">

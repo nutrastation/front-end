@@ -131,7 +131,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
           <a
             href={`https://wa.me/${
-              process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923000000000'
+              process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923258960036'
             }?text=${encodeURIComponent(
               `Hi NutraStation! I would like to leave a review for ${product.name}: `
             )}`}

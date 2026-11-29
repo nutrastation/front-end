@@ -39,7 +39,7 @@ export default function CheckoutPage() {
   } = useCartStore();
 
   const totals = getTotals();
-  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923000000000';
+  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923258960036';
 
   const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);

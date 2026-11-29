@@ -18,7 +18,7 @@ export default async function ThankYouPage({ params }: ThankYouProps) {
     ? `${order.address}, ${order.city}`
     : 'Provided at checkout';
 
-  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923000000000';
+  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923258960036';
   const waConfirmText = `Hi NutraStation! I just placed order #${orderNumber} and would like to confirm it.`;
 
   return (

@@ -4,7 +4,7 @@ import { MessageCircle } from 'lucide-react';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923000000000';
+  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923258960036';
 
   return (
     <footer className="w-full bg-[var(--ns-green)] text-white pt-16 pb-12 mt-20">

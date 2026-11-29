@@ -5,7 +5,7 @@ import { MessageCircle } from 'lucide-react';
 
 export function WhatsAppFab() {
   const pathname = usePathname();
-  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923000000000';
+  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923258960036';
 
   // Per §4 & §5: Hidden on /checkout
   if (pathname.startsWith('/checkout')) {

@@ -26,7 +26,7 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
 
   const totalItemsCount = items.reduce((acc, item) => acc + item.qty, 0);
-  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923000000000';
+  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923258960036';
 
   // Support Cmd+K / Ctrl+K keyboard shortcut to open search
   useEffect(() => {

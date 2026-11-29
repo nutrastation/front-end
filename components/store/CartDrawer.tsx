@@ -22,7 +22,7 @@ export function CartDrawer() {
   } = useCartStore();
 
   const totals = getTotals();
-  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923000000000';
+  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923258960036';
 
   // Prevent background scrolling when drawer is open
   useEffect(() => {
