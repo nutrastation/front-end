@@ -62,11 +62,12 @@ export interface UGCReel {
   id: string;
   instagramUrl: string;
   reelId: string;
-  handle?: string;
-  caption?: string;
-  productSlug?: string;
   posterUrl?: string;
   videoUrl?: string;
+  audioUrl?: string;
+  productSlug?: string;
+  handle?: string;
+  caption?: string;
 }
 
 export const CATEGORIES: Category[] = [
@@ -584,59 +585,89 @@ export const UGC_REELS: UGCReel[] = [
     instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/Db5cwjcNeAZ/',
     reelId: 'Db5cwjcNeAZ',
     posterUrl: '/reels/reel-1.jpg',
+    videoUrl: '/reels/reel-1.mp4',
+    audioUrl: '/reels/reel-1.m4a',
+    productSlug: 'herbal-bliss-tea',
   },
   {
     id: 'reel-2',
     instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DbVd1idNlGG/',
     reelId: 'DbVd1idNlGG',
     posterUrl: '/reels/reel-2.jpg',
+    videoUrl: '/reels/reel-2.mp4',
+    audioUrl: '/reels/reel-2.m4a',
+    productSlug: '5-roots-of-wellness',
   },
   {
     id: 'reel-3',
     instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DbOkXfNNN9N/',
     reelId: 'DbOkXfNNN9N',
     posterUrl: '/reels/reel-3.jpg',
+    videoUrl: '/reels/reel-3.mp4',
+    audioUrl: '/reels/reel-3.m4a',
+    productSlug: '5-shades-of-glow',
   },
   {
     id: 'reel-4',
     instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DbEFPFySKFY/',
     reelId: 'DbEFPFySKFY',
     posterUrl: '/reels/reel-4.jpg',
+    videoUrl: '/reels/reel-4.mp4',
+    audioUrl: '/reels/reel-4.m4a',
+    productSlug: 'turmeric-powder',
   },
   {
     id: 'reel-5',
     instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DayZlBUN2vB/',
     reelId: 'DayZlBUN2vB',
     posterUrl: '/reels/reel-5.jpg',
+    videoUrl: '/reels/reel-5.mp4',
+    audioUrl: '/reels/reel-5.m4a',
+    productSlug: 'dust-glow',
   },
   {
     id: 'reel-6',
     instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/Daf0s4gS5m8/',
     reelId: 'Daf0s4gS5m8',
     posterUrl: '/reels/reel-6.jpg',
+    videoUrl: '/reels/reel-6.mp4',
+    audioUrl: '/reels/reel-6.m4a',
+    productSlug: 'dust-glow',
   },
   {
     id: 'reel-7',
     instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DaC4nN4tSWe/',
     reelId: 'DaC4nN4tSWe',
     posterUrl: '/reels/reel-7.jpg',
+    videoUrl: '/reels/reel-7.mp4',
+    audioUrl: '/reels/reel-7.m4a',
+    productSlug: 'moringa-capsules',
   },
   {
     id: 'reel-8',
     instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DZ2pWqYtWel/',
     reelId: 'DZ2pWqYtWel',
     posterUrl: '/reels/reel-8.jpg',
+    videoUrl: '/reels/reel-8.mp4',
+    audioUrl: '/reels/reel-8.m4a',
+    productSlug: 'beetroot-powder',
   },
   {
     id: 'reel-9',
     instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DZ0wQQDt_0P/',
     reelId: 'DZ0wQQDt_0P',
     posterUrl: '/reels/reel-9.jpg',
+    videoUrl: '/reels/reel-9.mp4',
+    audioUrl: '/reels/reel-9.m4a',
+    productSlug: 'earth-glow',
   },
   {
     id: 'reel-10',
     instagramUrl: 'https://www.instagram.com/nutrastation.co/reel/DZxoGEcyqNl/',
     reelId: 'DZxoGEcyqNl',
     posterUrl: '/reels/reel-10.jpg',
+    videoUrl: '/reels/reel-10.mp4',
+    audioUrl: '/reels/reel-10.m4a',
+    productSlug: 'beet-glow',
   },
 ];
