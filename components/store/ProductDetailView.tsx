@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import useEmblaCarousel from 'embla-carousel-react';
 import {
   Check,
   Truck,
@@ -11,6 +12,8 @@ import {
   ChevronDown,
   ShoppingBag,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { Product, ProductVariant } from '@/lib/seed-data';
 import { useCartStore } from '@/lib/cart-store';
@@ -29,11 +32,42 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>(
     product.variants[0]
   );
-  const [selectedImage, setSelectedImage] = useState(
-    product.gallery[0] || product.imageUrl
-  );
   const [qty, setQty] = useState(1);
   const [openAccordion, setOpenAccordion] = useState<string | null>('benefits');
+
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    loop: product.gallery.length > 1,
+    duration: 25,
+  });
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    emblaApi.on('select', onSelect);
+    return () => {
+      emblaApi.off('select', onSelect);
+    };
+  }, [emblaApi, onSelect]);
+
+  const scrollTo = useCallback(
+    (index: number) => {
+      if (emblaApi) emblaApi.scrollTo(index);
+    },
+    [emblaApi]
+  );
+
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev();
+  }, [emblaApi]);
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext();
+  }, [emblaApi]);
 
   const toggleAccordion = (id: string) => {
     setOpenAccordion((prev) => (prev === id ? null : id));
@@ -67,37 +101,87 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
     <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-14 items-start">
       {/* 1. Left: Gallery (§5.3) */}
       <div className="flex flex-col gap-4">
-        {/* Main image: Square, white, outlined, radius 30px */}
-        <div className="relative w-full aspect-square rounded-[30px] border-[1.5px] border-[var(--ns-line)] bg-white overflow-hidden flex items-center justify-center p-6">
-          <Image
-            src={selectedImage}
-            alt={product.name}
-            fill
-            priority
-            className="object-cover"
-          />
+        {/* Main image carousel: Square, white, outlined with gray shade, radius 30px, NO inner glow */}
+        <div className="relative w-full aspect-square rounded-[24px] sm:rounded-[30px] border border-[#DFDFDF] bg-white overflow-hidden group select-none">
+          <div
+            ref={emblaRef}
+            className="w-full h-full overflow-hidden cursor-grab active:cursor-grabbing"
+          >
+            <div className="flex h-full touch-pan-y">
+              {product.gallery.map((img, i) => (
+                <div
+                  key={`${img}-${i}`}
+                  className="relative w-full h-full shrink-0 flex-[0_0_100%] min-w-0"
+                >
+                  <Image
+                    src={img}
+                    alt={`${product.name} slide ${i + 1}`}
+                    fill
+                    priority={i === 0}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover w-full h-full"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
 
-          {/* Top-left label / badge pill (§5.3) */}
-          <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
-            {product.badge && <Badge label={product.badge} />}
-            <span className="px-3.5 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-[var(--ns-line)] text-[12.5px] font-semibold text-[var(--ns-ink)] shadow-xs">
+          {/* Top-left label / badge pill (NO shadow, clean outline) */}
+          <div className="absolute top-4 left-4 z-10 flex flex-col gap-2 pointer-events-none">
+            {product.badge && product.badge.toLowerCase() !== 'bestseller' && (
+              <Badge label={product.badge} />
+            )}
+            <span className="px-3.5 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-[#DFDFDF] text-[12.5px] font-semibold text-[var(--ns-ink)]">
               {product.subtitle.split(',')[0]}
             </span>
           </div>
+
+          {/* Slide Navigation Chevrons if multiple images */}
+          {product.gallery.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  scrollPrev();
+                }}
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 border border-[#DFDFDF] text-[var(--ns-ink)] flex items-center justify-center transition-all opacity-80 hover:opacity-100 hover:bg-white z-10"
+                aria-label="Previous image"
+              >
+                <ChevronLeft className="w-5 h-5 stroke-[2]" />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  scrollNext();
+                }}
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 border border-[#DFDFDF] text-[var(--ns-ink)] flex items-center justify-center transition-all opacity-80 hover:opacity-100 hover:bg-white z-10"
+                aria-label="Next image"
+              >
+                <ChevronRight className="w-5 h-5 stroke-[2]" />
+              </button>
+
+              {/* Slide counter indicator */}
+              <div className="absolute bottom-3 right-4 z-10 px-2.5 py-1 rounded-full bg-black/50 text-white text-[12px] font-medium backdrop-blur-xs">
+                {selectedIndex + 1} / {product.gallery.length}
+              </div>
+            </>
+          )}
         </div>
 
-        {/* Thumbnails below (outlined, active = green border) */}
+        {/* Thumbnails below: Outline of a gray shade, NO inner glow */}
         {product.gallery.length > 1 && (
           <div className="grid grid-cols-4 gap-3">
             {product.gallery.map((img, i) => (
               <button
                 key={i}
                 type="button"
-                onClick={() => setSelectedImage(img)}
-                className={`relative aspect-square rounded-[18px] bg-white border-[1.5px] overflow-hidden transition-all ${
-                  selectedImage === img
-                    ? 'border-[var(--ns-green)] ring-2 ring-[var(--ns-green)]/20'
-                    : 'border-[var(--ns-line)] hover:border-[var(--ns-green)]/40'
+                onClick={() => scrollTo(i)}
+                className={`relative aspect-square rounded-[18px] bg-white overflow-hidden transition-all ${
+                  selectedIndex === i
+                    ? 'border-2 border-[#4B5563]'
+                    : 'border border-[#DFDFDF] opacity-75 hover:opacity-100'
                 }`}
               >
                 <Image

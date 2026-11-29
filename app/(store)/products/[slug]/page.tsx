@@ -50,7 +50,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     .filter((p) => p.id !== product.id)
     .slice(0, 4);
 
-  // If less than 4, fill with other bestsellers
+  // If less than 4, fill with other products
   if (relatedProducts.length < 4) {
     const others = (await getProducts()).filter(
       (p) => p.id !== product.id && !relatedProducts.some((r) => r.id === p.id)

@@ -19,7 +19,7 @@ export interface Product {
   ingredients: string;
   concerns: string[];
   helpsWith: string[];
-  badge?: 'Bestseller' | 'New' | 'Save 20%' | 'Save 33%';
+  badge?: 'New' | 'Save 20%' | 'Save 33%';
   imageUrl: string;
   lifestyleImageUrl?: string;
   gallery: string[];
@@ -119,7 +119,6 @@ export const PRODUCTS: Product[] = [
       'Chickpea flour (besan), sandalwood, turmeric, orange peel, rose petal, multani mitti.',
     concerns: ['tan', 'dull', 'oily'],
     helpsWith: ['Bridal glow', 'Exfoliates'],
-    badge: 'Bestseller',
     imageUrl: '/products/dust.jpg',
     lifestyleImageUrl: '/products/dust-glow-lifestyle.webp',
     gallery: ['/products/dust.jpg', '/products/dust-glow-lifestyle.webp'],
@@ -268,7 +267,6 @@ export const PRODUCTS: Product[] = [
     ingredients: '100% organic turmeric root powder.',
     concerns: ['immunity', 'golden-milk', 'digestion'],
     helpsWith: ['Immunity'],
-    badge: 'Bestseller',
     imageUrl: '/products/turmeric.jpg',
     lifestyleImageUrl: '/products/turmeric-powder-lifestyle.webp',
     gallery: ['/products/turmeric.jpg', '/products/turmeric-powder-lifestyle.webp'],

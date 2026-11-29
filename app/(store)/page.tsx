@@ -40,7 +40,7 @@ export default async function HomePage() {
             Combos that save
           </h2>
           <p className="text-[18px] text-[var(--ns-muted)] mt-1">
-            Carefully curated gift boxes packed with our bestsellers at up to 33% off.
+            Carefully curated gift boxes packed with our signature blends at up to 33% off.
           </p>
         </div>
 
