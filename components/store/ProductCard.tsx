@@ -90,7 +90,7 @@ export function ProductCard({ product }: ProductCardProps) {
           {/* Product Title */}
           <Link
             href={`/products/${product.slug}`}
-            className="text-[17px] sm:text-[20px] font-black text-[var(--ns-ink)] hover:text-[var(--ns-green)] transition-colors leading-[1.3] line-clamp-2"
+            className="text-[22px] sm:text-[20px] font-black text-[var(--ns-ink)] hover:text-[var(--ns-green)] transition-colors leading-[1.25] sm:leading-[1.3] line-clamp-2"
           >
             {product.name}
           </Link>
