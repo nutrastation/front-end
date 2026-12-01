@@ -67,14 +67,15 @@ create table if not exists orders (
   total int not null,
   discount_code text,
   notes text,
+  estimated_delivery text default '2 to 5 working days',
   created_at timestamptz default now()
 );
 
 create table if not exists order_items (
   id uuid primary key default gen_random_uuid(),
   order_id uuid references orders(id) on delete cascade,
-  product_id uuid references products(id) on delete set null,
-  variant_id uuid references product_variants(id) on delete set null,
+  product_id text not null,
+  variant_id text not null,
   name text not null, 
   variant_label text, 
   unit_price int not null, 
@@ -157,3 +158,10 @@ create policy "Public can subscribe" on subscribers for insert with check (true)
 create policy "Public can check active discount codes" on discount_codes for select using (is_active = true);
 
 -- Orders and items: NO public access. Service role key only via server API.
+
+-- Schema, table, and sequence grants
+grant usage on schema public to anon, authenticated, service_role;
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+grant select on categories, products, product_variants, hero_slides, ugc_reels, reviews, discount_codes to anon, authenticated;
+grant insert on reviews, subscribers to anon, authenticated;

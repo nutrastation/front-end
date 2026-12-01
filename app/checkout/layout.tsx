@@ -11,7 +11,7 @@ export default function CheckoutLayout({
   return (
     <div className="min-h-screen flex flex-col justify-between bg-[var(--ns-surface)]">
       {/* Minimal Header (§5.4: logo left, cart icon right) */}
-      <header className="w-full h-[70px] border-b border-[var(--ns-green-100)] bg-white/95 backdrop-blur-xs sticky top-0 z-30">
+      <header className="print:hidden w-full h-[70px] border-b border-[var(--ns-green-100)] bg-white/95 backdrop-blur-xs sticky top-0 z-30">
         <div className="ns-container h-full flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <Image
@@ -44,7 +44,9 @@ export default function CheckoutLayout({
       <main className="flex-1">{children}</main>
 
       {/* Footer (§4 & §5.4: identical on every page including checkout) */}
-      <Footer />
+      <div className="print:hidden">
+        <Footer />
+      </div>
     </div>
   );
 }
