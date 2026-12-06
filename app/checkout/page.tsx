@@ -44,6 +44,7 @@ export default function CheckoutPage() {
 
   const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [placedOrderNumber, setPlacedOrderNumber] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
 
   // Form state
@@ -69,7 +70,21 @@ export default function CheckoutPage() {
     e.preventDefault();
     setErrorMessage('');
 
-    if (items.length === 0) {
+    if (placedOrderNumber) {
+    return (
+      <div className="ns-container py-24 max-w-[500px] mx-auto flex flex-col items-center text-center gap-4">
+        <div className="w-12 h-12 rounded-full border-3 border-[var(--ns-green)] border-t-transparent animate-spin" />
+        <h1 className="text-[24px] font-black text-[var(--ns-ink)]">
+          Order #{placedOrderNumber} confirmed!
+        </h1>
+        <p className="text-[15px] text-[var(--ns-muted)]">
+          Loading your shareable Cash on Delivery receipt...
+        </p>
+      </div>
+    );
+  }
+
+  if (items.length === 0) {
       setErrorMessage('Your cart is empty.');
       return;
     }
@@ -118,6 +133,17 @@ export default function CheckoutPage() {
       }
 
       // Order created successfully!
+      if (data.order) {
+        try {
+          sessionStorage.setItem(
+            `ns_last_order_${data.orderNumber}`,
+            JSON.stringify(data.order)
+          );
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
+      setPlacedOrderNumber(data.orderNumber);
       clearCart();
       router.push(`/checkout/thank-you/${data.orderNumber}`);
     } catch {
@@ -133,6 +159,20 @@ export default function CheckoutPage() {
   const expressWaText = `Hi NutraStation! I would like to place an Express Cash on Delivery order:\n\n${waMessageLines.join(
     '\n'
   )}\n\nTotal: ${formatPKR(totals.total)}`;
+
+  if (placedOrderNumber) {
+    return (
+      <div className="ns-container py-24 max-w-[500px] mx-auto flex flex-col items-center text-center gap-4">
+        <div className="w-12 h-12 rounded-full border-3 border-[var(--ns-green)] border-t-transparent animate-spin" />
+        <h1 className="text-[24px] font-black text-[var(--ns-ink)]">
+          Order #{placedOrderNumber} confirmed!
+        </h1>
+        <p className="text-[15px] text-[var(--ns-muted)]">
+          Loading your shareable Cash on Delivery receipt...
+        </p>
+      </div>
+    );
+  }
 
   if (items.length === 0) {
     return (

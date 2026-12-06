@@ -122,6 +122,7 @@ export async function POST(req: NextRequest) {
       orderNumber: order.orderNumber,
       orderId: order.id,
       total: order.total,
+      order,
     });
   } catch (error: unknown) {
     console.error('API /api/orders error:', error);
