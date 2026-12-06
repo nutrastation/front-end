@@ -1,7 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Search,
   RefreshCw,
@@ -9,8 +8,15 @@ import {
   MessageCircle,
   Eye,
   Inbox,
+  BellRing,
+  X,
 } from 'lucide-react';
-import { StoredOrder } from '@/lib/orders-store';
+import type { StoredOrder } from '@/lib/orders-store';
+import { createClient as createSupabaseBrowserClient } from '@/lib/supabase/client';
+import {
+  ORDERS_REALTIME_CHANNEL,
+  ORDERS_REALTIME_EVENT,
+} from '@/lib/realtime-constants';
 import { formatPKR } from '@/lib/format';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -52,12 +58,119 @@ interface OrdersPortalClientProps {
 }
 
 export function OrdersPortalClient({ initialOrders }: OrdersPortalClientProps) {
-  const router = useRouter();
   const [orders, setOrders] = useState<StoredOrder[]>(initialOrders);
   const [activeTab, setActiveTab] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedOrder, setSelectedOrder] = useState<StoredOrder | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [realtimeStatus, setRealtimeStatus] = useState<
+    'connecting' | 'live' | 'polling'
+  >('connecting');
+  const [latestAlertOrder, setLatestAlertOrder] = useState<StoredOrder | null>(
+    null
+  );
+
+  const knownOrderIdsRef = useRef<Set<string>>(
+    new Set(initialOrders.map((o) => o.id))
+  );
+  const fetchingRef = useRef<boolean>(false);
+
+  const fetchLatestOrders = useCallback(async (showSpinner = false) => {
+    if (fetchingRef.current) return;
+    fetchingRef.current = true;
+    if (showSpinner) setRefreshing(true);
+
+    try {
+      const res = await fetch('/api/adminportal/orders', {
+        method: 'GET',
+        cache: 'no-store',
+      });
+
+      if (res.status === 401) {
+        window.location.assign('/adminportal/login?reason=timeout');
+        return;
+      }
+
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data.success || !Array.isArray(data.orders)) return;
+
+      const nextOrders = data.orders as StoredOrder[];
+
+      // Detect newly arrived orders not yet seen in this session
+      const newArrivals = nextOrders.filter(
+        (o) => !knownOrderIdsRef.current.has(o.id)
+      );
+      for (const o of nextOrders) {
+        knownOrderIdsRef.current.add(o.id);
+      }
+
+      if (newArrivals.length > 0) {
+        setLatestAlertOrder(newArrivals[0]);
+      }
+
+      setOrders(nextOrders);
+      setSelectedOrder((prev) =>
+        prev ? nextOrders.find((o) => o.id === prev.id) || prev : null
+      );
+    } catch {
+      // Ignore transient network errors; next heartbeat/event will sync
+    } finally {
+      fetchingRef.current = false;
+      if (showSpinner) setRefreshing(false);
+    }
+  }, []);
+
+  // Subscribe to Supabase Realtime broadcast channel + 15s fallback sync
+  useEffect(() => {
+    const supabase = createSupabaseBrowserClient();
+    let channel: ReturnType<NonNullable<typeof supabase>['channel']> | null =
+      null;
+
+    if (supabase) {
+      channel = supabase
+        .channel(ORDERS_REALTIME_CHANNEL)
+        .on('broadcast', { event: ORDERS_REALTIME_EVENT }, () => {
+          fetchLatestOrders(false);
+        })
+        .subscribe((status) => {
+          if (status === 'SUBSCRIBED') {
+            setRealtimeStatus('live');
+          } else if (
+            status === 'CHANNEL_ERROR' ||
+            status === 'TIMED_OUT' ||
+            status === 'CLOSED'
+          ) {
+            setRealtimeStatus('polling');
+          }
+        });
+    } else {
+      setRealtimeStatus('polling');
+    }
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        fetchLatestOrders(false);
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    // Gentle 15s safety-net poll when visible (does NOT extend 10-min idle session)
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        fetchLatestOrders(false);
+      }
+    }, 15_000);
+
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      if (supabase && channel) {
+        supabase.removeChannel(channel);
+      }
+    };
+  }, [fetchLatestOrders]);
 
   // Sync status edits immediately in local table state + modal
   const handleStatusUpdated = (
@@ -73,9 +186,7 @@ export function OrdersPortalClient({ initialOrders }: OrdersPortalClientProps) {
   };
 
   const handleRefresh = () => {
-    setRefreshing(true);
-    router.refresh();
-    setTimeout(() => setRefreshing(false), 600);
+    fetchLatestOrders(true);
   };
 
   // Status counts for tabs
@@ -215,11 +326,28 @@ export function OrdersPortalClient({ initialOrders }: OrdersPortalClientProps) {
     <div className="flex flex-col gap-5">
       {/* Page Title Bar (Shopify Style) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 flex-wrap">
           <h1 className="text-[22px] font-bold tracking-tight text-zinc-950">
             Orders
           </h1>
           <Badge variant="secondary">{orders.length} total</Badge>
+          <Badge
+            variant={realtimeStatus === 'live' ? 'success' : 'outline'}
+            className="gap-1.5"
+          >
+            <span
+              className={`w-2 h-2 rounded-full ${
+                realtimeStatus === 'live'
+                  ? 'bg-emerald-500 animate-pulse'
+                  : 'bg-zinc-400'
+              }`}
+            />
+            {realtimeStatus === 'live'
+              ? 'Live Sync'
+              : realtimeStatus === 'connecting'
+              ? 'Connecting...'
+              : 'Auto Sync'}
+          </Badge>
         </div>
 
         <div className="flex items-center gap-2">
@@ -240,6 +368,41 @@ export function OrdersPortalClient({ initialOrders }: OrdersPortalClientProps) {
           </Button>
         </div>
       </div>
+
+      {/* Live New Order Notification Banner */}
+      {latestAlertOrder && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[13px] text-emerald-950 shadow-2xs">
+          <div className="flex items-center gap-2.5">
+            <BellRing className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>
+              <strong>New order received:</strong> #{latestAlertOrder.orderNumber}{' '}
+              from {latestAlertOrder.firstName}{' '}
+              {latestAlertOrder.lastName || ''} ({latestAlertOrder.city}) ·{' '}
+              <strong>{formatPKR(latestAlertOrder.total)}</strong>
+            </span>
+          </div>
+          <div className="flex items-center gap-2 self-end sm:self-auto">
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => {
+                setSelectedOrder(latestAlertOrder);
+                setLatestAlertOrder(null);
+              }}
+            >
+              View Order
+            </Button>
+            <button
+              type="button"
+              onClick={() => setLatestAlertOrder(null)}
+              aria-label="Dismiss notification"
+              className="p-1 rounded-md text-emerald-700 hover:bg-emerald-100 cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* KPI Metrics Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">

@@ -20,8 +20,11 @@ export async function middleware(req: NextRequest) {
     return res;
   }
 
-  // 2. Protected Admin API: /api/orders/status
-  if (pathname.startsWith('/api/orders/status')) {
+  // 2. Protected Admin APIs: /api/orders/status & /api/adminportal/orders
+  if (
+    pathname.startsWith('/api/orders/status') ||
+    pathname.startsWith('/api/adminportal/orders')
+  ) {
     if (!session) {
       return NextResponse.json(
         { success: false, error: 'Unauthorized' },
@@ -74,5 +77,6 @@ export const config = {
     '/admin',
     '/admin/:path*',
     '/api/orders/status',
+    '/api/adminportal/orders',
   ],
 };

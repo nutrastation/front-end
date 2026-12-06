@@ -1,4 +1,27 @@
 import { createAdminClient } from './supabase/admin';
+import {
+  ORDERS_REALTIME_CHANNEL,
+  ORDERS_REALTIME_EVENT,
+} from './realtime-constants';
+
+async function broadcastOrderChange(
+  supabase: ReturnType<typeof createAdminClient>,
+  payload: {
+    type: 'created' | 'status_updated';
+    orderNumber?: string;
+    orderId?: string;
+  }
+) {
+  if (!supabase) return;
+  const channel = supabase.channel(ORDERS_REALTIME_CHANNEL);
+  try {
+    await channel.httpSend(ORDERS_REALTIME_EVENT, payload);
+  } catch (err) {
+    console.error('Supabase realtime broadcast error:', err);
+  } finally {
+    await supabase.removeChannel(channel).catch(() => {});
+  }
+}
 
 export interface StoredOrder {
   id: string;
@@ -159,6 +182,12 @@ export async function createOrder(
         console.error('Supabase order_items insert error:', itemsError);
       }
 
+      await broadcastOrderChange(supabase, {
+        type: 'created',
+        orderNumber: dbOrder.order_number,
+        orderId: dbOrder.id,
+      });
+
       return {
         ...data,
         id: dbOrder.id,
@@ -250,7 +279,13 @@ export async function updateOrderStatus(
         .from('orders')
         .update({ status })
         .eq(isUuid ? 'id' : 'order_number', orderId);
-      if (!error) return true;
+      if (!error) {
+        await broadcastOrderChange(supabase, {
+          type: 'status_updated',
+          orderId,
+        });
+        return true;
+      }
     } catch (e) {
       console.error('Supabase update order status error:', e);
     }
