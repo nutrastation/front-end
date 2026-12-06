@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getAllOrders } from '@/lib/orders-store';
+import { getAllOrders, isOrdersDatabaseConnected } from '@/lib/orders-store';
 import { requireAdminSession } from '@/lib/admin-auth-server';
 import { OrdersPortalClient } from '@/components/admin/OrdersPortalClient';
 
@@ -16,6 +16,12 @@ export const metadata: Metadata = {
 export default async function AdminPortalPage() {
   await requireAdminSession();
   const orders = await getAllOrders();
+  const databaseConnected = isOrdersDatabaseConnected();
 
-  return <OrdersPortalClient initialOrders={orders} />;
+  return (
+    <OrdersPortalClient
+      initialOrders={orders}
+      databaseConnected={databaseConnected}
+    />
+  );
 }

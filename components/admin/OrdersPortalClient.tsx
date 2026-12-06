@@ -10,6 +10,7 @@ import {
   Inbox,
   BellRing,
   X,
+  AlertTriangle,
 } from 'lucide-react';
 import type { StoredOrder } from '@/lib/orders-store';
 import { createClient as createSupabaseBrowserClient } from '@/lib/supabase/client';
@@ -55,10 +56,15 @@ import {
 
 interface OrdersPortalClientProps {
   initialOrders: StoredOrder[];
+  databaseConnected?: boolean;
 }
 
-export function OrdersPortalClient({ initialOrders }: OrdersPortalClientProps) {
+export function OrdersPortalClient({
+  initialOrders,
+  databaseConnected = true,
+}: OrdersPortalClientProps) {
   const [orders, setOrders] = useState<StoredOrder[]>(initialOrders);
+  const [dbConnected, setDbConnected] = useState<boolean>(databaseConnected);
   const [activeTab, setActiveTab] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedOrder, setSelectedOrder] = useState<StoredOrder | null>(null);
@@ -95,6 +101,10 @@ export function OrdersPortalClient({ initialOrders }: OrdersPortalClientProps) {
       const data = await res.json();
       if (!data.success || !Array.isArray(data.orders)) return;
 
+      if (typeof data.databaseConnected === 'boolean') {
+        setDbConnected(data.databaseConnected);
+      }
+
       const nextOrders = data.orders as StoredOrder[];
 
       // Detect newly arrived orders not yet seen in this session
@@ -109,7 +119,21 @@ export function OrdersPortalClient({ initialOrders }: OrdersPortalClientProps) {
         setLatestAlertOrder(newArrivals[0]);
       }
 
-      setOrders(nextOrders);
+      setOrders((prev) => {
+        // When using temporary memory (no DB), merge instead of wiping with an empty lambda list
+        if (data.databaseConnected === false) {
+          const map = new Map<string, StoredOrder>();
+          for (const o of nextOrders) map.set(o.id, o);
+          for (const o of prev) {
+            if (!map.has(o.id)) map.set(o.id, o);
+          }
+          return Array.from(map.values()).sort(
+            (a, b) =>
+              new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          );
+        }
+        return nextOrders;
+      });
       setSelectedOrder((prev) =>
         prev ? nextOrders.find((o) => o.id === prev.id) || prev : null
       );
@@ -368,6 +392,28 @@ export function OrdersPortalClient({ initialOrders }: OrdersPortalClientProps) {
           </Button>
         </div>
       </div>
+
+      {/* Database Connection Warning (Shown ONLY if Vercel / hosting env vars are missing) */}
+      {!dbConnected && (
+        <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-900 shadow-2xs">
+          <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+          <div className="leading-relaxed">
+            <strong>Database not connected on this deployment:</strong> Orders are currently saved only in temporary server memory and will disappear when the server restarts or scales. Add{' '}
+            <code className="px-1 py-0.5 rounded bg-red-100 font-mono text-[11.5px]">
+              NEXT_PUBLIC_SUPABASE_URL
+            </code>
+            ,{' '}
+            <code className="px-1 py-0.5 rounded bg-red-100 font-mono text-[11.5px]">
+              NEXT_PUBLIC_SUPABASE_ANON_KEY
+            </code>
+            , and{' '}
+            <code className="px-1 py-0.5 rounded bg-red-100 font-mono text-[11.5px]">
+              SUPABASE_SERVICE_ROLE_KEY
+            </code>{' '}
+            in Vercel → Settings → Environment Variables and redeploy so orders are permanently saved.
+          </div>
+        </div>
+      )}
 
       {/* Live New Order Notification Banner */}
       {latestAlertOrder && (

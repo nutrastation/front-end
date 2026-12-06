@@ -4,6 +4,13 @@ import {
   ORDERS_REALTIME_EVENT,
 } from './realtime-constants';
 
+export function isOrdersDatabaseConnected(): boolean {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.SUPABASE_SERVICE_ROLE_KEY
+  );
+}
+
 async function broadcastOrderChange(
   supabase: ReturnType<typeof createAdminClient>,
   payload: {
@@ -148,10 +155,10 @@ export async function createOrder(
           address2: data.address2 || null,
           city: data.city,
           postal_code: data.postalCode || null,
-          subtotal: data.subtotal,
-          discount: data.discount,
-          shipping: data.shipping,
-          total: data.total,
+          subtotal: Math.round(data.subtotal),
+          discount: Math.round(data.discount),
+          shipping: Math.round(data.shipping),
+          total: Math.round(data.total),
           discount_code: data.discountCode || null,
           notes: data.notes || null,
           estimated_delivery: estimatedDelivery,
@@ -170,8 +177,8 @@ export async function createOrder(
         variant_id: item.variantId,
         name: item.name,
         variant_label: item.variantLabel,
-        unit_price: item.unitPrice,
-        qty: item.qty,
+        unit_price: Math.round(item.unitPrice),
+        qty: Math.max(1, Math.round(item.qty)),
       }));
 
       const { error: itemsError } = await supabase

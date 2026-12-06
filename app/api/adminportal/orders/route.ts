@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getAllOrders } from '@/lib/orders-store';
+import { getAllOrders, isOrdersDatabaseConnected } from '@/lib/orders-store';
 import { ADMIN_SESSION_COOKIE, verifyAdminSessionToken } from '@/lib/admin-auth';
 
 export const dynamic = 'force-dynamic';
@@ -17,8 +17,14 @@ export async function GET(req: NextRequest) {
 
   try {
     const orders = await getAllOrders();
+    const databaseConnected = isOrdersDatabaseConnected();
     return NextResponse.json(
-      { success: true, orders, syncedAt: new Date().toISOString() },
+      {
+        success: true,
+        orders,
+        databaseConnected,
+        syncedAt: new Date().toISOString(),
+      },
       { headers: { 'Cache-Control': 'no-store, private' } }
     );
   } catch (e: unknown) {
