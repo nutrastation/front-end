@@ -231,7 +231,7 @@ export default function CheckoutPage() {
                       type="tel"
                       name="phone"
                       required
-                      placeholder="0300 1234567, +92 300 1234567, or +1 / +44..."
+                      placeholder="Your mobile number"
                       value={formData.phone}
                       onChange={handleChange}
                       className="w-full h-[54px] px-4 rounded-[12px] bg-white border-[1.5px] border-[var(--ns-line)] text-[15px] outline-none focus:border-[var(--ns-green)] text-[var(--ns-ink)]"
@@ -248,7 +248,7 @@ export default function CheckoutPage() {
                     <input
                       type="email"
                       name="email"
-                      placeholder="you@example.com"
+                      placeholder="Your email address"
                       value={formData.email}
                       onChange={handleChange}
                       className="w-full h-[54px] px-4 rounded-[12px] bg-white border-[1.5px] border-[var(--ns-line)] text-[15px] outline-none focus:border-[var(--ns-green)] text-[var(--ns-ink)]"
