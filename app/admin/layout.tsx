@@ -8,12 +8,14 @@ import {
   ArrowLeft,
   ExternalLink,
 } from 'lucide-react';
+import { requireAdminSession } from '@/lib/admin-auth-server';
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  await requireAdminSession();
   return (
     <div className="min-h-screen bg-neutral-50 flex flex-col md:flex-row">
       {/* Sidebar */}

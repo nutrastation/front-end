@@ -2,12 +2,16 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ExternalLink, ShoppingBag } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { AdminLogoutButton } from '@/components/admin/AdminLogoutButton';
+import { requireAdminSession } from '@/lib/admin-auth-server';
 
-export default function AdminPortalLayout({
+export default async function ProtectedAdminPortalLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  await requireAdminSession();
+
   return (
     <div className="min-h-screen bg-[#f1f1f2] text-zinc-950 flex flex-col">
       {/* Shopify-style Top Dark Backend Bar */}
@@ -20,7 +24,7 @@ export default function AdminPortalLayout({
                 alt="NutraStation"
                 width={126}
                 height={26}
-                className="w-[120px] sm:w-[130px] h-auto object-contain"
+                className="w-[115px] sm:w-[130px] h-auto object-contain"
               />
             </Link>
             <span className="h-4 w-[1px] bg-white/20" />
@@ -30,15 +34,19 @@ export default function AdminPortalLayout({
             </Badge>
           </div>
 
-          <Link
-            href="/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-zinc-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
-          >
-            <span>Storefront</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </Link>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              href="/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-zinc-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
+            >
+              <span className="hidden sm:inline">Storefront</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </Link>
+            <span className="h-4 w-[1px] bg-white/15" />
+            <AdminLogoutButton />
+          </div>
         </div>
       </header>
 

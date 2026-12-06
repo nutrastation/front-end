@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { getOrderByNumber } from '@/lib/orders-store';
+import { requireAdminSession } from '@/lib/admin-auth-server';
 import { Button } from '@/components/ui/button';
 import { OrderDetailContent } from '@/components/admin/OrderDetailContent';
 
@@ -28,6 +29,7 @@ export async function generateMetadata({
 export default async function AdminPortalOrderPage({
   params,
 }: AdminPortalOrderPageProps) {
+  await requireAdminSession();
   const { orderNumber } = await params;
   const order = await getOrderByNumber(orderNumber);
 
