@@ -1,0 +1,529 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import {
+  Search,
+  RefreshCw,
+  Download,
+  MessageCircle,
+  Eye,
+  Inbox,
+} from 'lucide-react';
+import { StoredOrder } from '@/lib/orders-store';
+import { formatPKR } from '@/lib/format';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog';
+import { OrderDetailContent } from './OrderDetailContent';
+import {
+  ORDER_STATUS_CONFIG,
+  ORDER_STATUS_LIST,
+  formatOrderShortDatePKT,
+  formatOrderDateTimePKT,
+  getTotalUnits,
+  buildCustomerWhatsAppUrl,
+} from './order-helpers';
+
+interface OrdersPortalClientProps {
+  initialOrders: StoredOrder[];
+}
+
+export function OrdersPortalClient({ initialOrders }: OrdersPortalClientProps) {
+  const router = useRouter();
+  const [orders, setOrders] = useState<StoredOrder[]>(initialOrders);
+  const [activeTab, setActiveTab] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedOrder, setSelectedOrder] = useState<StoredOrder | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+
+  // Sync status edits immediately in local table state + modal
+  const handleStatusUpdated = (
+    orderId: string,
+    nextStatus: StoredOrder['status']
+  ) => {
+    setOrders((prev) =>
+      prev.map((o) => (o.id === orderId ? { ...o, status: nextStatus } : o))
+    );
+    setSelectedOrder((prev) =>
+      prev && prev.id === orderId ? { ...prev, status: nextStatus } : prev
+    );
+  };
+
+  const handleRefresh = () => {
+    setRefreshing(true);
+    router.refresh();
+    setTimeout(() => setRefreshing(false), 600);
+  };
+
+  // Status counts for tabs
+  const statusCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: orders.length };
+    for (const s of ORDER_STATUS_LIST) {
+      counts[s] = 0;
+    }
+    for (const o of orders) {
+      counts[o.status] = (counts[o.status] || 0) + 1;
+    }
+    return counts;
+  }, [orders]);
+
+  // Filtered list by tab + search query
+  const filteredOrders = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return orders.filter((order) => {
+      if (activeTab !== 'all' && order.status !== activeTab) {
+        return false;
+      }
+      if (!q) return true;
+
+      const haystack = [
+        order.orderNumber,
+        order.firstName,
+        order.lastName || '',
+        order.phone,
+        order.email || '',
+        order.city,
+        order.address,
+        order.address2 || '',
+        order.postalCode || '',
+        order.notes || '',
+        order.discountCode || '',
+        ...order.items.map((i) => `${i.name} ${i.variantLabel}`),
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      return haystack.includes(q);
+    });
+  }, [orders, activeTab, searchQuery]);
+
+  // KPI metrics
+  const metrics = useMemo(() => {
+    const totalUnits = orders.reduce((acc, o) => acc + getTotalUnits(o), 0);
+    const pendingOrders = orders.filter((o) => o.status === 'pending');
+    const pendingValue = pendingOrders.reduce((acc, o) => acc + o.total, 0);
+    const activeDispatch = orders.filter(
+      (o) => o.status === 'confirmed' || o.status === 'dispatched'
+    ).length;
+    const validOrders = orders.filter(
+      (o) => o.status !== 'cancelled' && o.status !== 'returned'
+    );
+    const grossRevenue = validOrders.reduce((acc, o) => acc + o.total, 0);
+
+    return {
+      totalOrders: orders.length,
+      totalUnits,
+      pendingCount: pendingOrders.length,
+      pendingValue,
+      activeDispatch,
+      grossRevenue,
+      validCount: validOrders.length,
+    };
+  }, [orders]);
+
+  const handleExportCsv = () => {
+    const headers = [
+      'Order Number',
+      'Status',
+      'Placed At (PKT)',
+      'First Name',
+      'Last Name',
+      'Phone',
+      'Email',
+      'Address',
+      'Apartment/Landmark',
+      'City',
+      'Postal Code',
+      'Notes',
+      'Items Ordered',
+      'Total Units',
+      'Subtotal (PKR)',
+      'Discount (PKR)',
+      'Discount Code',
+      'Shipping (PKR)',
+      'Total COD (PKR)',
+    ];
+
+    const escapeCsv = (val: string | number) => {
+      const str = String(val ?? '');
+      return `"${str.replace(/"/g, '""')}"`;
+    };
+
+    const rows = filteredOrders.map((o) => {
+      const itemsSummary = o.items
+        .map((i) => `${i.name} (${i.variantLabel}) x${i.qty} @ ${i.unitPrice}`)
+        .join(' | ');
+      return [
+        o.orderNumber,
+        o.status,
+        formatOrderDateTimePKT(o.createdAt),
+        o.firstName,
+        o.lastName || '',
+        o.phone,
+        o.email || '',
+        o.address,
+        o.address2 || '',
+        o.city,
+        o.postalCode || '',
+        o.notes || '',
+        itemsSummary,
+        getTotalUnits(o),
+        o.subtotal,
+        o.discount,
+        o.discountCode || '',
+        o.shipping,
+        o.total,
+      ]
+        .map(escapeCsv)
+        .join(',');
+    });
+
+    const csv = [headers.map(escapeCsv).join(','), ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `nutrastation-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="flex flex-col gap-5">
+      {/* Page Title Bar (Shopify Style) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <h1 className="text-[22px] font-bold tracking-tight text-zinc-950">
+            Orders
+          </h1>
+          <Badge variant="secondary">{orders.length} total</Badge>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="default"
+            onClick={handleExportCsv}
+            disabled={filteredOrders.length === 0}
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Export CSV</span>
+          </Button>
+          <Button variant="outline" size="default" onClick={handleRefresh}>
+            <RefreshCw
+              className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`}
+            />
+            <span>Refresh</span>
+          </Button>
+        </div>
+      </div>
+
+      {/* KPI Metrics Row */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <Card>
+          <CardHeader className="pb-1.5 pt-4 px-4">
+            <CardTitle className="text-[12px] font-medium text-zinc-500">
+              Total Orders
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="px-4 pb-4">
+            <p className="text-[22px] font-bold text-zinc-950 tabular-nums">
+              {metrics.totalOrders}
+            </p>
+            <p className="text-[11.5px] text-zinc-500 mt-0.5">
+              {metrics.totalUnits} total units ordered
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-1.5 pt-4 px-4">
+            <CardTitle className="text-[12px] font-medium text-zinc-500">
+              Pending Confirmation
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="px-4 pb-4">
+            <p className="text-[22px] font-bold text-amber-700 tabular-nums">
+              {metrics.pendingCount}
+            </p>
+            <p className="text-[11.5px] text-zinc-500 mt-0.5">
+              {formatPKR(metrics.pendingValue)} COD awaiting call
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-1.5 pt-4 px-4">
+            <CardTitle className="text-[12px] font-medium text-zinc-500">
+              Confirmed & Dispatched
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="px-4 pb-4">
+            <p className="text-[22px] font-bold text-sky-700 tabular-nums">
+              {metrics.activeDispatch}
+            </p>
+            <p className="text-[11.5px] text-zinc-500 mt-0.5">
+              In active fulfillment
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-1.5 pt-4 px-4">
+            <CardTitle className="text-[12px] font-medium text-zinc-500">
+              Net Order Value
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="px-4 pb-4">
+            <p className="text-[22px] font-bold text-[var(--ns-green)] tabular-nums">
+              {formatPKR(metrics.grossRevenue)}
+            </p>
+            <p className="text-[11.5px] text-zinc-500 mt-0.5">
+              Across {metrics.validCount} active order
+              {metrics.validCount === 1 ? '' : 's'}
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Main Orders Table Card */}
+      <Card className="overflow-hidden">
+        {/* Toolbar: Status Tabs + Search Input */}
+        <div className="p-3.5 sm:p-4 border-b border-zinc-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white">
+          <Tabs value={activeTab} onValueChange={setActiveTab}>
+            <TabsList>
+              <TabsTrigger value="all">
+                All
+                <span className="text-[11px] text-zinc-400 font-normal">
+                  {statusCounts.all}
+                </span>
+              </TabsTrigger>
+              {ORDER_STATUS_LIST.map((s) => (
+                <TabsTrigger key={s} value={s}>
+                  {ORDER_STATUS_CONFIG[s].label}
+                  {statusCounts[s] > 0 && (
+                    <span className="text-[11px] text-zinc-400 font-normal">
+                      {statusCounts[s]}
+                    </span>
+                  )}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+
+          <div className="relative w-full lg:w-[320px]">
+            <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search #, customer, phone, city, product..."
+              className="pl-8"
+            />
+          </div>
+        </div>
+
+        {/* Table Content */}
+        {filteredOrders.length === 0 ? (
+          <div className="py-16 px-4 text-center flex flex-col items-center gap-2">
+            <div className="w-11 h-11 rounded-full bg-zinc-100 text-zinc-400 flex items-center justify-center">
+              <Inbox className="w-5 h-5" />
+            </div>
+            <p className="text-[14px] font-semibold text-zinc-800">
+              {orders.length === 0
+                ? 'No orders placed yet'
+                : 'No orders match your filter'}
+            </p>
+            <p className="text-[12.5px] text-zinc-500 max-w-[380px]">
+              {orders.length === 0
+                ? 'When customers complete Cash on Delivery checkout on nutrastation.co, every order detail and item quantity will appear here.'
+                : 'Try switching the status tab or clearing your search query.'}
+            </p>
+          </div>
+        ) : (
+          <Table>
+            <TableHeader>
+              <TableRow className="hover:bg-transparent">
+                <TableHead>Order</TableHead>
+                <TableHead>Placed (PKT)</TableHead>
+                <TableHead>Customer</TableHead>
+                <TableHead>Destination</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Items & Qty</TableHead>
+                <TableHead className="text-right">Total (COD)</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {filteredOrders.map((order) => {
+                const statusMeta =
+                  ORDER_STATUS_CONFIG[order.status] || ORDER_STATUS_CONFIG.pending;
+                const totalUnits = getTotalUnits(order);
+                const fullName = [order.firstName, order.lastName]
+                  .filter(Boolean)
+                  .join(' ');
+                const firstItem = order.items[0];
+                const extraItemsCount = order.items.length - 1;
+
+                return (
+                  <TableRow
+                    key={order.id}
+                    onClick={() => setSelectedOrder(order)}
+                    className="cursor-pointer"
+                  >
+                    <TableCell className="font-bold text-zinc-950 whitespace-nowrap">
+                      #{order.orderNumber}
+                    </TableCell>
+
+                    <TableCell className="text-[12.5px] text-zinc-500 whitespace-nowrap">
+                      {formatOrderShortDatePKT(order.createdAt)}
+                    </TableCell>
+
+                    <TableCell>
+                      <div className="flex flex-col">
+                        <span className="font-semibold text-zinc-900">
+                          {fullName}
+                        </span>
+                        <span className="text-[12px] font-mono text-zinc-500">
+                          {order.phone}
+                        </span>
+                      </div>
+                    </TableCell>
+
+                    <TableCell>
+                      <div className="flex flex-col max-w-[200px]">
+                        <span className="font-medium text-zinc-800">
+                          {order.city}
+                        </span>
+                        <span className="text-[11.5px] text-zinc-500 truncate">
+                          {order.address}
+                        </span>
+                      </div>
+                    </TableCell>
+
+                    <TableCell>
+                      <Badge variant={statusMeta.badgeVariant}>
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${statusMeta.dotClass}`}
+                        />
+                        {statusMeta.label}
+                      </Badge>
+                    </TableCell>
+
+                    <TableCell>
+                      <div className="flex flex-col">
+                        <span className="text-[12.5px] font-medium text-zinc-900">
+                          {firstItem
+                            ? `${firstItem.name} × ${firstItem.qty}`
+                            : '—'}
+                          {extraItemsCount > 0 && (
+                            <span className="text-zinc-500 font-normal">
+                              {' '}
+                              +{extraItemsCount} more
+                            </span>
+                          )}
+                        </span>
+                        <span className="text-[11.5px] text-zinc-500">
+                          {totalUnits} unit{totalUnits === 1 ? '' : 's'} total
+                        </span>
+                      </div>
+                    </TableCell>
+
+                    <TableCell className="text-right font-bold text-zinc-950 tabular-nums whitespace-nowrap">
+                      {formatPKR(order.total)}
+                    </TableCell>
+
+                    <TableCell
+                      className="text-right whitespace-nowrap"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="inline-flex items-center gap-1.5">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setSelectedOrder(order)}
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>View</span>
+                        </Button>
+
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          className="h-7 w-7 text-[var(--ns-whatsapp)] hover:text-[var(--ns-whatsapp)]"
+                          asChild
+                        >
+                          <a
+                            href={buildCustomerWhatsAppUrl(order)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Message customer on WhatsApp"
+                            aria-label={`Message ${order.firstName} on WhatsApp`}
+                          >
+                            <MessageCircle className="w-3.5 h-3.5" />
+                          </a>
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        )}
+      </Card>
+
+      {/* Shopify-Style Instant Order Inspector Dialog */}
+      <Dialog
+        open={Boolean(selectedOrder)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedOrder(null);
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              Order #{selectedOrder?.orderNumber} — Customer & Fulfillment Details
+            </DialogTitle>
+            <DialogDescription>
+              Complete checkout information entered by customer and ordered product quantities.
+            </DialogDescription>
+          </DialogHeader>
+
+          {selectedOrder && (
+            <div className="p-4 sm:p-5">
+              <OrderDetailContent
+                order={selectedOrder}
+                onStatusUpdated={handleStatusUpdated}
+                showFullPageLink={true}
+              />
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}

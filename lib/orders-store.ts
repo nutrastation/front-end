@@ -239,13 +239,17 @@ export async function updateOrderStatus(
   status: StoredOrder['status']
 ): Promise<boolean> {
   const supabase = createAdminClient();
+  const isUuid =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+      orderId
+    );
 
   if (supabase) {
     try {
       const { error } = await supabase
         .from('orders')
         .update({ status })
-        .eq('id', orderId);
+        .eq(isUuid ? 'id' : 'order_number', orderId);
       if (!error) return true;
     } catch (e) {
       console.error('Supabase update order status error:', e);
