@@ -5,6 +5,7 @@ import { ProductDetailView } from '@/components/store/ProductDetailView';
 import { ProductGrid } from '@/components/store/ProductGrid';
 import { getProductBySlug, getProducts } from '@/lib/data/products';
 import { PRODUCTS } from '@/lib/seed-data';
+import { SITE_URL } from '@/lib/site';
 import { Star } from 'lucide-react';
 
 interface ProductPageProps {
@@ -64,7 +65,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     '@type': 'Product',
     name: product.name,
     description: product.description,
-    image: `https://nutrastation.co${product.imageUrl}`,
+    image: `${SITE_URL}${product.imageUrl}`,
     brand: {
       '@type': 'Brand',
       name: 'NutraStation',
@@ -74,7 +75,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       priceCurrency: 'PKR',
       price: product.variants[0].price,
       availability: 'https://schema.org/InStock',
-      url: `https://nutrastation.co/products/${product.slug}`,
+      url: `${SITE_URL}/products/${product.slug}`,
     },
     aggregateRating: product.rating
       ? {

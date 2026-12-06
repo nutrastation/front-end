@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next';
 import { PRODUCTS, CATEGORIES } from '@/lib/seed-data';
+import { SITE_URL } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://nutrastation.co';
+  const baseUrl = SITE_URL;
   const now = new Date();
 
   // Core static routes

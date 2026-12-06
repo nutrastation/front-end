@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Figtree } from 'next/font/google';
+import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
 const figtree = Figtree({
@@ -10,9 +11,10 @@ const figtree = Figtree({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://nutrastation.co'
-  ),
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: './',
+  },
   title: {
     default: 'NutraStation | Organic Skincare & Superfoods Made in Pakistan',
     template: '%s | NutraStation',
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_PK',
-    url: 'https://nutrastation.co',
+    url: SITE_URL,
     siteName: 'NutraStation',
     title: 'NutraStation | Organic Skincare & Superfoods',
     description:

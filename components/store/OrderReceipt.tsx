@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { StoredOrder } from '@/lib/orders-store';
 import { formatPKR } from '@/lib/format';
+import { SITE_URL } from '@/lib/site';
 
 interface OrderReceiptProps {
   order: StoredOrder;
@@ -88,7 +89,7 @@ export function OrderReceipt({ order, waNumber }: OrderReceiptProps) {
     if (typeof window !== 'undefined') {
       return window.location.href;
     }
-    return `https://nutrastation.co/checkout/thank-you/${order.orderNumber}`;
+    return `${SITE_URL}/checkout/thank-you/${order.orderNumber}`;
   };
 
   const buildShareText = () => {
