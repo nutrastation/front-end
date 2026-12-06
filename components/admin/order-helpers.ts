@@ -84,9 +84,17 @@ export function getTotalUnits(order: StoredOrder): number {
 }
 
 export function buildCustomerWhatsAppUrl(order: StoredOrder): string {
-  let cleanPhone = order.phone.replace(/[^0-9]/g, '');
-  if (cleanPhone.startsWith('0')) {
+  const trimmed = order.phone.trim();
+  let cleanPhone = trimmed.replace(/[^0-9]/g, '');
+
+  if (cleanPhone.startsWith('00')) {
+    cleanPhone = cleanPhone.slice(2);
+  } else if (cleanPhone.startsWith('920')) {
+    cleanPhone = `92${cleanPhone.slice(3)}`;
+  } else if (cleanPhone.startsWith('0')) {
     cleanPhone = `92${cleanPhone.slice(1)}`;
+  } else if (/^3\d{9}$/.test(cleanPhone)) {
+    cleanPhone = `92${cleanPhone}`;
   }
 
   const itemLines = order.items

@@ -1,16 +1,47 @@
 import { z } from 'zod';
 
-// Pakistan phone number validator (0300 1234567, 03001234567, +92 300 1234567, etc.)
-export const pkPhoneRegex = /^(\+92|0)?3[0-9]{2}[-\s]?[0-9]{7}$/;
+// Permissive phone character check (optional leading +, digits, spaces, dashes, parens, dots)
+export const phoneCharactersRegex = /^\+?[\d\s().-]+$/;
+
+/**
+ * Validates Pakistani mobile/landline formats (03..., 3..., 92..., +92..., +92 03..., 0092...)
+ * as well as international phone numbers (+1..., +44..., +971..., 00..., etc.).
+ */
+export function isValidPhoneNumber(raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!trimmed || !phoneCharactersRegex.test(trimmed)) {
+    return false;
+  }
+
+  const digits = trimmed.replace(/\D/g, '');
+
+  // Reject trivial repeated-digit strings like 0000000 or 1111111111
+  if (/^(\d)\1+$/.test(digits)) {
+    return false;
+  }
+
+  // International IDD prefix "00..." allows 9..17 digits (e.g. 00923001234567 or 00971501234567)
+  if (trimmed.startsWith('00')) {
+    return digits.length >= 9 && digits.length <= 17;
+  }
+
+  // Allow +92 03xx xxxxxxx (13 digits with common accidental leading 0 after +92)
+  if (/^\+?920[1-9]\d{8,10}$/.test(digits)) {
+    return true;
+  }
+
+  // Standard E.164 & local numbers: 7 to 15 digits
+  return digits.length >= 7 && digits.length <= 15;
+}
 
 export const checkoutFormSchema = z.object({
   phone: z
     .string()
-    .min(10, 'Please enter a valid Pakistani phone number')
-    .regex(
-      pkPhoneRegex,
-      'Must be a valid Pakistan mobile number (e.g. 0300 1234567 or +92 300 1234567)'
-    ),
+    .trim()
+    .refine(isValidPhoneNumber, {
+      message:
+        'Please enter a valid phone number (e.g. 0300 1234567, +92 300 1234567, or +44 / +1 international format)',
+    }),
   email: z
     .string()
     .email('Please enter a valid email address')

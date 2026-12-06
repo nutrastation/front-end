@@ -18,10 +18,11 @@ export async function POST(req: NextRequest) {
     // 1. Validate customer checkout details
     const parsedCustomer = checkoutFormSchema.safeParse(customer);
     if (!parsedCustomer.success) {
+      const firstIssue = parsedCustomer.error.issues[0]?.message;
       return NextResponse.json(
         {
           success: false,
-          error: 'Invalid customer information',
+          error: firstIssue || 'Invalid customer information',
           details: parsedCustomer.error.flatten(),
         },
         { status: 400 }

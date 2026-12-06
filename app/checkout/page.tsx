@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useCartStore } from '@/lib/cart-store';
 import { formatPKR } from '@/lib/format';
+import { isValidPhoneNumber } from '@/lib/validators';
 import { OrderSummary } from '@/components/checkout/OrderSummary';
 
 const PAKISTAN_CITIES = [
@@ -73,8 +74,10 @@ export default function CheckoutPage() {
       return;
     }
 
-    if (!formData.phone || formData.phone.length < 10) {
-      setErrorMessage('Please enter a valid Pakistani mobile number (e.g. 0300 1234567).');
+    if (!isValidPhoneNumber(formData.phone)) {
+      setErrorMessage(
+        'Please enter a valid mobile or phone number (e.g. 0300 1234567, +92 300 1234567, or international format).'
+      );
       return;
     }
 
@@ -228,13 +231,13 @@ export default function CheckoutPage() {
                       type="tel"
                       name="phone"
                       required
-                      placeholder="03xx xxxxxxx or +92 3xx..."
+                      placeholder="0300 1234567, +92 300 1234567, or +1 / +44..."
                       value={formData.phone}
                       onChange={handleChange}
                       className="w-full h-[54px] px-4 rounded-[12px] bg-white border-[1.5px] border-[var(--ns-line)] text-[15px] outline-none focus:border-[var(--ns-green)] text-[var(--ns-ink)]"
                     />
                     <p className="text-[12px] text-[var(--ns-muted)] mt-1">
-                      We message on WhatsApp to confirm your order before dispatch.
+                      Accepts Pakistani (03xx, +92, 92) and international numbers. We message on WhatsApp to confirm before dispatch.
                     </p>
                   </div>
 
