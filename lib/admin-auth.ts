@@ -1,5 +1,5 @@
 export const ADMIN_SESSION_COOKIE = 'ns_admin_session';
-export const ADMIN_SESSION_MAX_AGE_SECONDS = 60 * 60 * 24; // 24 hours
+export const ADMIN_IDLE_TIMEOUT_SECONDS = 10 * 60; // 10 minutes of inactivity
 
 const PASSWORD_SALT = 'nutrastation-admin-v1';
 const DEFAULT_PASSWORD_HASH =
@@ -112,14 +112,25 @@ export interface AdminSessionPayload {
   exp: number;
 }
 
+export function getSessionCookieOptions(isHttps: boolean) {
+  return {
+    httpOnly: true,
+    sameSite: 'lax' as const,
+    secure: process.env.NODE_ENV === 'production' && isHttps,
+    path: '/',
+    maxAge: ADMIN_IDLE_TIMEOUT_SECONDS,
+  };
+}
+
 export async function createAdminSessionToken(
-  adminId: string
+  adminId: string,
+  ttlSeconds: number = ADMIN_IDLE_TIMEOUT_SECONDS
 ): Promise<string> {
   const now = Date.now();
   const payload: AdminSessionPayload = {
     sub: adminId,
     iat: now,
-    exp: now + ADMIN_SESSION_MAX_AGE_SECONDS * 1000,
+    exp: now + ttlSeconds * 1000,
   };
   const payloadBytes = encoder.encode(JSON.stringify(payload));
   const payloadB64 = toBase64Url(payloadBytes);

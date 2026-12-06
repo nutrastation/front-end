@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { updateOrderStatus } from '@/lib/orders-store';
-import { ADMIN_SESSION_COOKIE, verifyAdminSessionToken } from '@/lib/admin-auth';
+import {
+  ADMIN_SESSION_COOKIE,
+  createAdminSessionToken,
+  getSessionCookieOptions,
+  verifyAdminSessionToken,
+} from '@/lib/admin-auth';
 
 const VALID_STATUSES = new Set([
   'pending',
@@ -32,7 +37,20 @@ export async function POST(req: NextRequest) {
     }
 
     const updated = await updateOrderStatus(orderId, status);
-    return NextResponse.json({ success: updated });
+
+    // Refresh sliding 10-minute idle cookie on active mutation
+    const freshToken = await createAdminSessionToken(session.sub);
+    const isHttps =
+      req.nextUrl.protocol === 'https:' ||
+      req.headers.get('x-forwarded-proto') === 'https';
+
+    const res = NextResponse.json({ success: updated });
+    res.cookies.set(
+      ADMIN_SESSION_COOKIE,
+      freshToken,
+      getSessionCookieOptions(isHttps)
+    );
+    return res;
   } catch (e: unknown) {
     const message = e instanceof Error ? e.message : 'Unknown error';
     return NextResponse.json(

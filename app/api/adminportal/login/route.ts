@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
   ADMIN_SESSION_COOKIE,
-  ADMIN_SESSION_MAX_AGE_SECONDS,
   createAdminSessionToken,
+  getSessionCookieOptions,
   verifyAdminCredentials,
 } from '@/lib/admin-auth';
 
@@ -94,13 +94,11 @@ export async function POST(req: NextRequest) {
       req.nextUrl.protocol === 'https:' ||
       req.headers.get('x-forwarded-proto') === 'https';
 
-    response.cookies.set(ADMIN_SESSION_COOKIE, token, {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production' && isHttps,
-      path: '/',
-      maxAge: ADMIN_SESSION_MAX_AGE_SECONDS,
-    });
+    response.cookies.set(
+      ADMIN_SESSION_COOKIE,
+      token,
+      getSessionCookieOptions(isHttps)
+    );
 
     return response;
   } catch {

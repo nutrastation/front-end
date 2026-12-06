@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { ExternalLink, ShoppingBag } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { AdminLogoutButton } from '@/components/admin/AdminLogoutButton';
+import { AdminIdleGuard } from '@/components/admin/AdminIdleGuard';
 import { requireAdminSession } from '@/lib/admin-auth-server';
 
 export default async function ProtectedAdminPortalLayout({
@@ -14,6 +15,7 @@ export default async function ProtectedAdminPortalLayout({
 
   return (
     <div className="min-h-screen bg-[#f1f1f2] text-zinc-950 flex flex-col">
+      <AdminIdleGuard />
       {/* Shopify-style Top Dark Backend Bar */}
       <header className="sticky top-0 z-40 h-14 bg-[#1a1a1a] text-white border-b border-white/10">
         <div className="max-w-[1360px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">

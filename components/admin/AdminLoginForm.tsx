@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Lock, Eye, EyeOff, AlertCircle, ShieldCheck } from 'lucide-react';
+import { Lock, Eye, EyeOff, AlertCircle, ShieldCheck, Clock } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -15,9 +15,10 @@ import { Button } from '@/components/ui/button';
 
 interface AdminLoginFormProps {
   nextPath?: string;
+  reason?: string;
 }
 
-export function AdminLoginForm({ nextPath }: AdminLoginFormProps) {
+export function AdminLoginForm({ nextPath, reason }: AdminLoginFormProps) {
   const router = useRouter();
   const [adminId, setAdminId] = useState('');
   const [password, setPassword] = useState('');
@@ -81,6 +82,13 @@ export function AdminLoginForm({ nextPath }: AdminLoginFormProps) {
 
       <CardContent className="pt-5">
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          {reason === 'timeout' && !error && (
+            <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-[12.5px] text-amber-800">
+              <Clock className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>You were signed out automatically after 10 minutes of inactivity.</span>
+            </div>
+          )}
+
           {error && (
             <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-[12.5px] text-red-700">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />

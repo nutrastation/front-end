@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 interface LoginPageProps {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string; reason?: string }>;
 }
 
 export default async function AdminPortalLoginPage({
@@ -29,7 +29,7 @@ export default async function AdminPortalLoginPage({
     redirect('/adminportal');
   }
 
-  const { next } = await searchParams;
+  const { next, reason } = await searchParams;
 
   return (
     <div className="min-h-screen bg-[#f1f1f2] text-zinc-950 flex flex-col">
@@ -63,7 +63,7 @@ export default async function AdminPortalLoginPage({
 
       {/* Centered Sign In Card */}
       <main className="flex-1 flex items-center justify-center px-4 py-12">
-        <AdminLoginForm nextPath={next} />
+        <AdminLoginForm nextPath={next} reason={reason} />
       </main>
     </div>
   );

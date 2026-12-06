@@ -40,7 +40,20 @@ export async function middleware(req: NextRequest) {
     ) {
       loginUrl.searchParams.set('next', pathname);
     }
-    return NextResponse.redirect(loginUrl);
+    if (token) {
+      // Token was present but expired or invalid
+      loginUrl.searchParams.set('reason', 'timeout');
+    }
+    const res = NextResponse.redirect(loginUrl);
+    if (token) {
+      res.cookies.set(ADMIN_SESSION_COOKIE, '', {
+        httpOnly: true,
+        sameSite: 'lax',
+        path: '/',
+        maxAge: 0,
+      });
+    }
+    return res;
   }
 
   // Legacy /admin routes redirect directly into the secured /adminportal
@@ -55,5 +68,11 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/adminportal', '/adminportal/:path*', '/admin', '/admin/:path*', '/api/orders/status'],
+  matcher: [
+    '/adminportal',
+    '/adminportal/:path*',
+    '/admin',
+    '/admin/:path*',
+    '/api/orders/status',
+  ],
 };
