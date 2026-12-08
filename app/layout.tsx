@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Figtree } from 'next/font/google';
 import { SITE_URL } from '@/lib/site';
+import { MetaPixel } from '@/components/analytics/MetaPixel';
 import './globals.css';
 
 const figtree = Figtree({
@@ -63,6 +64,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={figtree.variable}>
       <body className="min-h-screen bg-[var(--ns-surface)] text-[var(--ns-ink)] antialiased selection:bg-[var(--ns-green-100)] selection:text-[var(--ns-green)]">
+        <MetaPixel />
         {children}
       </body>
     </html>

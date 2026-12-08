@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Product, ProductVariant } from '@/lib/seed-data';
 import { useCartStore } from '@/lib/cart-store';
+import { trackViewContent } from '@/lib/meta-pixel';
 import { formatPKR } from '@/lib/format';
 import { QtyStepper } from './QtyStepper';
 import { Badge } from './Badge';
@@ -40,6 +41,15 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
     duration: 25,
   });
   const [selectedIndex, setSelectedIndex] = useState(0);
+
+  useEffect(() => {
+    trackViewContent({
+      id: product.id,
+      name: product.name,
+      category: product.category,
+      price: product.variants[0]?.price || 0,
+    });
+  }, [product.id, product.name, product.category, product.variants]);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;

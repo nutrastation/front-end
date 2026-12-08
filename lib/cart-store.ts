@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { calculateCartTotals, PricingResult } from './pricing';
+import { trackAddToCart } from './meta-pixel';
 
 export interface CartItem {
   id: string; // Product id
@@ -72,6 +73,14 @@ export const useCartStore = create<CartStore>()(
           }
 
           return { items: newItems, isOpen: true };
+        });
+
+        trackAddToCart({
+          id: item.id,
+          name: item.name,
+          variantLabel: item.variantLabel,
+          price: item.unitPrice,
+          qty,
         });
       },
 

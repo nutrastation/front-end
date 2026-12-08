@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Mail, CheckCircle2 } from 'lucide-react';
+import { trackLead } from '@/lib/meta-pixel';
 
 export function Newsletter() {
   const [email, setEmail] = useState('');
@@ -29,6 +30,7 @@ export function Newsletter() {
       });
 
       if (res.ok) {
+        trackLead({ source: 'newsletter' });
         setStatus('success');
         setEmail('');
       } else {

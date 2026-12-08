@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { StoredOrder } from '@/lib/orders-store';
 import { formatPKR } from '@/lib/format';
+import { trackPurchase } from '@/lib/meta-pixel';
 import { STORE_CONTACT } from '@/lib/site';
 import { SITE_URL } from '@/lib/site';
 
@@ -61,6 +62,16 @@ function formatShortDatePKT(date: Date): string {
 
 export function OrderReceipt({ order, waNumber }: OrderReceiptProps) {
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const numItems = order.items.reduce((sum, item) => sum + item.qty, 0);
+    trackPurchase({
+      orderNumber: order.orderNumber,
+      contentIds: order.items.map((item) => item.productId),
+      numItems,
+      value: order.total,
+    });
+  }, [order.orderNumber, order.items, order.total]);
 
   const placedDate = new Date(order.createdAt);
   const placedFormatted = formatDateTimePKT(order.createdAt);

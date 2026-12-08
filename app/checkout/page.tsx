@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -12,6 +12,7 @@ import {
 import { useCartStore } from '@/lib/cart-store';
 import { formatPKR } from '@/lib/format';
 import { isValidPhoneNumber } from '@/lib/validators';
+import { trackInitiateCheckout } from '@/lib/meta-pixel';
 import { OrderSummary } from '@/components/checkout/OrderSummary';
 
 const PAKISTAN_CITIES = [
@@ -46,6 +47,18 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [placedOrderNumber, setPlacedOrderNumber] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
+  const initiatedCheckoutTrackedRef = useRef(false);
+
+  useEffect(() => {
+    if (initiatedCheckoutTrackedRef.current || items.length === 0) return;
+    initiatedCheckoutTrackedRef.current = true;
+    const numItems = items.reduce((sum, i) => sum + i.qty, 0);
+    trackInitiateCheckout({
+      contentIds: items.map((i) => i.id),
+      numItems,
+      value: totals.total,
+    });
+  }, [items, totals.total]);
 
   // Form state
   const [formData, setFormData] = useState({
