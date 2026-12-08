@@ -42,7 +42,7 @@ export function CollectionToolbar({
       <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 scrollbar-none">
         {CATEGORIES.map((cat) => {
           const isActive = currentCategory === cat.slug;
-          const href = `/collections/${cat.slug}`;
+          const href = cat.slug === 'all' ? '/products' : `/collections/${cat.slug}`;
 
           return (
             <Link

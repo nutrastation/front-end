@@ -25,7 +25,7 @@ export default function NotFound() {
           Return to home
         </Link>
         <Link
-          href="/collections/all"
+          href="/products"
           className="btn-secondary !min-h-[50px] !px-8 text-[15px]"
         >
           View all products

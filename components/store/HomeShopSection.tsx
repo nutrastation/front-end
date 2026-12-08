@@ -51,7 +51,7 @@ export function HomeShopSection({ products }: HomeShopSectionProps) {
       {/* Ghost button "View all products" (§5.1) */}
       <div className="mt-12 text-center">
         <Link
-          href="/collections/all"
+          href="/products"
           className="btn-secondary !min-h-[52px] !px-8 text-[16px]"
         >
           View all products

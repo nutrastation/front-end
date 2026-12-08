@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { Breadcrumbs } from '@/components/store/Breadcrumbs';
 import { ProductGrid } from '@/components/store/ProductGrid';
 import { CollectionToolbar } from '@/components/store/CollectionToolbar';
@@ -41,7 +41,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export async function generateStaticParams() {
   return [
-    { slug: 'all' },
     { slug: 'nutraglow' },
     { slug: 'nutrahealth' },
     { slug: 'nutracare' },
@@ -52,6 +51,15 @@ export async function generateStaticParams() {
 export default async function CollectionPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
   const { concern, sort, q } = await searchParams;
+
+  if (slug === 'all') {
+    const qs = new URLSearchParams();
+    if (concern) qs.set('concern', concern);
+    if (sort) qs.set('sort', sort);
+    if (q) qs.set('q', q);
+    const querySuffix = qs.toString();
+    permanentRedirect(querySuffix ? `/products?${querySuffix}` : '/products');
+  }
 
   const validSlugs = ['all', 'nutraglow', 'nutrahealth', 'nutracare', 'combos'];
   if (!validSlugs.includes(slug)) {

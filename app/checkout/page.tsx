@@ -197,7 +197,7 @@ export default function CheckoutPage() {
         <p className="text-[16px] text-[var(--ns-muted)]">
           You need items in your cart before proceeding to checkout.
         </p>
-        <Link href="/collections/all" className="mt-2 btn-primary !min-h-[50px] !px-8">
+        <Link href="/products" className="mt-2 btn-primary !min-h-[50px] !px-8">
           Browse our collection
         </Link>
       </div>
@@ -246,6 +246,20 @@ export default function CheckoutPage() {
         {/* Left Column: Form (max 580px, right aligned on desktop) */}
         <div className="px-4 sm:px-10 py-10 lg:pr-14 flex justify-end">
           <div className="w-full max-w-[580px] flex flex-col gap-8">
+            <div className="flex items-center justify-between text-[13.5px]">
+              <Link
+                href="/cart"
+                className="font-semibold text-[var(--ns-green)] hover:underline"
+              >
+                ← Return to cart
+              </Link>
+              <Link
+                href="/products"
+                className="text-[var(--ns-muted)] hover:text-[var(--ns-ink)] transition-colors"
+              >
+                Continue shopping
+              </Link>
+            </div>
             {/* 1. Express Checkout: Full width WhatsApp button */}
             <div className="flex flex-col gap-3">
               <a

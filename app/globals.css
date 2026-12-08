@@ -160,6 +160,110 @@ h1, h2, h3, h4, h5, h6 {
   color: #FFFFFF;
 }
 
+/* Subtle Cart & Search Animations */
+@keyframes ns-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ns-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes ns-drawer-right-in {
+  from {
+    opacity: 0.6;
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ns-drawer-right-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0.6;
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes ns-modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ns-modal-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.98);
+  }
+}
+
+@keyframes ns-badge-pop {
+  0% { transform: scale(0.75); }
+  55% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ns-item-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ns-backdrop-open {
+  animation: ns-fade-in 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ns-backdrop-close {
+  animation: ns-fade-out 200ms ease-out forwards;
+}
+
+.ns-drawer-right-open {
+  animation: ns-drawer-right-in 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ns-drawer-right-close {
+  animation: ns-drawer-right-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.ns-modal-open {
+  animation: ns-modal-in 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ns-modal-close {
+  animation: ns-modal-out 180ms ease-out forwards;
+}
+
+.ns-badge-pop {
+  animation: ns-badge-pop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ns-item-reveal {
+  animation: ns-item-reveal 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Respect prefers-reduced-motion (§10) */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {

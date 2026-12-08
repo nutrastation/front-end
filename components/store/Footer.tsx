@@ -48,7 +48,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/collections/all" className="hover:opacity-100 hover:underline">
+                <Link href="/products" className="hover:opacity-100 hover:underline">
                   Shop all
                 </Link>
               </li>
@@ -59,6 +59,11 @@ export function Footer() {
           <div className="flex flex-col gap-3">
             <h3 className="text-[16px] font-bold text-white tracking-wide">Help</h3>
             <ul className="flex flex-col gap-2.5 text-[15px] opacity-88">
+              <li>
+                <Link href="/cart" className="hover:opacity-100 hover:underline">
+                  Your cart
+                </Link>
+              </li>
               <li>
                 <Link href="/contact" className="hover:opacity-100 hover:underline">
                   Contact us

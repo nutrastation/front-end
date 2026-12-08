@@ -33,25 +33,41 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<Product[]>([]);
+  const [rendered, setRendered] = useState(isOpen);
+  const [closing, setClosing] = useState(false);
   const { addItem } = useCartStore();
 
-  // Focus input when opened
+  // Smooth open/close transition lifecycle & input focus
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => {
+      setRendered(true);
+      setClosing(false);
+      const focusTimer = window.setTimeout(() => {
         inputRef.current?.focus();
-      }, 50);
+      }, 60);
       document.body.style.overflow = 'hidden';
-    } else {
+      return () => {
+        window.clearTimeout(focusTimer);
+        document.body.style.overflow = '';
+      };
+    }
+
+    if (rendered) {
+      setClosing(true);
       document.body.style.overflow = '';
-      setQuery('');
-      setResults([]);
+      const closeTimer = window.setTimeout(() => {
+        setRendered(false);
+        setClosing(false);
+        setQuery('');
+        setResults([]);
+      }, 190);
+      return () => window.clearTimeout(closeTimer);
     }
 
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isOpen]);
+  }, [isOpen, rendered]);
 
   // Handle global escape key
   useEffect(() => {
@@ -75,7 +91,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     setResults(matched);
   }, [query]);
 
-  if (!isOpen) return null;
+  if (!rendered) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -108,12 +124,21 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-start items-center bg-black/60 backdrop-blur-sm p-3 sm:p-6 md:p-10 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex flex-col justify-start items-center p-3 sm:p-6 md:p-10">
       {/* Click outside to close */}
-      <div className="fixed inset-0 -z-10" onClick={onClose} />
+      <div
+        className={`fixed inset-0 bg-black/60 backdrop-blur-sm -z-10 ${
+          closing ? 'ns-backdrop-close' : 'ns-backdrop-open'
+        }`}
+        onClick={onClose}
+      />
 
       {/* Main Search Panel */}
-      <div className="w-full max-w-[760px] bg-white rounded-[24px] sm:rounded-[30px] border-[1.5px] border-[var(--ns-green-100)] shadow-2xl overflow-hidden flex flex-col max-h-[88vh] animate-in zoom-in-95 duration-200">
+      <div
+        className={`w-full max-w-[760px] bg-white rounded-[24px] sm:rounded-[30px] border-[1.5px] border-[var(--ns-green-100)] shadow-2xl overflow-hidden flex flex-col max-h-[88vh] ${
+          closing ? 'ns-modal-close' : 'ns-modal-open'
+        }`}
+      >
         {/* Search Header Input */}
         <form
           onSubmit={handleSubmit}
@@ -185,7 +210,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {[
-                    { label: 'All Products', href: '/collections/all' },
+                    { label: 'All Products', href: '/products' },
                     { label: 'NutraGlow', href: '/collections/nutraglow' },
                     { label: 'NutraHealth', href: '/collections/nutrahealth' },
                     { label: 'Combos', href: '/collections/combos' },
@@ -222,11 +247,12 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               </div>
 
               <div className="flex flex-col divide-y divide-[var(--ns-line)]">
-                {results.map((product) => (
+                {results.map((product, idx) => (
                   <div
                     key={product.id}
                     onClick={() => handleSelectProduct(product.slug)}
-                    className="flex items-center justify-between gap-4 py-3 sm:py-3.5 hover:bg-[var(--ns-green-50)]/60 px-2 sm:px-3 rounded-2xl cursor-pointer transition-colors group"
+                    style={{ animationDelay: `${Math.min(idx * 35, 210)}ms` }}
+                    className="ns-item-reveal flex items-center justify-between gap-4 py-3 sm:py-3.5 hover:bg-[var(--ns-green-50)]/60 hover:-translate-y-0.5 px-2 sm:px-3 rounded-2xl cursor-pointer transition-all duration-200 group"
                   >
                     <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
                       {/* Product Thumbnail */}
@@ -298,7 +324,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 Try checking for typos or searching for a broader term like &ldquo;glow&rdquo;, &ldquo;powder&rdquo;, &ldquo;turmeric&rdquo;, or &ldquo;tea&rdquo;.
               </p>
               <Link
-                href="/collections/all"
+                href="/products"
                 onClick={onClose}
                 className="btn-primary !px-6 !py-2.5 text-[14px]"
               >

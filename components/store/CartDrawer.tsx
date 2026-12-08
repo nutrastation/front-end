@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { X, Trash2, ArrowRight, ShoppingBag, Sparkles, Truck } from 'lucide-react';
 import { useCartStore } from '@/lib/cart-store';
 import { formatPKR } from '@/lib/format';
@@ -23,18 +23,44 @@ export function CartDrawer() {
 
   const totals = getTotals();
   const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923258960036';
+  const [rendered, setRendered] = useState(isOpen);
+  const [closing, setClosing] = useState(false);
 
-  // Prevent background scrolling when drawer is open
+  // Smooth open/close transition lifecycle
   useEffect(() => {
     if (isOpen) {
+      setRendered(true);
+      setClosing(false);
       document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
+      return () => {
+        document.body.style.overflow = '';
+      };
     }
+
+    if (rendered) {
+      setClosing(true);
+      document.body.style.overflow = '';
+      const timer = window.setTimeout(() => {
+        setRendered(false);
+        setClosing(false);
+      }, 210);
+      return () => window.clearTimeout(timer);
+    }
+
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
     };
-  }, [isOpen]);
+  }, [isOpen, rendered]);
+
+  // Escape key closes drawer cleanly
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeCart();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, closeCart]);
 
   // Dynamic category-based product recommendation
   const cartProductIdsKey = items.map((i) => i.id).sort().join(',');
@@ -76,7 +102,7 @@ export function CartDrawer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cartProductIdsKey]);
 
-  if (!isOpen) return null;
+  if (!rendered) return null;
 
   // Single products units for buy 4 get 1 calculation
   const singleUnitsNeeded = 5 - (totals.qualifyingUnitsCount % 5);
@@ -106,12 +132,18 @@ export function CartDrawer() {
     <div className="fixed inset-0 z-50 overflow-hidden">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
+        className={`fixed inset-0 bg-black/40 backdrop-blur-xs ${
+          closing ? 'ns-backdrop-close' : 'ns-backdrop-open'
+        }`}
         onClick={closeCart}
       />
 
       <div className="fixed inset-y-0 right-0 flex max-w-full">
-        <div className="w-screen max-w-[440px] bg-white shadow-2xl flex flex-col justify-between sm:rounded-l-[24px] z-10 animate-in slide-in-from-right duration-250">
+        <div
+          className={`w-screen max-w-[440px] bg-white shadow-2xl flex flex-col justify-between sm:rounded-l-[24px] z-10 ${
+            closing ? 'ns-drawer-right-close' : 'ns-drawer-right-open'
+          }`}
+        >
           {/* Header */}
           <div className="px-6 py-5 border-b border-[var(--ns-line)] flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -186,8 +218,12 @@ export function CartDrawer() {
               </div>
             ) : (
               <div className="flex flex-col divide-y divide-[var(--ns-line)]">
-                {items.map((item) => (
-                  <div key={item.variantId} className="py-4 flex gap-3.5 items-center">
+                {items.map((item, idx) => (
+                  <div
+                    key={item.variantId}
+                    style={{ animationDelay: `${Math.min(idx * 45, 220)}ms` }}
+                    className="ns-item-reveal py-4 flex gap-3.5 items-center"
+                  >
                     {/* Thumbnail (84px square on white) */}
                     <div className="relative w-[84px] h-[84px] rounded-[14px] bg-white border border-[var(--ns-line)] overflow-hidden shrink-0">
                       <Image
@@ -330,15 +366,24 @@ export function CartDrawer() {
                 <ArrowRight className="w-5 h-5" />
               </Link>
 
-              {/* WhatsApp Alternative */}
-              <a
-                href={`https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-center text-[13.5px] font-medium text-[var(--ns-green)] hover:underline pt-1"
-              >
-                Order on WhatsApp instead
-              </a>
+              {/* Secondary Links: Dedicated Cart Page + WhatsApp */}
+              <div className="flex items-center justify-between gap-3 pt-1">
+                <Link
+                  href="/cart"
+                  onClick={closeCart}
+                  className="text-[13.5px] font-semibold text-[var(--ns-ink)] hover:text-[var(--ns-green)] hover:underline transition-colors"
+                >
+                  View full cart
+                </Link>
+                <a
+                  href={`https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[13.5px] font-medium text-[var(--ns-green)] hover:underline"
+                >
+                  Order on WhatsApp
+                </a>
+              </div>
             </div>
           )}
         </div>

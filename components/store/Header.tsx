@@ -10,7 +10,7 @@ import { MobileNav } from './MobileNav';
 import { SearchModal } from './SearchModal';
 
 const NAV_LINKS = [
-  { label: 'Shop all', href: '/collections/all' },
+  { label: 'Shop all', href: '/products' },
   { label: 'NutraGlow', href: '/collections/nutraglow' },
   { label: 'NutraHealth', href: '/collections/nutrahealth' },
   { label: 'NutraCare', href: '/collections/nutracare' },
@@ -68,7 +68,7 @@ export function Header() {
           </div>
 
           {/* Desktop Navigation (>= 1100px) */}
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
             {NAV_LINKS.map((link) => {
               const isActive =
                 link.href === '/'
@@ -79,7 +79,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-[15px] font-medium transition-colors hover:text-[var(--ns-green)] relative py-1 ${
+                  className={`text-[15px] font-medium whitespace-nowrap transition-colors hover:text-[var(--ns-green)] relative py-1 ${
                     isActive
                       ? 'text-[var(--ns-ink)] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-[var(--ns-ink)]'
                       : 'text-[var(--ns-ink)]'
@@ -100,7 +100,7 @@ export function Header() {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border-[1.5px] border-[var(--ns-green)] text-[14px] font-medium text-[var(--ns-green)] hover:bg-[var(--ns-green)] hover:text-white transition-all"
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border-[1.5px] border-[var(--ns-green)] text-[14px] font-medium text-[var(--ns-green)] hover:bg-[var(--ns-green)] hover:text-white transition-all whitespace-nowrap shrink-0"
             >
               <MessageCircle className="w-4 h-4 text-[var(--ns-whatsapp)]" />
               <span>WhatsApp us</span>
@@ -110,22 +110,25 @@ export function Header() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="w-[44px] h-[44px] rounded-full flex items-center justify-center text-[var(--ns-ink)] hover:bg-[var(--ns-green-50)] hover:text-[var(--ns-green)] transition-colors"
+              className="group w-[44px] h-[44px] rounded-full flex items-center justify-center text-[var(--ns-ink)] hover:bg-[var(--ns-green-50)] hover:text-[var(--ns-green)] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
               aria-label="Search products"
             >
-              <Search className="w-5 h-5" />
+              <Search className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
             </button>
 
             {/* Cart Trigger */}
             <button
               type="button"
               onClick={openCart}
-              className="relative w-[44px] h-[44px] rounded-full flex items-center justify-center text-[var(--ns-ink)] hover:bg-[var(--ns-green-50)] hover:text-[var(--ns-green)] transition-colors"
+              className="group relative w-[44px] h-[44px] rounded-full flex items-center justify-center text-[var(--ns-ink)] hover:bg-[var(--ns-green-50)] hover:text-[var(--ns-green)] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
               aria-label={`Cart with ${totalItemsCount} items`}
             >
-              <ShoppingBag className="w-5 h-5" />
+              <ShoppingBag className="w-5 h-5 transition-transform duration-200 group-hover:-translate-y-0.5" />
               {totalItemsCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 bg-[var(--ns-green)] text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-xs">
+                <span
+                  key={totalItemsCount}
+                  className="ns-badge-pop absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 bg-[var(--ns-green)] text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-xs"
+                >
                   {totalItemsCount}
                 </span>
               )}

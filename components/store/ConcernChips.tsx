@@ -18,7 +18,7 @@ export function ConcernChips() {
         {CONCERNS.map((item) => (
           <Link
             key={item.label}
-            href={`/collections/all?concern=${encodeURIComponent(item.query)}`}
+            href={`/products?concern=${encodeURIComponent(item.query)}`}
             className="h-[52px] rounded-full border-[1.5px] border-[var(--ns-line)] bg-white hover:border-[var(--ns-green)] hover:bg-[var(--ns-green-50)] hover:text-[var(--ns-green)] flex items-center justify-center text-[15px] font-semibold text-[var(--ns-ink)] transition-all shadow-xs"
           >
             {item.label}

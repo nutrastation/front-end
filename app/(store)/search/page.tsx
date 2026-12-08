@@ -53,7 +53,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
       {/* 1. Breadcrumbs */}
       <Breadcrumbs
         items={[
-          { label: 'Shop', href: '/collections/all' },
+          { label: 'Shop', href: '/products' },
           { label: query ? `Search: "${query}"` : 'Search' },
         ]}
       />
@@ -168,7 +168,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           </p>
 
           <div className="flex gap-4 flex-wrap justify-center">
-            <Link href="/collections/all" className="btn-primary !px-7 text-[15px]">
+            <Link href="/products" className="btn-primary !px-7 text-[15px]">
               Explore all products
             </Link>
             <Link href="/" className="btn-secondary !px-7 text-[15px]">

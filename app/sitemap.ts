@@ -52,8 +52,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Collection pages
+  // All Products & Collection pages
+  routes.push({
+    url: `${baseUrl}/products`,
+    lastModified: now,
+    changeFrequency: 'weekly',
+    priority: 0.95,
+  });
+
   for (const cat of CATEGORIES) {
+    if (cat.slug === 'all') continue;
     routes.push({
       url: `${baseUrl}/collections/${cat.slug}`,
       lastModified: now,

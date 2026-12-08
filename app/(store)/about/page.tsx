@@ -56,7 +56,7 @@ export default function AboutPage() {
                 Sun-dried & stone-ground fresh
               </p>
             </div>
-            <Link href="/collections/all" className="btn-primary !min-h-[46px] !px-6 text-[15px]">
+            <Link href="/products" className="btn-primary !min-h-[46px] !px-6 text-[15px]">
               Explore our range
             </Link>
           </div>

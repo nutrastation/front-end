@@ -97,7 +97,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       {/* Breadcrumbs */}
       <Breadcrumbs
         items={[
-          { label: 'Shop', href: '/collections/all' },
+          { label: 'Shop', href: '/products' },
           {
             label: product.category,
             href: `/collections/${product.category}`,
