@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/store/Breadcrumbs';
-import { MessageCircle, Mail, Clock, MapPin } from 'lucide-react';
+import { MessageCircle, Mail, Clock, MapPin, Phone } from 'lucide-react';
+import { STORE_CONTACT } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -38,6 +39,13 @@ export default function ContactPage() {
               <p className="text-[14.5px] text-[var(--ns-muted-2)]">
                 Our fastest channel for order confirmation, delivery status and custom advice.
               </p>
+              <a
+                href={STORE_CONTACT.phoneHref}
+                className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[var(--ns-ink)] hover:text-[var(--ns-green)] transition-colors w-fit"
+              >
+                <Phone className="w-4 h-4 text-[var(--ns-green)] shrink-0" />
+                <span>{STORE_CONTACT.phoneDisplay}</span>
+              </a>
             </div>
 
             <a
@@ -60,20 +68,30 @@ export default function ContactPage() {
                 <Mail className="w-6 h-6 stroke-[2.2]" />
               </div>
               <h2 className="text-[20px] font-black text-[var(--ns-ink)]">
-                Email & Working Hours
+                Contact & Location
               </h2>
               <div className="flex flex-col gap-2.5 text-[14.5px] text-[var(--ns-muted-2)]">
-                <div className="flex items-center gap-2">
+                <a
+                  href={STORE_CONTACT.phoneHref}
+                  className="flex items-center gap-2 hover:text-[var(--ns-ink)] transition-colors w-fit"
+                >
+                  <Phone className="w-4 h-4 text-[var(--ns-green)] shrink-0" />
+                  <span>{STORE_CONTACT.phoneDisplay}</span>
+                </a>
+                <a
+                  href={STORE_CONTACT.emailHref}
+                  className="flex items-center gap-2 hover:text-[var(--ns-ink)] transition-colors w-fit"
+                >
                   <Mail className="w-4 h-4 text-[var(--ns-green)] shrink-0" />
-                  <span>support@nutrastation.co</span>
-                </div>
+                  <span>{STORE_CONTACT.email}</span>
+                </a>
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-[var(--ns-green)] shrink-0" />
                   <span>10:00 am to 8:00 pm, Mon to Sat</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[var(--ns-green)] shrink-0" />
-                  <span>Lahore, Pakistan</span>
+                <div className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 text-[var(--ns-green)] shrink-0 mt-0.5" />
+                  <span>{STORE_CONTACT.address}</span>
                 </div>
               </div>
             </div>

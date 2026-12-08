@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Mail, Phone, MapPin } from 'lucide-react';
+import { STORE_CONTACT } from '@/lib/site';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -92,6 +93,26 @@ export function Footer() {
             <p className="text-[15px] leading-relaxed opacity-88">
               Order assistance, product recommendations or routine advice. We are active daily.
             </p>
+            <div className="flex flex-col gap-2 text-[14px] opacity-90">
+              <a
+                href={STORE_CONTACT.phoneHref}
+                className="inline-flex items-center gap-2 hover:opacity-100 hover:underline w-fit"
+              >
+                <Phone className="w-4 h-4 shrink-0" />
+                <span>{STORE_CONTACT.phoneDisplay}</span>
+              </a>
+              <a
+                href={STORE_CONTACT.emailHref}
+                className="inline-flex items-center gap-2 hover:opacity-100 hover:underline w-fit"
+              >
+                <Mail className="w-4 h-4 shrink-0" />
+                <span>{STORE_CONTACT.email}</span>
+              </a>
+              <div className="flex items-start gap-2 leading-snug">
+                <MapPin className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{STORE_CONTACT.address}</span>
+              </div>
+            </div>
             <a
               href={`https://wa.me/${waNumber}?text=${encodeURIComponent(
                 'Hi NutraStation! I would like some advice on which product to choose.'

@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/store/Breadcrumbs';
+import { STORE_CONTACT } from '@/lib/site';
 
 interface PolicyProps {
   params: Promise<{ slug: string }>;
@@ -144,6 +145,29 @@ export default async function PolicyPage({ params }: PolicyProps) {
 
         <div className="ns-card p-8 sm:p-12 flex flex-col gap-4 text-[15.5px] text-[var(--ns-muted-2)] leading-relaxed shadow-xs">
           {policy.content}
+
+          <div className="mt-6 pt-5 border-t border-[var(--ns-line)] text-[14px] text-[var(--ns-muted)] flex flex-col gap-1">
+            <p className="font-semibold text-[var(--ns-ink)]">
+              NutraStation Customer Care
+            </p>
+            <p>
+              Phone / WhatsApp:{' '}
+              <a
+                href={STORE_CONTACT.phoneHref}
+                className="text-[var(--ns-green)] font-medium hover:underline"
+              >
+                {STORE_CONTACT.phoneDisplay}
+              </a>{' '}
+              · Email:{' '}
+              <a
+                href={STORE_CONTACT.emailHref}
+                className="text-[var(--ns-green)] font-medium hover:underline"
+              >
+                {STORE_CONTACT.email}
+              </a>
+            </p>
+            <p>Address: {STORE_CONTACT.address}</p>
+          </div>
         </div>
       </div>
     </div>

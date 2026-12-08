@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { StoredOrder } from '@/lib/orders-store';
 import { formatPKR } from '@/lib/format';
+import { STORE_CONTACT } from '@/lib/site';
 import { SITE_URL } from '@/lib/site';
 
 interface OrderReceiptProps {
@@ -378,6 +379,13 @@ export function OrderReceipt({ order, waNumber }: OrderReceiptProps) {
             <span className="text-[22px] sm:text-[24px] font-black text-[var(--ns-green)] shrink-0">
               {formatPKR(order.total)}
             </span>
+          </div>
+
+          <div className="pt-3 border-t border-[var(--ns-line)] text-[12px] text-[var(--ns-muted)] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+            <span>
+              Questions? {STORE_CONTACT.phoneDisplay} · {STORE_CONTACT.email}
+            </span>
+            <span>{STORE_CONTACT.address}</span>
           </div>
         </div>
       </div>
