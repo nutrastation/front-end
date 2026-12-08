@@ -1,6 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { subscriberSchema } from '@/lib/validators';
-import { createClient } from '@/lib/supabase/client';
+import { createAdminClient } from '@/lib/supabase/admin';
+import { recordFormSubmission } from '@/lib/submissions-store';
+
+function resolveSourcePath(req: NextRequest, clientPath?: unknown): string {
+  if (typeof clientPath === 'string' && clientPath.startsWith('/')) {
+    return clientPath;
+  }
+  const referer = req.headers.get('referer');
+  if (referer) {
+    try {
+      return new URL(referer).pathname || '/';
+    } catch {
+      return '/';
+    }
+  }
+  return '/';
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -15,17 +31,40 @@ export async function POST(req: NextRequest) {
     }
 
     const { email } = result.data;
-    const supabase = createClient();
+    const normalizedEmail = email.trim().toLowerCase();
+    const sourcePath = resolveSourcePath(req, body?.sourcePath);
+    const supabase = createAdminClient();
 
     if (supabase) {
-      await supabase.from('subscribers').insert({ email }).select();
+      const { error: subscriberError } = await supabase
+        .from('subscribers')
+        .upsert(
+          { email: normalizedEmail },
+          { onConflict: 'email', ignoreDuplicates: true }
+        );
+
+      if (subscriberError) {
+        console.error('Supabase subscriber upsert error:', subscriberError);
+      }
     }
+
+    await recordFormSubmission({
+      formType: 'newsletter',
+      sourcePath,
+      email: normalizedEmail,
+      subject: '20% Off Newsletter Signup',
+      payload: {
+        email: normalizedEmail,
+        sourcePath,
+      },
+    });
 
     return NextResponse.json({
       success: true,
       message: 'Successfully subscribed to NutraStation updates!',
     });
-  } catch {
+  } catch (err) {
+    console.error('API /api/subscribers error:', err);
     return NextResponse.json(
       { success: false, message: 'Failed to subscribe' },
       { status: 500 }

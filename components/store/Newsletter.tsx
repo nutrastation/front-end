@@ -20,10 +20,12 @@ export function Newsletter() {
     setErrorMessage('');
 
     try {
+      const sourcePath =
+        typeof window !== 'undefined' ? window.location.pathname : '/';
       const res = await fetch('/api/subscribers', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, sourcePath }),
       });
 
       if (res.ok) {

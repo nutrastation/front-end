@@ -3,6 +3,7 @@ import { checkoutFormSchema } from '@/lib/validators';
 import { PRODUCTS } from '@/lib/seed-data';
 import { calculateCartTotals } from '@/lib/pricing';
 import { createOrder } from '@/lib/orders-store';
+import { recordFormSubmission } from '@/lib/submissions-store';
 import { validateDiscountCode } from '@/lib/data/products';
 
 export async function POST(req: NextRequest) {
@@ -115,6 +116,36 @@ export async function POST(req: NextRequest) {
       discountCode: discountCode || undefined,
       notes: cust.notes || undefined,
       items: verifiedItems,
+    });
+
+    await recordFormSubmission({
+      formType: 'checkout',
+      sourcePath: '/checkout',
+      name: [order.firstName, order.lastName].filter(Boolean).join(' '),
+      email: order.email,
+      phone: order.phone,
+      subject: `Checkout Order ${order.orderNumber}`,
+      message: order.notes,
+      payload: {
+        orderNumber: order.orderNumber,
+        firstName: order.firstName,
+        lastName: order.lastName,
+        phone: order.phone,
+        email: order.email,
+        address: order.address,
+        address2: order.address2,
+        city: order.city,
+        postalCode: order.postalCode,
+        discountCode: order.discountCode,
+        notes: order.notes,
+        total: order.total,
+        items: order.items.map((item) => ({
+          name: item.name,
+          variantLabel: item.variantLabel,
+          unitPrice: item.unitPrice,
+          qty: item.qty,
+        })),
+      },
     });
 
     return NextResponse.json({

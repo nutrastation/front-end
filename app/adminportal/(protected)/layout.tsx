@@ -32,7 +32,7 @@ export default async function ProtectedAdminPortalLayout({
             <span className="h-4 w-[1px] bg-white/20" />
             <Badge className="bg-white/10 text-zinc-100 border-white/15 hover:bg-white/15">
               <ShoppingBag className="w-3 h-3 text-[var(--ns-whatsapp)]" />
-              Orders Portal
+              Admin Portal
             </Badge>
           </div>
 

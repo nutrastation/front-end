@@ -11,12 +11,16 @@ import {
   BellRing,
   X,
   AlertTriangle,
+  FileText,
+  ShoppingBag,
 } from 'lucide-react';
 import type { StoredOrder } from '@/lib/orders-store';
+import type { StoredFormSubmission } from '@/lib/submissions-store';
 import { createClient as createSupabaseBrowserClient } from '@/lib/supabase/client';
 import {
   ORDERS_REALTIME_CHANNEL,
   ORDERS_REALTIME_EVENT,
+  SUBMISSIONS_REALTIME_EVENT,
 } from '@/lib/realtime-constants';
 import { formatPKR } from '@/lib/format';
 import { Button } from '@/components/ui/button';
@@ -45,6 +49,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { OrderDetailContent } from './OrderDetailContent';
+import { SubmissionsTabPanel } from './SubmissionsTabPanel';
 import {
   ORDER_STATUS_CONFIG,
   ORDER_STATUS_LIST,
@@ -56,14 +61,21 @@ import {
 
 interface OrdersPortalClientProps {
   initialOrders: StoredOrder[];
+  initialSubmissions?: StoredFormSubmission[];
   databaseConnected?: boolean;
 }
 
 export function OrdersPortalClient({
   initialOrders,
+  initialSubmissions = [],
   databaseConnected = true,
 }: OrdersPortalClientProps) {
+  const [portalSection, setPortalSection] = useState<'orders' | 'submissions'>(
+    'orders'
+  );
   const [orders, setOrders] = useState<StoredOrder[]>(initialOrders);
+  const [submissions, setSubmissions] =
+    useState<StoredFormSubmission[]>(initialSubmissions);
   const [dbConnected, setDbConnected] = useState<boolean>(databaseConnected);
   const [activeTab, setActiveTab] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -75,11 +87,17 @@ export function OrdersPortalClient({
   const [latestAlertOrder, setLatestAlertOrder] = useState<StoredOrder | null>(
     null
   );
+  const [latestAlertSubmission, setLatestAlertSubmission] =
+    useState<StoredFormSubmission | null>(null);
 
   const knownOrderIdsRef = useRef<Set<string>>(
     new Set(initialOrders.map((o) => o.id))
   );
+  const knownSubmissionIdsRef = useRef<Set<string>>(
+    new Set(initialSubmissions.map((s) => s.id))
+  );
   const fetchingRef = useRef<boolean>(false);
+  const submissionsFetchingRef = useRef<boolean>(false);
 
   const fetchLatestOrders = useCallback(async (showSpinner = false) => {
     if (fetchingRef.current) return;
@@ -145,6 +163,59 @@ export function OrdersPortalClient({
     }
   }, []);
 
+  const fetchLatestSubmissions = useCallback(async (showSpinner = false) => {
+    if (submissionsFetchingRef.current) return;
+    submissionsFetchingRef.current = true;
+    if (showSpinner) setRefreshing(true);
+
+    try {
+      const res = await fetch('/api/adminportal/submissions', {
+        method: 'GET',
+        cache: 'no-store',
+      });
+
+      if (res.status === 401) {
+        window.location.assign('/adminportal/login?reason=timeout');
+        return;
+      }
+
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data.success || !Array.isArray(data.submissions)) return;
+
+      const nextSubmissions = data.submissions as StoredFormSubmission[];
+      const newArrivals = nextSubmissions.filter(
+        (s) => !knownSubmissionIdsRef.current.has(s.id)
+      );
+      for (const s of nextSubmissions) {
+        knownSubmissionIdsRef.current.add(s.id);
+      }
+      if (newArrivals.length > 0) {
+        setLatestAlertSubmission(newArrivals[0]);
+      }
+
+      setSubmissions((prev) => {
+        if (data.databaseConnected === false) {
+          const map = new Map<string, StoredFormSubmission>();
+          for (const s of nextSubmissions) map.set(s.id, s);
+          for (const s of prev) {
+            if (!map.has(s.id)) map.set(s.id, s);
+          }
+          return Array.from(map.values()).sort(
+            (a, b) =>
+              new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          );
+        }
+        return nextSubmissions;
+      });
+    } catch {
+      // Ignore transient network errors
+    } finally {
+      submissionsFetchingRef.current = false;
+      if (showSpinner) setRefreshing(false);
+    }
+  }, []);
+
   // Subscribe to Supabase Realtime broadcast channel + 15s fallback sync
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
@@ -156,6 +227,10 @@ export function OrdersPortalClient({
         .channel(ORDERS_REALTIME_CHANNEL)
         .on('broadcast', { event: ORDERS_REALTIME_EVENT }, () => {
           fetchLatestOrders(false);
+          fetchLatestSubmissions(false);
+        })
+        .on('broadcast', { event: SUBMISSIONS_REALTIME_EVENT }, () => {
+          fetchLatestSubmissions(false);
         })
         .subscribe((status) => {
           if (status === 'SUBSCRIBED') {
@@ -175,6 +250,7 @@ export function OrdersPortalClient({
     const handleVisibility = () => {
       if (document.visibilityState === 'visible') {
         fetchLatestOrders(false);
+        fetchLatestSubmissions(false);
       }
     };
 
@@ -184,6 +260,7 @@ export function OrdersPortalClient({
     const intervalId = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
         fetchLatestOrders(false);
+        fetchLatestSubmissions(false);
       }
     }, 15_000);
 
@@ -194,7 +271,7 @@ export function OrdersPortalClient({
         supabase.removeChannel(channel);
       }
     };
-  }, [fetchLatestOrders]);
+  }, [fetchLatestOrders, fetchLatestSubmissions]);
 
   // Sync status edits immediately in local table state + modal
   const handleStatusUpdated = (
@@ -211,7 +288,30 @@ export function OrdersPortalClient({
 
   const handleRefresh = () => {
     fetchLatestOrders(true);
+    fetchLatestSubmissions(true);
   };
+
+  const handleSubmissionUpdated = (updated: StoredFormSubmission) => {
+    setSubmissions((prev) => {
+      const exists = prev.some((s) => s.id === updated.id);
+      if (exists) {
+        return prev.map((s) => (s.id === updated.id ? updated : s));
+      }
+      // Replace legacy synthetic entry if it was materialized cleanly
+      return prev.map((s) =>
+        (s.formType === updated.formType &&
+          s.createdAt === updated.createdAt &&
+          (s.email || '') === (updated.email || ''))
+          ? updated
+          : s
+      );
+    });
+  };
+
+  const newSubmissionsCount = useMemo(
+    () => submissions.filter((s) => s.status === 'new').length,
+    [submissions]
+  );
 
   // Status counts for tabs
   const statusCounts = useMemo(() => {
@@ -348,13 +448,17 @@ export function OrdersPortalClient({
 
   return (
     <div className="flex flex-col gap-5">
-      {/* Page Title Bar (Shopify Style) */}
+      {/* Page Title Bar + Section Switcher (Shopify Style) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3 flex-wrap">
           <h1 className="text-[22px] font-bold tracking-tight text-zinc-950">
-            Orders
+            {portalSection === 'orders' ? 'Orders' : 'Form Submissions'}
           </h1>
-          <Badge variant="secondary">{orders.length} total</Badge>
+          <Badge variant="secondary">
+            {portalSection === 'orders'
+              ? `${orders.length} total`
+              : `${submissions.length} total`}
+          </Badge>
           <Badge
             variant={realtimeStatus === 'live' ? 'success' : 'outline'}
             className="gap-1.5"
@@ -374,16 +478,66 @@ export function OrdersPortalClient({
           </Badge>
         </div>
 
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="default"
-            onClick={handleExportCsv}
-            disabled={filteredOrders.length === 0}
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Export CSV</span>
-          </Button>
+        <div className="flex items-center gap-2 flex-wrap">
+          <div className="inline-flex items-center rounded-lg border border-zinc-200 bg-white p-0.5 shadow-2xs">
+            <button
+              type="button"
+              onClick={() => setPortalSection('orders')}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[12.5px] font-medium transition-colors cursor-pointer ${
+                portalSection === 'orders'
+                  ? 'bg-zinc-950 text-white'
+                  : 'text-zinc-600 hover:text-zinc-950'
+              }`}
+            >
+              <ShoppingBag className="w-3.5 h-3.5" />
+              <span>Orders</span>
+              <span
+                className={`text-[11px] tabular-nums ${
+                  portalSection === 'orders' ? 'text-zinc-300' : 'text-zinc-400'
+                }`}
+              >
+                {orders.length}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPortalSection('submissions')}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[12.5px] font-medium transition-colors cursor-pointer ${
+                portalSection === 'submissions'
+                  ? 'bg-zinc-950 text-white'
+                  : 'text-zinc-600 hover:text-zinc-950'
+              }`}
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>Form Submissions</span>
+              <span
+                className={`text-[11px] tabular-nums ${
+                  portalSection === 'submissions'
+                    ? 'text-zinc-300'
+                    : 'text-zinc-400'
+                }`}
+              >
+                {submissions.length}
+              </span>
+              {newSubmissionsCount > 0 && (
+                <span className="ml-0.5 rounded-full bg-amber-500 px-1.5 py-0.2 text-[10px] font-semibold text-white">
+                  {newSubmissionsCount} new
+                </span>
+              )}
+            </button>
+          </div>
+
+          {portalSection === 'orders' && (
+            <Button
+              variant="outline"
+              size="default"
+              onClick={handleExportCsv}
+              disabled={filteredOrders.length === 0}
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Export CSV</span>
+            </Button>
+          )}
           <Button variant="outline" size="default" onClick={handleRefresh}>
             <RefreshCw
               className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`}
@@ -450,6 +604,50 @@ export function OrdersPortalClient({
         </div>
       )}
 
+      {/* Live New Form Submission Notification Banner */}
+      {latestAlertSubmission && portalSection !== 'submissions' && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-[13px] text-sky-950 shadow-2xs">
+          <div className="flex items-center gap-2.5">
+            <FileText className="w-4 h-4 text-sky-600 shrink-0" />
+            <span>
+              <strong>New form submission:</strong>{' '}
+              {latestAlertSubmission.formType} from{' '}
+              {latestAlertSubmission.email ||
+                latestAlertSubmission.name ||
+                latestAlertSubmission.phone ||
+                'visitor'}
+            </span>
+          </div>
+          <div className="flex items-center gap-2 self-end sm:self-auto">
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => {
+                setPortalSection('submissions');
+                setLatestAlertSubmission(null);
+              }}
+            >
+              Open Submissions
+            </Button>
+            <button
+              type="button"
+              onClick={() => setLatestAlertSubmission(null)}
+              aria-label="Dismiss form notification"
+              className="p-1 rounded-md text-sky-700 hover:bg-sky-100 cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {portalSection === 'submissions' ? (
+        <SubmissionsTabPanel
+          submissions={submissions}
+          onSubmissionUpdated={handleSubmissionUpdated}
+        />
+      ) : (
+        <>
       {/* KPI Metrics Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <Card>
@@ -704,6 +902,8 @@ export function OrdersPortalClient({
           </Table>
         )}
       </Card>
+        </>
+      )}
 
       {/* Shopify-Style Instant Order Inspector Dialog */}
       <Dialog

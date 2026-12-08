@@ -20,10 +20,11 @@ export async function middleware(req: NextRequest) {
     return res;
   }
 
-  // 2. Protected Admin APIs: /api/orders/status & /api/adminportal/orders
+  // 2. Protected Admin APIs: /api/orders/status, /api/adminportal/orders, /api/adminportal/submissions
   if (
     pathname.startsWith('/api/orders/status') ||
-    pathname.startsWith('/api/adminportal/orders')
+    pathname.startsWith('/api/adminportal/orders') ||
+    pathname.startsWith('/api/adminportal/submissions')
   ) {
     if (!session) {
       return NextResponse.json(
@@ -78,5 +79,6 @@ export const config = {
     '/admin/:path*',
     '/api/orders/status',
     '/api/adminportal/orders',
+    '/api/adminportal/submissions',
   ],
 };
