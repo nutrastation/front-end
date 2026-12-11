@@ -7,7 +7,6 @@ import useEmblaCarousel from 'embla-carousel-react';
 import {
   Check,
   Truck,
-  Sparkles,
   MessageCircle,
   ChevronDown,
   ShoppingBag,
@@ -319,12 +318,6 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
 
         {/* Outlined Offer Box (§5.3) */}
         <div className="rounded-[20px] border-[1.5px] border-[var(--ns-line)] bg-[var(--ns-green-50)]/50 p-5 flex flex-col gap-3">
-          <div className="flex items-center gap-3 text-[14px] text-[var(--ns-ink)] font-medium">
-            <Sparkles className="w-4 h-4 text-[var(--ns-green)] shrink-0" />
-            <span>
-              <strong>Buy 4, get 1 free:</strong> Mix & match any single products.
-            </span>
-          </div>
           <div className="flex items-center gap-3 text-[14px] text-[var(--ns-ink)] font-medium">
             <Truck className="w-4 h-4 text-[var(--ns-green)] shrink-0" />
             <span>

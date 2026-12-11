@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 
 const MESSAGES = [
   'Free delivery on orders above Rs 1,999',
-  'Buy 4 products, get 1 free',
   'Cash on Delivery across Pakistan',
 ];
 
@@ -29,12 +28,12 @@ export function AnnouncementBar() {
       aria-label="Announcement"
       className="w-full bg-[var(--ns-green)] text-white text-[14px] font-semibold tracking-normal text-center py-2 px-4 transition-all"
     >
-      {/* Desktop view: show all three joined by dots */}
+      {/* Desktop view: show offers joined by dot */}
       <p className="hidden md:block">
-        Free delivery on orders above Rs 1,999 · Buy 4 products, get 1 free · Cash on Delivery across Pakistan
+        Free delivery on orders above Rs 1,999 · Cash on Delivery across Pakistan
       </p>
 
-      {/* Mobile view: rotate through the three every 4s */}
+      {/* Mobile view: rotate every 4s */}
       <p className="block md:hidden truncate transition-opacity duration-500">
         {MESSAGES[currentIndex]}
       </p>

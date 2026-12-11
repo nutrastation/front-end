@@ -96,7 +96,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
           {/* Two white outlined pills */}
           <div className="flex items-center gap-2.5 flex-wrap pt-2">
             <span className="px-4 py-1.5 rounded-full bg-white border-[1.5px] border-[var(--ns-line)] text-[13px] font-semibold text-[var(--ns-ink)] shadow-xs">
-              Buy 4, get 1 free
+              Free delivery over Rs 1,999
             </span>
             <span className="px-4 py-1.5 rounded-full bg-white border-[1.5px] border-[var(--ns-line)] text-[13px] font-semibold text-[var(--ns-ink)] shadow-xs">
               Cash on Delivery
