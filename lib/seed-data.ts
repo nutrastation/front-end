@@ -488,7 +488,7 @@ export const PRODUCTS: Product[] = [
     slug: 'everyday-energy-pack',
     name: 'The Everyday Energy Pack',
     category: 'combos',
-    subtitle: 'Buy 2 Get 1 Free — buy Beetroot + Moringa, get Turmeric FREE',
+    subtitle: 'Buy 2 Get 1 Free — buy Beetroot + Moringa; get Turmeric FREE',
     description:
       'The Everyday Energy Pack brings together three of our best-selling superfoods in one box: Organic Beetroot Powder (100g) for stamina, energy and circulation, Organic Turmeric Powder (100g) for immunity and everyday wellness, and Organic Moringa Capsules (50 capsules) for daily nutrition and vitality. 100% organic, no artificial colours, preservatives or additives. Mix 1 teaspoon of beetroot or turmeric powder into water, smoothies or juices, and take moringa capsules daily as part of your routine.',
     benefits: [
