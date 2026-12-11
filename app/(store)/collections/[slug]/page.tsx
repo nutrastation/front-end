@@ -17,7 +17,7 @@ const DESCRIPTIONS: Record<string, string> = {
     'Natural face masks and ubtans for clear, glowing skin. Mix with rose water, milk or yogurt.',
   nutrahealth: 'Organic powders, capsules and teas for everyday wellness.',
   nutracare: 'NutraCare is coming soon.',
-  combos: 'Gift boxes of five at one price, with free delivery.',
+combos: 'Curated combo packs at one price, with Cash on Delivery.',
 };
 
 const TITLES: Record<string, string> = {

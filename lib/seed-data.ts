@@ -19,7 +19,7 @@ export interface Product {
   ingredients: string;
   concerns: string[];
   helpsWith: string[];
-  badge?: 'New' | 'Save 20%' | 'Save 33%';
+  badge?: 'New' | 'Save 20%' | 'Save 25%' | 'Save 33%';
   imageUrl: string;
   lifestyleImageUrl?: string;
   gallery: string[];
@@ -96,8 +96,8 @@ export const CATEGORIES: Category[] = [
   {
     slug: 'combos',
     name: 'Combos',
-    description: 'Gift boxes of five at one price, with free delivery.',
-    productCountText: '2 gift boxes · save up to 33%',
+    description: 'Curated combo packs at one price, with Cash on Delivery.',
+    productCountText: '3 combos · save up to 33%',
   },
 ];
 
@@ -482,6 +482,49 @@ export const PRODUCTS: Product[] = [
     ],
     rating: 5,
     reviewCount: 22,
+  },
+  {
+    id: 'prod-everyday-energy-pack',
+    slug: 'everyday-energy-pack',
+    name: 'The Everyday Energy Pack',
+    category: 'combos',
+    subtitle: 'Buy 2 Get 1 Free — buy Beetroot + Moringa; get Turmeric FREE',
+    description:
+      'The Everyday Energy Pack brings together three of our best-selling superfoods in one box: Organic Beetroot Powder (100g) for stamina, energy and circulation, Organic Turmeric Powder (100g) for immunity and everyday wellness, and Organic Moringa Capsules (50 capsules) for daily nutrition and vitality. 100% organic, no artificial colours, preservatives or additives. Mix 1 teaspoon of beetroot or turmeric powder into water, smoothies or juices, and take moringa capsules daily as part of your routine.',
+    benefits: [
+      'Beetroot powder for stamina, energy and circulation',
+      'Turmeric powder for immunity and everyday wellness',
+      'Moringa capsules for daily nutrition and vitality',
+      '100% organic, with no artificial colours, preservatives or additives',
+    ],
+    howToUse:
+      'Mix 1 teaspoon of beetroot or turmeric powder into water, smoothies or juices, and take moringa capsules daily as part of your routine.',
+    ingredients:
+      'Organic Beetroot Powder (100g), Organic Turmeric Powder (100g), Organic Moringa Capsules (50 capsules).',
+    concerns: ['energy', 'immunity'],
+    helpsWith: ['Energy', 'Stamina', 'Immunity', 'Vitality', 'Wellness'],
+    badge: 'Save 25%',
+    imageUrl: '/products/everyday-energy-pack.jpg',
+    lifestyleImageUrl: '/products/everyday-energy-pack-lifestyle.jpg',
+    gallery: [
+      '/products/everyday-energy-pack.jpg',
+      '/products/everyday-energy-pack-lifestyle.jpg',
+      '/products/everyday-energy-pack-beetroot.jpg',
+      '/products/everyday-energy-pack-turmeric.jpg',
+      '/products/everyday-energy-pack-moringa.jpg',
+    ],
+    isCombo: true,
+    comboItems: ['beetroot-powder', 'turmeric-powder', 'moringa-capsules'],
+    featured: true,
+    variants: [
+      {
+        id: 'var-everyday-energy-pack',
+        label: 'Pack',
+        price: 1499,
+        compareAtPrice: 2000,
+        sku: 'NS-CB-EEP',
+      },
+    ],
   },
 ];
 
