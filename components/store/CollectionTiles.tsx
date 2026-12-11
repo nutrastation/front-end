@@ -17,7 +17,7 @@ const TILES = [
   },
   {
     title: 'Combos',
-    subtitle: '2 gift boxes · save up to 33%',
+    subtitle: '3 combos · save up to 33%',
     href: '/collections/combos',
     image: '/products/5-shades-of-glow.jpg',
   },
