@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Tag, Truck } from 'lucide-react';
+import { Tag, Sparkles, Truck } from 'lucide-react';
 import { CartItem } from '@/lib/cart-store';
 import { PricingResult } from '@/lib/pricing';
 import { formatPKR } from '@/lib/format';
@@ -152,6 +152,19 @@ export function OrderSummary({
             {formatPKR(totals.subtotal)}
           </span>
         </div>
+
+        {/* Buy-4-get-1 discount row */}
+        {totals.buy4get1Discount > 0 && (
+          <div className="flex items-center justify-between text-[var(--ns-green)]">
+            <span className="flex items-center gap-1.5 font-medium">
+              <Sparkles className="w-4 h-4" />
+              <span>Buy 4, Get 1 Free</span>
+            </span>
+            <span className="font-semibold">
+              -{formatPKR(totals.buy4get1Discount)}
+            </span>
+          </div>
+        )}
 
         {/* Discount code amount if any */}
         {totals.discountCodeAmount > 0 && (

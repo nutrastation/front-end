@@ -1,8 +1,4 @@
-import {
-  calculateCartTotals,
-  FREE_DELIVERY_THRESHOLD,
-  STANDARD_SHIPPING,
-} from '../lib/pricing';
+import { calculateCartTotals, calculateBuy4Get1Discount, FREE_DELIVERY_THRESHOLD, STANDARD_SHIPPING } from '../lib/pricing';
 
 function assert(condition: boolean, message: string) {
   if (!condition) {
@@ -12,39 +8,54 @@ function assert(condition: boolean, message: string) {
 
 console.log('--- Running Pricing Engine Tests ---');
 
-// Test 1: Multiple single items charge full subtotal + shipping under Rs 1,999
+// Test 1: 4 items (no free)
 {
-  const items = [
-    { unitPrice: 499, qty: 2, isCombo: false },
-    { unitPrice: 299, qty: 1, isCombo: false },
-  ];
-  const totals = calculateCartTotals(items);
-  assert(totals.subtotal === 1297, `Subtotal expected 1297, got ${totals.subtotal}`);
-  assert(totals.totalDiscount === 0, 'No discount should be applied automatically');
-  assert(totals.shipping === STANDARD_SHIPPING, 'Shipping should apply under Rs 1,999');
-  assert(totals.total === 1297 + STANDARD_SHIPPING, 'Total should include shipping');
-  assert(
-    totals.amountAwayFromFreeDelivery === FREE_DELIVERY_THRESHOLD - 1297,
-    'Remaining amount for free delivery should match threshold diff'
-  );
-  console.log('✓ Cart subtotal & shipping below threshold passed');
+  const items = [{ unitPrice: 499, qty: 4, isCombo: false }];
+  const { discount, freeUnitsCount } = calculateBuy4Get1Discount(items);
+  assert(freeUnitsCount === 0, '4 items should have 0 free units');
+  assert(discount === 0, '4 items should have 0 discount');
+  console.log('✓ 4 items (no free items) passed');
 }
 
-// Test 2: Buying 5+ items charges all 5 items without Buy-4-Get-1 discount
+// Test 2: 5 items (cheapest free)
 {
   const items = [
     { unitPrice: 499, qty: 4, isCombo: false },
     { unitPrice: 299, qty: 1, isCombo: false },
   ];
-  const totals = calculateCartTotals(items);
-  assert(totals.subtotal === 2295, `Subtotal expected 2295, got ${totals.subtotal}`);
-  assert(totals.totalDiscount === 0, 'Buy 4 get 1 free should be disabled');
-  assert(totals.freeDeliveryUnlocked === true, 'Orders >= 1999 unlock free delivery');
-  assert(totals.shipping === 0, 'Shipping should be 0 when unlocked');
-  console.log('✓ 5+ items full subtotal (no Buy-4-Get-1) passed');
+  const { discount, freeUnitsCount } = calculateBuy4Get1Discount(items);
+  assert(freeUnitsCount === 1, '5 items should give 1 free unit');
+  assert(discount === 299, `5 items should discount the cheapest (299), got ${discount}`);
+  console.log('✓ 5 items (cheapest item free: Rs 299) passed');
 }
 
-// Test 3: Threshold exactly 1999
+// Test 3: 10 items (2 free cheapest)
+{
+  const items = [
+    { unitPrice: 499, qty: 8, isCombo: false },
+    { unitPrice: 299, qty: 1, isCombo: false },
+    { unitPrice: 349, qty: 1, isCombo: false },
+  ];
+  const { discount, freeUnitsCount } = calculateBuy4Get1Discount(items);
+  assert(freeUnitsCount === 2, '10 items should give 2 free units');
+  assert(discount === 299 + 349, `10 items should discount 2 cheapest (299 + 349 = 648), got ${discount}`);
+  console.log('✓ 10 items (2 cheapest items free: Rs 648) passed');
+}
+
+// Test 4: Mixed combos (combos excluded from Buy 4 Get 1)
+{
+  const items = [
+    { unitPrice: 1999, qty: 1, isCombo: true }, // combo excluded
+    { unitPrice: 499, qty: 4, isCombo: false },
+    { unitPrice: 299, qty: 1, isCombo: false },
+  ];
+  const { discount, freeUnitsCount } = calculateBuy4Get1Discount(items);
+  assert(freeUnitsCount === 1, '5 non-combo items + 1 combo should still give 1 free unit');
+  assert(discount === 299, `Combo excluded, cheapest single item (299) free, got ${discount}`);
+  console.log('✓ Mixed combos (combos excluded from Buy-4-Get-1) passed');
+}
+
+// Test 5: Threshold exactly 1999
 {
   const items = [{ unitPrice: 1999, qty: 1, isCombo: true }];
   const totals = calculateCartTotals(items);
@@ -56,19 +67,21 @@ console.log('--- Running Pricing Engine Tests ---');
   console.log('✓ Free delivery threshold exactly Rs 1,999 passed');
 }
 
-// Test 4: Promo discount pushing total below threshold re-applies shipping
+// Test 6: Discount pushing total below threshold
 {
+  // 5 items of 499 = 2495 subtotal.
+  // Buy 4 get 1 free discounts 1 item (-499) -> afterDiscount = 1996.
+  // Since 1996 < 1999, shipping (250) must apply!
   const items = [{ unitPrice: 499, qty: 5, isCombo: false }];
-  // 2495 - 500 = 1995 (< 1999 threshold -> Rs 250 shipping applies)
-  const totals = calculateCartTotals(items, 500, 'fixed');
+  const totals = calculateCartTotals(items);
   assert(totals.subtotal === 2495, `Subtotal expected 2495, got ${totals.subtotal}`);
-  assert(totals.discountCodeAmount === 500, `Discount expected 500, got ${totals.discountCodeAmount}`);
-  assert(totals.afterDiscount === 1995, `After discount expected 1995, got ${totals.afterDiscount}`);
-  assert(totals.freeDeliveryUnlocked === false, 'Free delivery should NOT be unlocked when 1995 < 1999');
+  assert(totals.buy4get1Discount === 499, `Discount expected 499, got ${totals.buy4get1Discount}`);
+  assert(totals.afterDiscount === 1996, `After discount expected 1996, got ${totals.afterDiscount}`);
+  assert(totals.freeDeliveryUnlocked === false, 'Free delivery should NOT be unlocked when 1996 < 1999');
   assert(totals.shipping === STANDARD_SHIPPING, `Shipping should be ${STANDARD_SHIPPING}, got ${totals.shipping}`);
-  assert(totals.total === 1995 + STANDARD_SHIPPING, `Total should be 2245, got ${totals.total}`);
-  assert(totals.amountAwayFromFreeDelivery === 4, `Should be Rs 4 away, got ${totals.amountAwayFromFreeDelivery}`);
-  console.log('✓ Promo discount pushing total below Rs 1,999 properly applies shipping passed');
+  assert(totals.total === 1996 + 250, `Total should be 2246, got ${totals.total}`);
+  assert(totals.amountAwayFromFreeDelivery === 3, `Should be Rs 3 away from free delivery, got ${totals.amountAwayFromFreeDelivery}`);
+  console.log('✓ Discount pushing total below Rs 1,999 properly applies shipping passed');
 }
 
 console.log('ALL PRICING ENGINE TESTS PASSED SUCCESSFULLY! 🎉');

@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { X, Trash2, ArrowRight, ShoppingBag, Truck } from 'lucide-react';
+import { X, Trash2, ArrowRight, ShoppingBag, Sparkles, Truck } from 'lucide-react';
 import { useCartStore } from '@/lib/cart-store';
 import { formatPKR } from '@/lib/format';
 import { QtyStepper } from './QtyStepper';
@@ -104,6 +104,10 @@ export function CartDrawer() {
 
   if (!rendered) return null;
 
+  // Single products units for buy 4 get 1 calculation
+  const singleUnitsNeeded = 5 - (totals.qualifyingUnitsCount % 5);
+  const isBuy4Get1Unlocked = totals.freeUnitsCount > 0;
+
   // Calculate free delivery progress percentage (0 - 100%)
   const deliveryProgress = Math.min(
     100,
@@ -116,7 +120,11 @@ export function CartDrawer() {
   );
   const waMessage = `Hi NutraStation! I would like to place an order via Cash on Delivery:\n\n${waMessageLines.join(
     '\n'
-  )}\n\nSubtotal: ${formatPKR(totals.subtotal)}\nShipping: ${
+  )}\n\nSubtotal: ${formatPKR(totals.subtotal)}${
+    totals.buy4get1Discount > 0
+      ? `\nBuy 4 Get 1 Free Discount: -${formatPKR(totals.buy4get1Discount)}`
+      : ''
+  }\nShipping: ${
     totals.shipping === 0 ? 'FREE' : formatPKR(totals.shipping)
   }\nTotal: ${formatPKR(totals.total)}`;
 
@@ -176,7 +184,21 @@ export function CartDrawer() {
               </div>
             </div>
 
-            {/* 2. Items List */}
+            {/* 2. Buy 4 Get 1 Free Nudge */}
+            <div className="flex items-center gap-2 text-[13px] px-3 py-2 rounded-[12px] bg-[var(--ns-green-50)] text-[var(--ns-green)] border border-[var(--ns-green-100)]">
+              <Sparkles className="w-4 h-4 shrink-0" />
+              <span>
+                {isBuy4Get1Unlocked
+                  ? `Your free item is applied! (${totals.freeUnitsCount} free item${
+                      totals.freeUnitsCount > 1 ? 's' : ''
+                    })`
+                  : `Add ${singleUnitsNeeded} more single product${
+                      singleUnitsNeeded > 1 ? 's' : ''
+                    } and the lowest-priced one is free.`}
+              </span>
+            </div>
+
+            {/* 3. Items List */}
             {items.length === 0 ? (
               <div className="py-12 text-center flex flex-col items-center justify-center gap-3">
                 <ShoppingBag className="w-12 h-12 text-[var(--ns-muted)] stroke-1" />
@@ -311,6 +333,16 @@ export function CartDrawer() {
                   {formatPKR(totals.subtotal)}
                 </span>
               </div>
+
+              {/* Discount row if applicable */}
+              {totals.buy4get1Discount > 0 && (
+                <div className="flex items-center justify-between text-[14px] text-[var(--ns-green)]">
+                  <span>Buy 4, Get 1 Free</span>
+                  <span className="font-semibold">
+                    -{formatPKR(totals.buy4get1Discount)}
+                  </span>
+                </div>
+              )}
 
               {/* Total */}
               <div className="flex items-center justify-between text-[17px] font-bold border-t border-[var(--ns-line)] pt-2.5">

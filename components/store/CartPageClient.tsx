@@ -8,6 +8,7 @@ import {
   Trash2,
   ArrowRight,
   Truck,
+  Sparkles,
   Tag,
   MessageCircle,
   ShieldCheck,
@@ -53,6 +54,8 @@ export function CartPageClient() {
   const totals = getTotals();
   const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923258960036';
 
+  const singleUnitsNeeded = 5 - (totals.qualifyingUnitsCount % 5);
+  const isBuy4Get1Unlocked = totals.freeUnitsCount > 0;
   const deliveryProgress = Math.min(
     100,
     Math.round((totals.afterDiscount / FREE_DELIVERY_THRESHOLD) * 100)
@@ -178,25 +181,40 @@ export function CartPageClient() {
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mt-8 items-start">
-          {/* Left Column: Free Delivery + Items + Recommendations */}
+          {/* Left Column: Promotions + Items + Recommendations */}
           <div className="lg:col-span-8 flex flex-col gap-5">
-            {/* Free Delivery Progress Bar */}
-            <div className="bg-[var(--ns-green-50)] border border-[var(--ns-green-100)] rounded-[20px] p-4 flex flex-col justify-between gap-2.5">
-              <div className="flex items-center gap-2 text-[13.5px] font-semibold text-[var(--ns-green)]">
-                <Truck className="w-4 h-4 shrink-0" />
-                <span>
-                  {totals.freeDeliveryUnlocked
-                    ? 'You have unlocked free delivery!'
-                    : `Add ${formatPKR(
-                        totals.amountAwayFromFreeDelivery
-                      )} more for free delivery`}
-                </span>
+            {/* Free Delivery + Buy 4 Get 1 Bars */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="bg-[var(--ns-green-50)] border border-[var(--ns-green-100)] rounded-[20px] p-4 flex flex-col justify-between gap-2.5">
+                <div className="flex items-center gap-2 text-[13.5px] font-semibold text-[var(--ns-green)]">
+                  <Truck className="w-4 h-4 shrink-0" />
+                  <span>
+                    {totals.freeDeliveryUnlocked
+                      ? 'You have unlocked free delivery!'
+                      : `Add ${formatPKR(
+                          totals.amountAwayFromFreeDelivery
+                        )} more for free delivery`}
+                  </span>
+                </div>
+                <div className="w-full h-[6px] bg-[#DAF0E5] rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-[var(--ns-green)] transition-all duration-300"
+                    style={{ width: `${deliveryProgress}%` }}
+                  />
+                </div>
               </div>
-              <div className="w-full h-[6px] bg-[#DAF0E5] rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-[var(--ns-green)] transition-all duration-300"
-                  style={{ width: `${deliveryProgress}%` }}
-                />
+
+              <div className="bg-[var(--ns-green-50)] border border-[var(--ns-green-100)] rounded-[20px] p-4 flex items-center gap-2.5 text-[13.5px] font-medium text-[var(--ns-green)]">
+                <Sparkles className="w-4 h-4 shrink-0" />
+                <span>
+                  {isBuy4Get1Unlocked
+                    ? `Buy 4, Get 1 Free applied (${totals.freeUnitsCount} free item${
+                        totals.freeUnitsCount > 1 ? 's' : ''
+                      })!`
+                    : `Add ${singleUnitsNeeded} more single product${
+                        singleUnitsNeeded > 1 ? 's' : ''
+                      } to get the lowest-priced item free.`}
+                </span>
               </div>
             </div>
 
@@ -410,6 +428,13 @@ export function CartPageClient() {
                   {formatPKR(totals.subtotal)}
                 </span>
               </div>
+
+              {totals.buy4get1Discount > 0 && (
+                <div className="flex justify-between text-[var(--ns-green)] font-semibold">
+                  <span>Buy 4, Get 1 Free</span>
+                  <span>-{formatPKR(totals.buy4get1Discount)}</span>
+                </div>
+              )}
 
               {totals.discountCodeAmount > 0 && (
                 <div className="flex justify-between text-[var(--ns-green)] font-semibold">
