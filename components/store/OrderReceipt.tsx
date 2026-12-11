@@ -64,14 +64,17 @@ export function OrderReceipt({ order, waNumber }: OrderReceiptProps) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const numItems = order.items.reduce((sum, item) => sum + item.qty, 0);
     trackPurchase({
       orderNumber: order.orderNumber,
-      contentIds: order.items.map((item) => item.productId),
-      numItems,
+      status: order.status,
+      items: order.items.map((item) => ({
+        id: item.productId,
+        quantity: item.qty,
+        itemPrice: item.unitPrice,
+      })),
       value: order.total,
     });
-  }, [order.orderNumber, order.items, order.total]);
+  }, [order.orderNumber, order.status, order.items, order.total]);
 
   const placedDate = new Date(order.createdAt);
   const placedFormatted = formatDateTimePKT(order.createdAt);
