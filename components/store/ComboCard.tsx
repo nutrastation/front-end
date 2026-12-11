@@ -6,6 +6,7 @@ import { ShoppingBag, Check } from 'lucide-react';
 import { Product } from '@/lib/seed-data';
 import { useCartStore } from '@/lib/cart-store';
 import { formatPKR } from '@/lib/format';
+import { FREE_DELIVERY_THRESHOLD } from '@/lib/pricing';
 import { Badge } from './Badge';
 
 interface ComboCardProps {
@@ -88,12 +89,14 @@ export function ComboCard({ combo }: ComboCardProps) {
           <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 mt-1 sm:mt-2 max-w-[850px]">
             <li className="flex items-center gap-2 text-[13.5px] sm:text-[14px] text-[var(--ns-ink)] font-medium">
               <Check className="w-4 h-4 text-[var(--ns-green)] stroke-[2.5] shrink-0" />
-              <span>Includes 5 full-size favourites</span>
+              <span>Includes {combo.comboItems?.length ?? 5} full-size favourites</span>
             </li>
-            <li className="flex items-center gap-2 text-[13.5px] sm:text-[14px] text-[var(--ns-ink)] font-medium">
-              <Check className="w-4 h-4 text-[var(--ns-green)] stroke-[2.5] shrink-0" />
-              <span>Free nationwide delivery included</span>
-            </li>
+            {variant.price >= FREE_DELIVERY_THRESHOLD && (
+              <li className="flex items-center gap-2 text-[13.5px] sm:text-[14px] text-[var(--ns-ink)] font-medium">
+                <Check className="w-4 h-4 text-[var(--ns-green)] stroke-[2.5] shrink-0" />
+                <span>Free nationwide delivery included</span>
+              </li>
+            )}
             <li className="flex items-center gap-2 text-[13.5px] sm:text-[14px] text-[var(--ns-ink)] font-medium">
               <Check className="w-4 h-4 text-[var(--ns-green)] stroke-[2.5] shrink-0" />
               <span>Cash on Delivery available</span>
