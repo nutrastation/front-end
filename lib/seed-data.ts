@@ -530,6 +530,17 @@ export const PRODUCTS: Product[] = [
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
+    id: 0,
+    eyebrow: 'NutraHealth',
+    title: 'Superfoods for everyday',
+    subtitle:
+      '100% organic beetroot, turmeric and moringa, made in Pakistan.',
+    ctaLabel: 'Shop NutraHealth',
+    ctaHref: '/collections/nutrahealth',
+    imageUrl: '/hero/nutrahealth-hero-banner-01.webp',
+    mobileImageUrl: '/hero/slidem-2-nutrahealth.webp',
+  },
+  {
     id: 1,
     eyebrow: 'NutraGlow',
     title: 'Glow that grows from the earth',
