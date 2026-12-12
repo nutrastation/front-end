@@ -11,7 +11,7 @@ const TILES = [
   },
   {
     title: 'NutraHealth',
-    subtitle: 'Powders, capsules, tea · from Rs 349',
+    subtitle: 'Powders, capsules, tea · from Rs 250',
     href: '/collections/nutrahealth',
     image: '/products/turmeric.webp',
   },

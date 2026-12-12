@@ -19,7 +19,7 @@ export interface Product {
   ingredients: string;
   concerns: string[];
   helpsWith: string[];
-  badge?: 'New' | 'Save 20%' | 'Save 25%' | 'Save 33%';
+  badge?: 'New' | 'Save 20%' | 'Save 21%' | 'Save 25%' | 'Save 33%';
   imageUrl: string;
   lifestyleImageUrl?: string;
   gallery: string[];
@@ -86,7 +86,7 @@ export const CATEGORIES: Category[] = [
     slug: 'nutrahealth',
     name: 'NutraHealth',
     description: 'Organic powders, capsules and teas for everyday wellness.',
-    productCountText: 'Powders, capsules, tea · from Rs 349',
+    productCountText: 'Powders, capsules, tea · from Rs 250',
   },
   {
     slug: 'nutracare',
@@ -128,7 +128,7 @@ export const PRODUCTS: Product[] = [
     isCombo: false,
     featured: true,
     variants: [
-      { id: 'var-dust-50', label: '50 g', price: 499, sku: 'NS-NG-DG50' },
+      { id: 'var-dust-50', label: '50 g', price: 399, compareAtPrice: 599, sku: 'NS-NG-DG50' },
     ],
     rating: 5,
     reviewCount: 14,
@@ -158,7 +158,7 @@ export const PRODUCTS: Product[] = [
     isCombo: false,
     featured: true,
     variants: [
-      { id: 'var-earth-50', label: '50 g', price: 299, sku: 'NS-NG-EG50' },
+      { id: 'var-earth-50', label: '50 g', price: 299, compareAtPrice: 499, sku: 'NS-NG-EG50' },
       { id: 'var-earth-100', label: '100 g', price: 499, sku: 'NS-NG-EG100' },
     ],
     rating: 5,
@@ -189,7 +189,7 @@ export const PRODUCTS: Product[] = [
     isCombo: false,
     featured: true,
     variants: [
-      { id: 'var-beet-50', label: '50 g', price: 499, sku: 'NS-NG-BG50' },
+      { id: 'var-beet-50', label: '50 g', price: 399, compareAtPrice: 599, sku: 'NS-NG-BG50' },
     ],
     rating: 5,
     reviewCount: 8,
@@ -218,7 +218,7 @@ export const PRODUCTS: Product[] = [
     isCombo: false,
     featured: true,
     variants: [
-      { id: 'var-citrus-50', label: '50 g', price: 499, sku: 'NS-NG-CG50' },
+      { id: 'var-citrus-50', label: '50 g', price: 399, compareAtPrice: 599, sku: 'NS-NG-CG50' },
     ],
     rating: 5,
     reviewCount: 11,
@@ -247,7 +247,7 @@ export const PRODUCTS: Product[] = [
     isCombo: false,
     featured: true,
     variants: [
-      { id: 'var-golden-50', label: '50 g', price: 499, sku: 'NS-NG-GG50' },
+      { id: 'var-golden-50', label: '50 g', price: 399, compareAtPrice: 599, sku: 'NS-NG-GG50' },
     ],
     rating: 5,
     reviewCount: 15,
@@ -276,7 +276,7 @@ export const PRODUCTS: Product[] = [
     isCombo: false,
     featured: true,
     variants: [
-      { id: 'var-turmeric-50', label: '50 g', price: 349, sku: 'NS-NH-TP50' },
+      { id: 'var-turmeric-50', label: '50 g', price: 250, compareAtPrice: 450, sku: 'NS-NH-TP50' },
       { id: 'var-turmeric-100', label: '100 g', price: 499, sku: 'NS-NH-TP100' },
     ],
     rating: 5,
@@ -306,7 +306,7 @@ export const PRODUCTS: Product[] = [
     isCombo: false,
     featured: true,
     variants: [
-      { id: 'var-ginger-30', label: '30 g', price: 499, sku: 'NS-NH-GP30' },
+      { id: 'var-ginger-30', label: '30 g', price: 499, compareAtPrice: 699, sku: 'NS-NH-GP30' },
     ],
     rating: 5,
     reviewCount: 7,
@@ -335,7 +335,7 @@ export const PRODUCTS: Product[] = [
     isCombo: false,
     featured: true,
     variants: [
-      { id: 'var-beetroot-100', label: '100 g', price: 799, sku: 'NS-NH-BP100' },
+      { id: 'var-beetroot-100', label: '100 g', price: 799, compareAtPrice: 999, sku: 'NS-NH-BP100' },
     ],
     rating: 5,
     reviewCount: 9,
@@ -364,7 +364,7 @@ export const PRODUCTS: Product[] = [
     isCombo: false,
     featured: true,
     variants: [
-      { id: 'var-moringa-50', label: '50 caps', price: 699, sku: 'NS-NH-MC50' },
+      { id: 'var-moringa-50', label: '50 caps', price: 699, compareAtPrice: 899, sku: 'NS-NH-MC50' },
     ],
     rating: 5,
     reviewCount: 12,
@@ -394,7 +394,7 @@ export const PRODUCTS: Product[] = [
     isCombo: false,
     featured: true,
     variants: [
-      { id: 'var-tea-50', label: '50 g', price: 699, sku: 'NS-NH-HBT50' },
+      { id: 'var-tea-50', label: '50 g', price: 599, compareAtPrice: 799, sku: 'NS-NH-HBT50' },
     ],
     rating: 5,
     reviewCount: 5,
@@ -410,8 +410,8 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'All 5 signature facial blends in one gift set',
       'Tailored routines for tan removal, deep cleansing, and bridal radiance',
-      'Free nationwide delivery included',
-      'Save 20% compared to individual purchase',
+      'Eligible for free delivery on orders Rs 1,999+',
+      'Save 21% compared to individual purchase',
     ],
     howToUse:
       'Rotate masks throughout the week: Earth Glow for oily days, Dust Glow before weekends, and Citrus Glow for midweek refreshment.',
@@ -419,7 +419,7 @@ export const PRODUCTS: Product[] = [
       'Dust Glow (50g), Earth Glow (50g), Beet Glow (50g), Citrus Glow (50g), Golden Glow (50g).',
     concerns: ['tan', 'oily', 'acne', 'dull'],
     helpsWith: ['Brightening', 'Refreshing', 'Cleansing', 'Glow', 'Detox'],
-    badge: 'Save 20%',
+    badge: 'Save 21%',
     imageUrl: '/products/5-shades-of-glow.jpg',
     lifestyleImageUrl: '/products/5-shades-of-glow-lifestyle.webp',
     gallery: ['/products/5-shades-of-glow.jpg', '/products/5-shades-of-glow-lifestyle.webp'],
@@ -430,8 +430,8 @@ export const PRODUCTS: Product[] = [
       {
         id: 'var-combo-glow',
         label: 'Box',
-        price: 1999,
-        compareAtPrice: 2499,
+        price: 1499,
+        compareAtPrice: 1895,
         sku: 'NS-CB-5SG',
       },
     ],
@@ -476,7 +476,7 @@ export const PRODUCTS: Product[] = [
         id: 'var-combo-wellness',
         label: 'Box',
         price: 1999,
-        compareAtPrice: 2999,
+        compareAtPrice: 2995,
         sku: 'NS-CB-5RW',
       },
     ],
@@ -503,7 +503,7 @@ export const PRODUCTS: Product[] = [
       'Organic Beetroot Powder (100g), Organic Turmeric Powder (100g), Organic Moringa Capsules (50 capsules).',
     concerns: ['energy', 'immunity'],
     helpsWith: ['Energy', 'Stamina', 'Immunity', 'Vitality', 'Wellness'],
-    badge: 'Save 25%',
+    badge: 'Save 21%',
     imageUrl: '/products/everyday-energy-pack.jpg',
     lifestyleImageUrl: '/products/everyday-energy-pack-lifestyle.jpg',
     gallery: [
@@ -521,7 +521,7 @@ export const PRODUCTS: Product[] = [
         id: 'var-everyday-energy-pack',
         label: 'Pack',
         price: 1499,
-        compareAtPrice: 2000,
+        compareAtPrice: 1897,
         sku: 'NS-CB-EEP',
       },
     ],
