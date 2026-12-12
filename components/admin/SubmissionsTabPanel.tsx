@@ -75,7 +75,7 @@ const SUBMISSION_STATUS_CONFIG: Record<
 
 function getFormTypeMeta(formType: string): {
   label: string;
-  variant: 'info' | 'purple' | 'secondary';
+  variant: 'info' | 'purple' | 'success' | 'secondary';
 } {
   const normalized = formType.toLowerCase();
   if (normalized === 'newsletter') {
@@ -83,6 +83,9 @@ function getFormTypeMeta(formType: string): {
   }
   if (normalized === 'checkout') {
     return { label: 'Checkout Order', variant: 'purple' };
+  }
+  if (normalized === 'review') {
+    return { label: 'Product Review', variant: 'success' };
   }
   return {
     label: formType.replace(/[_-]+/g, ' '),
@@ -139,7 +142,7 @@ export function SubmissionsTabPanel({
   const [updatingId, setUpdatingId] = useState<string | null>(null);
 
   const formTypeOptions = useMemo(() => {
-    const known = new Set<string>(['newsletter', 'checkout']);
+    const known = new Set<string>(['newsletter', 'checkout', 'review']);
     for (const s of submissions) {
       if (s.formType) known.add(s.formType);
     }

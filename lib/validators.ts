@@ -66,9 +66,16 @@ export const subscriberSchema = z.object({
 });
 
 export const reviewSchema = z.object({
-  productId: z.string(),
-  name: z.string().min(2, 'Name is required'),
-  city: z.string().min(2, 'City is required'),
-  rating: z.number().min(1).max(5),
-  body: z.string().min(10, 'Review must be at least 10 characters'),
+  productId: z.string().min(1, 'Product is required'),
+  productSlug: z.string().min(1, 'Product slug is required'),
+  productName: z.string().min(1, 'Product name is required'),
+  name: z.string().trim().min(2, 'Please enter your name').max(80),
+  city: z.string().trim().min(2, 'Please enter your city').max(80),
+  rating: z.coerce.number().int().min(1, 'Please select a star rating').max(5),
+  title: z.string().trim().max(120).optional().or(z.literal('')),
+  body: z
+    .string()
+    .trim()
+    .min(10, 'Review must be at least 10 characters')
+    .max(1500, 'Review cannot exceed 1500 characters'),
 });

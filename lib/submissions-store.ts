@@ -344,6 +344,14 @@ export async function updateSubmissionStatus(
       }
 
       const mapped = mapDbSubmission(data as DbFormSubmission);
+      if (mapped.formType === 'review' && mapped.payload?.reviewId) {
+        const shouldApprove = status !== 'archived';
+        await supabase
+          .from('reviews')
+          .update({ approved: shouldApprove })
+          .eq('id', String(mapped.payload.reviewId));
+      }
+
       await broadcastSubmissionChange(supabase, {
         type: 'status_updated',
         formType: mapped.formType,

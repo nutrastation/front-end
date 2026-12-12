@@ -3,10 +3,13 @@ import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/store/Breadcrumbs';
 import { ProductDetailView } from '@/components/store/ProductDetailView';
 import { ProductGrid } from '@/components/store/ProductGrid';
+import { ProductReviewsSection } from '@/components/store/ProductReviewsSection';
+import { getApprovedReviewsForProduct } from '@/lib/reviews-store';
 import { getProductBySlug, getProducts } from '@/lib/data/products';
 import { PRODUCTS } from '@/lib/seed-data';
 import { SITE_URL } from '@/lib/site';
-import { Star } from 'lucide-react';
+
+export const dynamic = 'force-dynamic';
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -59,6 +62,21 @@ export default async function ProductPage({ params }: ProductPageProps) {
     relatedProducts.push(...others.slice(0, 4 - relatedProducts.length));
   }
 
+  // Fetch live approved customer reviews
+  const reviews = await getApprovedReviewsForProduct(
+    product.id,
+    product.slug,
+    product.name
+  );
+  const avgRating =
+    reviews.length > 0
+      ? Number(
+          (
+            reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+          ).toFixed(1)
+        )
+      : product.rating;
+
   // JSON-LD Structured Data (§5.3)
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -77,13 +95,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
       availability: 'https://schema.org/InStock',
       url: `${SITE_URL}/products/${product.slug}`,
     },
-    aggregateRating: product.rating
-      ? {
-          '@type': 'AggregateRating',
-          ratingValue: product.rating,
-          reviewCount: product.reviewCount || 6,
-        }
-      : undefined,
+    aggregateRating:
+      reviews.length > 0 && avgRating
+        ? {
+            '@type': 'AggregateRating',
+            ratingValue: avgRating,
+            reviewCount: reviews.length,
+          }
+        : undefined,
   };
 
   return (
@@ -111,45 +130,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <ProductDetailView product={product} />
       </div>
 
-      {/* Reviews Band (§5.3) */}
-      <section className="my-20 pt-12 border-t border-[var(--ns-line)]">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <div>
-            <h2 className="text-[26px] font-black text-[var(--ns-ink)]">
-              Customer Reviews
-            </h2>
-            <div className="flex items-center gap-2 mt-1">
-              <div className="flex items-center gap-1 text-[var(--ns-star)]">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-current stroke-current" />
-                ))}
-              </div>
-              <span className="text-[14px] text-[var(--ns-muted)] font-medium">
-                Based on {product.reviewCount || 6} verified reviews
-              </span>
-            </div>
-          </div>
-
-          <a
-            href={`https://wa.me/${
-              process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923258960036'
-            }?text=${encodeURIComponent(
-              `Hi NutraStation! I would like to leave a review for ${product.name}: `
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary !min-h-[44px] !px-6 text-[14.5px] self-start sm:self-auto"
-          >
-            Write a review
-          </a>
-        </div>
-
-        <div className="ns-card p-6 bg-[var(--ns-green-50)]/40 border-[var(--ns-green-100)]">
-          <p className="text-[15px] text-[var(--ns-ink)] leading-relaxed italic">
-            &ldquo;We verify every review to ensure genuine experiences from real customers across Pakistan. Check our home page for verified testimonials or chat with us on WhatsApp.&rdquo;
-          </p>
-        </div>
-      </section>
+      {/* Customer Reviews (Shopify-style live submissions) */}
+      <ProductReviewsSection
+        productId={product.id}
+        productSlug={product.slug}
+        productName={product.name}
+        initialReviews={reviews}
+      />
 
       {/* Complete the ritual (§5.3: 4 related products) */}
       <section className="my-20 pt-12 border-t border-[var(--ns-line)]">
