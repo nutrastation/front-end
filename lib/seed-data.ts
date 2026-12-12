@@ -277,7 +277,7 @@ export const PRODUCTS: Product[] = [
     featured: true,
     variants: [
       { id: 'var-turmeric-50', label: '50 g', price: 250, compareAtPrice: 450, sku: 'NS-NH-TP50' },
-      { id: 'var-turmeric-100', label: '100 g', price: 499, sku: 'NS-NH-TP100' },
+      { id: 'var-turmeric-100', label: '100 g', price: 399, compareAtPrice: 599, sku: 'NS-NH-TP100' },
     ],
     rating: 5,
     reviewCount: 6,
