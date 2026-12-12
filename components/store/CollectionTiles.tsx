@@ -7,13 +7,13 @@ const TILES = [
     title: 'NutraGlow',
     subtitle: '5 face masks · from Rs 299',
     href: '/collections/nutraglow',
-    image: '/products/dust.jpg',
+    image: '/products/dust.webp',
   },
   {
     title: 'NutraHealth',
     subtitle: 'Powders, capsules, tea · from Rs 349',
     href: '/collections/nutrahealth',
-    image: '/products/turmeric.jpg',
+    image: '/products/turmeric.webp',
   },
   {
     title: 'Combos',
