@@ -145,7 +145,7 @@ export function trackAddToCart(item: {
     content_type: 'product',
     value: unitPrice * quantity,
     currency: 'PKR',
-    contents: [{ id: item.id, quantity }],
+    contents: [{ id: item.id, quantity, item_price: unitPrice }],
     num_items: quantity,
   });
 }

@@ -59,7 +59,7 @@ async function run() {
       content_type: 'product',
       value: 998,
       currency: 'PKR',
-      contents: [{ id: 'prod-dust-glow', quantity: 2 }],
+      contents: [{ id: 'prod-dust-glow', quantity: 2, item_price: 499 }],
       num_items: 2,
     },
   ]);
