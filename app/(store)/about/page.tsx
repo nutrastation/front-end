@@ -30,7 +30,7 @@ export default function AboutPage() {
 
         <div className="relative aspect-[16/9] w-full rounded-[30px] border-[1.5px] border-[var(--ns-line)] overflow-hidden bg-white shadow-xs">
           <Image
-            src="/hero/slide-1-nutraglow.jpg"
+            src="/hero/slide-1.webp"
             alt="NutraStation Organic Ingredients"
             fill
             className="object-cover"

@@ -530,37 +530,26 @@ export const PRODUCTS: Product[] = [
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    id: 0,
+    id: 1,
+    eyebrow: 'NutraGlow',
+    title: 'Glow, the natural way',
+    subtitle:
+      'Organic face masks for fresh, radiant skin, made in Pakistan.',
+    ctaLabel: 'Shop NutraGlow',
+    ctaHref: '/collections/nutraglow',
+    imageUrl: '/hero/slide-1.webp',
+    mobileImageUrl: '/hero/slide-1-mobile.webp',
+  },
+  {
+    id: 2,
     eyebrow: 'NutraHealth',
     title: 'Superfoods for everyday',
     subtitle:
       '100% organic beetroot, turmeric and moringa, made in Pakistan.',
     ctaLabel: 'Shop NutraHealth',
     ctaHref: '/collections/nutrahealth',
-    imageUrl: '/hero/nutrahealth-hero-banner-01.webp',
-    mobileImageUrl: '/hero/slidem-2-nutrahealth.webp',
-  },
-  {
-    id: 1,
-    eyebrow: 'NutraGlow',
-    title: 'Glow that grows from the earth',
-    subtitle:
-      'Ubtans and clay masks made in Pakistan from whole natural ingredients.',
-    ctaLabel: 'Shop NutraGlow',
-    ctaHref: '/collections/nutraglow',
-    imageUrl: '/hero/slide-1-nutraglow.webp',
-    mobileImageUrl: '/hero/slidem-1-nutraglow.webp',
-  },
-  {
-    id: 2,
-    eyebrow: 'NutraHealth',
-    title: 'Superfoods for every day',
-    subtitle:
-      'Organic turmeric, ginger, beetroot, moringa and herbal tea.',
-    ctaLabel: 'Shop NutraHealth',
-    ctaHref: '/collections/nutrahealth',
-    imageUrl: '/hero/slide-2-nutrahealth.webp',
-    mobileImageUrl: '/hero/slidem-2-nutrahealth.webp',
+    imageUrl: '/hero/slide-2.webp',
+    mobileImageUrl: '/hero/slide-2-mobile.webp',
   },
 ];
 
