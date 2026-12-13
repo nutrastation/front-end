@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import useEmblaCarousel from 'embla-carousel-react';
@@ -41,8 +41,12 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
     duration: 25,
   });
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const trackedViewContentIdRef = useRef<string | null>(null);
 
   useEffect(() => {
+    if (trackedViewContentIdRef.current === product.id) return;
+    trackedViewContentIdRef.current = product.id;
+
     trackViewContent({
       id: product.id,
       name: product.name,
