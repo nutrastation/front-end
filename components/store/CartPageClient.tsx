@@ -190,10 +190,10 @@ export function CartPageClient() {
                   <Truck className="w-4 h-4 shrink-0" />
                   <span>
                     {totals.freeDeliveryUnlocked
-                      ? 'You have unlocked free delivery!'
+                      ? 'Free delivery on orders Rs 1,999+ unlocked!'
                       : `Add ${formatPKR(
                           totals.amountAwayFromFreeDelivery
-                        )} more for free delivery`}
+                        )} more for free delivery on orders Rs 1,999+`}
                   </span>
                 </div>
                 <div className="w-full h-[6px] bg-[#DAF0E5] rounded-full overflow-hidden">
@@ -383,7 +383,7 @@ export function CartPageClient() {
                     type="text"
                     value={codeInput}
                     onChange={(e) => setCodeInput(e.target.value)}
-                    placeholder="e.g. WELCOME20"
+                    placeholder="Enter discount code"
                     className="w-full h-[44px] pl-10 pr-3 rounded-[12px] border-[1.5px] border-[var(--ns-line)] bg-white text-[14px] focus:border-[var(--ns-green)] outline-none"
                   />
                 </div>

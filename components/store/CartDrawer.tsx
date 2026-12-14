@@ -170,10 +170,10 @@ export function CartDrawer() {
                 <Truck className="w-4 h-4 shrink-0" />
                 <span>
                   {totals.freeDeliveryUnlocked
-                    ? 'You have unlocked free delivery!'
-                    : `You are ${formatPKR(
+                    ? 'Free delivery on orders Rs 1,999+ unlocked!'
+                    : `Add ${formatPKR(
                         totals.amountAwayFromFreeDelivery
-                      )} away from free delivery`}
+                      )} more for free delivery on orders Rs 1,999+`}
                 </span>
               </div>
               <div className="w-full h-[6px] bg-[#DAF0E5] rounded-full overflow-hidden">

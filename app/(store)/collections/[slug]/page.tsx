@@ -1,24 +1,18 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Breadcrumbs } from '@/components/store/Breadcrumbs';
 import { ProductGrid } from '@/components/store/ProductGrid';
 import { CollectionToolbar } from '@/components/store/CollectionToolbar';
 import { Newsletter } from '@/components/store/Newsletter';
 import { getProducts } from '@/lib/data/products';
+import { COLLECTION_SEO } from '@/lib/seo';
+import { FREE_DELIVERY_COPY, SITE_URL } from '@/lib/site';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ concern?: string; sort?: string; q?: string }>;
 }
-
-const DESCRIPTIONS: Record<string, string> = {
-  all: 'Every NutraStation blend, from face masks to superfood powders.',
-  nutraglow:
-    'Natural face masks and ubtans for clear, glowing skin. Mix with rose water, milk or yogurt.',
-  nutrahealth: 'Organic powders, capsules and teas for everyday wellness.',
-  nutracare: 'NutraCare is coming soon.',
-combos: 'Curated combo packs at one price, with Cash on Delivery.',
-};
 
 const TITLES: Record<string, string> = {
   all: 'Shop all',
@@ -30,12 +24,40 @@ const TITLES: Record<string, string> = {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const title = TITLES[slug] || 'Collection';
-  const description = DESCRIPTIONS[slug] || 'Explore NutraStation organic collection';
+  const seo = COLLECTION_SEO[slug];
+  const fullTitle = seo?.title || `${TITLES[slug] || 'Collection'} | NutraStation`;
+  const description =
+    seo?.description || 'Explore NutraStation organic skincare and superfood collection in Pakistan.';
+  const canonicalUrl = `${SITE_URL}${seo?.canonicalPath || `/collections/${slug}`}`;
 
   return {
-    title,
+    title: { absolute: fullTitle },
     description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      type: 'website',
+      locale: 'en_PK',
+      url: canonicalUrl,
+      siteName: 'NutraStation',
+      title: fullTitle,
+      description,
+      images: [
+        {
+          url: `${SITE_URL}/hero/slide-1.webp`,
+          width: 1200,
+          height: 630,
+          alt: fullTitle,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: fullTitle,
+      description,
+      images: [`${SITE_URL}/hero/slide-1.webp`],
+    },
   };
 }
 
@@ -67,9 +89,9 @@ export default async function CollectionPage({ params, searchParams }: PageProps
   }
 
   const title = TITLES[slug];
-  const description = DESCRIPTIONS[slug];
+  const seo = COLLECTION_SEO[slug];
+  const canonicalUrl = `${SITE_URL}/collections/${slug}`;
 
-  // Fetch products
   const products = await getProducts({
     category: slug,
     concern,
@@ -77,26 +99,71 @@ export default async function CollectionPage({ params, searchParams }: PageProps
     sort: (sort as 'featured' | 'price-asc' | 'price-desc' | 'newest') || 'featured',
   });
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Shop', item: `${SITE_URL}/products` },
+      { '@type': 'ListItem', position: 3, name: title, item: canonicalUrl },
+    ],
+  };
+
+  const collectionJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: seo?.h1 || title,
+    description: seo?.description,
+    url: canonicalUrl,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: products.length,
+      itemListElement: products.map((p, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `${SITE_URL}/products/${p.slug}`,
+        name: p.name,
+      })),
+    },
+  };
+
   return (
     <div className="ns-container py-6">
-      {/* 1. Breadcrumbs */}
-      <Breadcrumbs items={[{ label: 'Collections' }, { label: title }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+      />
+
+      {/* 1. Visible Breadcrumbs */}
+      <Breadcrumbs
+        items={[
+          { label: 'Shop', href: '/products' },
+          { label: title },
+        ]}
+      />
 
       {/* 2. Outlined --ns-green-50 Banner (§5.2) */}
       <div className="rounded-[30px] border-[1.5px] border-[var(--ns-green-100)] bg-[var(--ns-green-50)] p-8 sm:p-12 mb-8">
-        <div className="max-w-[700px] flex flex-col gap-3">
-          <h1 className="text-[clamp(32px,3.4vw,46px)] font-black text-[var(--ns-ink)]">
-            {title}
+        <div className="max-w-[740px] flex flex-col gap-3">
+          <h1 className="text-[clamp(30px,3.2vw,44px)] font-black text-[var(--ns-ink)]">
+            {seo?.h1 || title}
           </h1>
 
           <p className="text-[17px] text-[var(--ns-muted-2)] leading-relaxed">
-            {description}
+            {seo?.bannerCopy}
           </p>
 
-          {/* Two white outlined pills */}
+          {/* Pills */}
           <div className="flex items-center gap-2.5 flex-wrap pt-2">
             <span className="px-4 py-1.5 rounded-full bg-white border-[1.5px] border-[var(--ns-line)] text-[13px] font-semibold text-[var(--ns-ink)] shadow-xs">
               Buy 4, get 1 free
+            </span>
+            <span className="px-4 py-1.5 rounded-full bg-white border-[1.5px] border-[var(--ns-line)] text-[13px] font-semibold text-[var(--ns-ink)] shadow-xs">
+              {FREE_DELIVERY_COPY.short}
             </span>
             <span className="px-4 py-1.5 rounded-full bg-white border-[1.5px] border-[var(--ns-line)] text-[13px] font-semibold text-[var(--ns-ink)] shadow-xs">
               Cash on Delivery
@@ -147,6 +214,35 @@ export default async function CollectionPage({ params, searchParams }: PageProps
           }
         />
       )}
+
+      {/* Cross-collection & helpful internal links */}
+      <div className="mt-12 pt-8 border-t border-[var(--ns-line)] flex flex-wrap items-center gap-3 text-[14px]">
+        <span className="font-semibold text-[var(--ns-ink)]">Explore more:</span>
+        <Link
+          href="/collections/combos"
+          className="px-3.5 py-1.5 rounded-full bg-[var(--ns-green-50)] text-[var(--ns-green)] font-semibold hover:underline"
+        >
+          Value Combos (Save up to 33%)
+        </Link>
+        <Link
+          href="/products"
+          className="px-3.5 py-1.5 rounded-full bg-white border border-[var(--ns-line)] text-[var(--ns-ink)] font-medium hover:border-[var(--ns-green)]"
+        >
+          Shop All Products
+        </Link>
+        <Link
+          href="/guides"
+          className="px-3.5 py-1.5 rounded-full bg-white border border-[var(--ns-line)] text-[var(--ns-ink)] font-medium hover:border-[var(--ns-green)]"
+        >
+          Skincare & Superfood Guides
+        </Link>
+        <Link
+          href="/faq"
+          className="px-3.5 py-1.5 rounded-full bg-white border border-[var(--ns-line)] text-[var(--ns-ink)] font-medium hover:border-[var(--ns-green)]"
+        >
+          FAQ & COD Help
+        </Link>
+      </div>
     </div>
   );
 }

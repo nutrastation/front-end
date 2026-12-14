@@ -8,18 +8,21 @@ const TILES = [
     subtitle: '5 face masks · from Rs 299',
     href: '/collections/nutraglow',
     image: '/products/5-shades-of-glow-lifestyle.webp',
+    alt: 'NutraGlow natural face masks and bridal ubtan in Pakistan',
   },
   {
     title: 'NutraHealth',
     subtitle: 'Powders, capsules, tea · from Rs 250',
     href: '/collections/nutrahealth',
     image: '/products/5-roots-of-wellness-lifestyle.webp',
+    alt: 'NutraHealth organic beetroot, turmeric haldi and moringa in Pakistan',
   },
   {
     title: 'Combos',
     subtitle: '3 combos · save up to 33%',
     href: '/collections/combos',
-    image: '/products/5-shades-of-glow.jpg',
+    image: '/products/5-shades-of-glow.webp',
+    alt: 'NutraStation organic skincare and superfood gift boxes in Pakistan',
   },
 ];
 
@@ -45,8 +48,9 @@ export function CollectionTiles() {
             {/* Background image on white */}
             <Image
               src={tile.image}
-              alt={tile.title}
+              alt={tile.alt}
               fill
+              loading="lazy"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
 

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { MessageCircle, Mail, Phone, MapPin } from 'lucide-react';
-import { STORE_CONTACT } from '@/lib/site';
+import { MessageCircle, Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
+import { STORE_CONTACT, STORE_SOCIALS } from '@/lib/site';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -12,7 +12,7 @@ export function Footer() {
       <div className="ns-container">
         {/* 4-column layout (§4) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 pb-14">
-          {/* Col 1: Brand */}
+          {/* Col 1: Brand + Socials */}
           <div className="flex flex-col gap-4">
             <Link href="/" className="inline-block">
               <Image
@@ -26,6 +26,24 @@ export function Footer() {
             <p className="text-[15px] leading-relaxed opacity-90 max-w-[280px]">
               Organic skincare and superfoods, made in Pakistan. Whole herbs, roots and clays.
             </p>
+            <div className="flex flex-col gap-1.5 pt-1 text-[13.5px]">
+              <span className="font-semibold text-white/95">Follow & shop with us:</span>
+              <div className="flex flex-wrap gap-2">
+                {STORE_SOCIALS.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-white/35 bg-white/10 hover:bg-white hover:text-[var(--ns-green)] transition-colors text-[12.5px] font-medium"
+                  >
+                    <span>{social.name}</span>
+                    <ExternalLink className="w-3 h-3 opacity-80" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Col 2: Shop */}
@@ -52,6 +70,11 @@ export function Footer() {
                   Shop all
                 </Link>
               </li>
+              <li>
+                <Link href="/guides" className="hover:opacity-100 hover:underline">
+                  Wellness &amp; Skincare Guides
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -59,6 +82,16 @@ export function Footer() {
           <div className="flex flex-col gap-3">
             <h3 className="text-[16px] font-bold text-white tracking-wide">Help</h3>
             <ul className="flex flex-col gap-2.5 text-[15px] opacity-88">
+              <li>
+                <Link href="/track-order" className="hover:opacity-100 hover:underline">
+                  Track your order
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:opacity-100 hover:underline">
+                  Frequently asked questions
+                </Link>
+              </li>
               <li>
                 <Link href="/cart" className="hover:opacity-100 hover:underline">
                   Your cart

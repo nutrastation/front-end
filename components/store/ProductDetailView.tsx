@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import useEmblaCarousel from 'embla-carousel-react';
 import {
@@ -16,6 +17,8 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { Product, ProductVariant } from '@/lib/seed-data';
+import { PRODUCT_SEO } from '@/lib/seo';
+import { FREE_DELIVERY_COPY } from '@/lib/site';
 import { useCartStore } from '@/lib/cart-store';
 import { trackViewContent } from '@/lib/meta-pixel';
 import { formatPKR } from '@/lib/format';
@@ -29,12 +32,18 @@ interface ProductDetailViewProps {
 export function ProductDetailView({ product }: ProductDetailViewProps) {
   const router = useRouter();
   const { addItem } = useCartStore();
+  const seo = PRODUCT_SEO[product.slug];
+  const categoryLabels: Record<string, string> = {
+    nutraglow: 'NutraGlow',
+    nutrahealth: 'NutraHealth',
+    nutracare: 'NutraCare',
+    combos: 'Combos',
+  };
 
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>(
     product.variants[0]
   );
   const [qty, setQty] = useState(1);
-  const [openAccordion, setOpenAccordion] = useState<string | null>('benefits');
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: product.gallery.length > 1,
@@ -83,10 +92,6 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
     if (emblaApi) emblaApi.scrollNext();
   }, [emblaApi]);
 
-  const toggleAccordion = (id: string) => {
-    setOpenAccordion((prev) => (prev === id ? null : id));
-  };
-
   const handleAddToCart = () => {
     addItem(
       {
@@ -129,9 +134,13 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 >
                   <Image
                     src={img}
-                    alt={`${product.name} slide ${i + 1}`}
+                    alt={
+                      seo?.imageAlts[i] ||
+                      `${product.name} organic ${product.category} product Pakistan view ${i + 1}`
+                    }
                     fill
                     priority={i === 0}
+                    loading={i === 0 ? 'eager' : 'lazy'}
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover w-full h-full"
                   />
@@ -200,8 +209,13 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               >
                 <Image
                   src={img}
-                  alt={`${product.name} thumbnail ${i + 1}`}
+                  alt={
+                    seo?.imageAlts[i] ||
+                    `${product.name} organic skincare & superfood thumbnail ${i + 1}`
+                  }
                   fill
+                  loading="lazy"
+                  sizes="120px"
                   className="object-cover"
                 />
               </button>
@@ -213,18 +227,22 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
       {/* 2. Right: Sticky Info Panel (sticky top 24px) (§5.3) */}
       <div className="lg:sticky lg:top-24 flex flex-col gap-6">
         <div className="flex flex-col gap-2.5">
-          {/* Category label */}
-          <span className="text-[14px] font-semibold text-[var(--ns-green)] uppercase tracking-wider">
-            {product.category}
-          </span>
+          {/* Category link */}
+          <Link
+            href={`/collections/${product.category}`}
+            className="text-[14px] font-semibold text-[var(--ns-green)] uppercase tracking-wider hover:underline w-fit"
+          >
+            {categoryLabels[product.category] || product.category}
+          </Link>
 
-          {/* Title (clamp 30px to 40px, 900) */}
+          {/* One H1 (product name + Urdu name) */}
           <h1 className="text-[clamp(30px,2.8vw,40px)] font-black text-[var(--ns-ink)] leading-[1.15]">
-            {product.name}
+            {seo?.h1 || product.name}
           </h1>
 
-          {/* Short description */}
+          {/* First paragraph: keyword, weight/count, price, COD, delivery across Pakistan */}
           <p className="text-[17px] text-[var(--ns-muted-2)] leading-relaxed">
+            {seo?.intro ? `${seo.intro} ` : ''}
             {product.description}
           </p>
 
@@ -332,7 +350,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           <div className="flex items-center gap-3 text-[14px] text-[var(--ns-ink)] font-medium">
             <Truck className="w-4 h-4 text-[var(--ns-green)] shrink-0" />
             <span>
-              <strong>Free delivery:</strong> On orders over Rs 1,999 · 2–5 working days nationwide.
+              <strong>Free delivery:</strong> {FREE_DELIVERY_COPY.detail}
             </span>
           </div>
           <div className="flex items-center gap-3 text-[14px] text-[var(--ns-ink)] font-medium">
@@ -363,93 +381,53 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           </div>
         </div>
 
-        {/* Accordions (§5.3: Benefits, How to use, Ingredients, Shipping and returns) */}
+        {/* Native HTML Details Sections (always present in SSR HTML, not JS-only) */}
         <div className="border-t border-[var(--ns-line)] divide-y divide-[var(--ns-line)] pt-1">
           {/* 1. Benefits */}
-          <div className="py-4">
-            <button
-              type="button"
-              onClick={() => toggleAccordion('benefits')}
-              className="w-full flex items-center justify-between text-left text-[16px] font-bold text-[var(--ns-ink)]"
-            >
+          <details open className="group py-4">
+            <summary className="w-full flex items-center justify-between text-left text-[16px] font-bold text-[var(--ns-ink)] cursor-pointer list-none">
               <span>Benefits</span>
-              <ChevronDown
-                className={`w-5 h-5 text-[var(--ns-muted)] transition-transform duration-200 ${
-                  openAccordion === 'benefits' ? 'rotate-180 text-[var(--ns-green)]' : ''
-                }`}
-              />
-            </button>
-            {openAccordion === 'benefits' && (
-              <ul className="mt-3 flex flex-col gap-2 pl-4 list-disc text-[14.5px] text-[var(--ns-muted-2)] leading-relaxed">
-                {product.benefits.map((b, i) => (
-                  <li key={i}>{b}</li>
-                ))}
-              </ul>
-            )}
-          </div>
+              <ChevronDown className="w-5 h-5 text-[var(--ns-muted)] transition-transform duration-200 group-open:rotate-180 group-open:text-[var(--ns-green)]" />
+            </summary>
+            <ul className="mt-3 flex flex-col gap-2 pl-4 list-disc text-[14.5px] text-[var(--ns-muted-2)] leading-relaxed">
+              {product.benefits.map((b, i) => (
+                <li key={i}>{b}</li>
+              ))}
+            </ul>
+          </details>
 
           {/* 2. How to use */}
-          <div className="py-4">
-            <button
-              type="button"
-              onClick={() => toggleAccordion('how-to-use')}
-              className="w-full flex items-center justify-between text-left text-[16px] font-bold text-[var(--ns-ink)]"
-            >
+          <details open className="group py-4">
+            <summary className="w-full flex items-center justify-between text-left text-[16px] font-bold text-[var(--ns-ink)] cursor-pointer list-none">
               <span>How to use</span>
-              <ChevronDown
-                className={`w-5 h-5 text-[var(--ns-muted)] transition-transform duration-200 ${
-                  openAccordion === 'how-to-use' ? 'rotate-180 text-[var(--ns-green)]' : ''
-                }`}
-              />
-            </button>
-            {openAccordion === 'how-to-use' && (
-              <p className="mt-3 text-[14.5px] text-[var(--ns-muted-2)] leading-relaxed">
-                {product.howToUse}
-              </p>
-            )}
-          </div>
+              <ChevronDown className="w-5 h-5 text-[var(--ns-muted)] transition-transform duration-200 group-open:rotate-180 group-open:text-[var(--ns-green)]" />
+            </summary>
+            <p className="mt-3 text-[14.5px] text-[var(--ns-muted-2)] leading-relaxed">
+              {product.howToUse}
+            </p>
+          </details>
 
           {/* 3. Ingredients */}
-          <div className="py-4">
-            <button
-              type="button"
-              onClick={() => toggleAccordion('ingredients')}
-              className="w-full flex items-center justify-between text-left text-[16px] font-bold text-[var(--ns-ink)]"
-            >
+          <details open className="group py-4">
+            <summary className="w-full flex items-center justify-between text-left text-[16px] font-bold text-[var(--ns-ink)] cursor-pointer list-none">
               <span>Ingredients</span>
-              <ChevronDown
-                className={`w-5 h-5 text-[var(--ns-muted)] transition-transform duration-200 ${
-                  openAccordion === 'ingredients' ? 'rotate-180 text-[var(--ns-green)]' : ''
-                }`}
-              />
-            </button>
-            {openAccordion === 'ingredients' && (
-              <p className="mt-3 text-[14.5px] text-[var(--ns-muted-2)] leading-relaxed">
-                {product.ingredients}
-              </p>
-            )}
-          </div>
+              <ChevronDown className="w-5 h-5 text-[var(--ns-muted)] transition-transform duration-200 group-open:rotate-180 group-open:text-[var(--ns-green)]" />
+            </summary>
+            <p className="mt-3 text-[14.5px] text-[var(--ns-muted-2)] leading-relaxed">
+              {product.ingredients}
+            </p>
+          </details>
 
           {/* 4. Shipping and returns */}
-          <div className="py-4">
-            <button
-              type="button"
-              onClick={() => toggleAccordion('shipping')}
-              className="w-full flex items-center justify-between text-left text-[16px] font-bold text-[var(--ns-ink)]"
-            >
+          <details className="group py-4">
+            <summary className="w-full flex items-center justify-between text-left text-[16px] font-bold text-[var(--ns-ink)] cursor-pointer list-none">
               <span>Shipping & returns</span>
-              <ChevronDown
-                className={`w-5 h-5 text-[var(--ns-muted)] transition-transform duration-200 ${
-                  openAccordion === 'shipping' ? 'rotate-180 text-[var(--ns-green)]' : ''
-                }`}
-              />
-            </button>
-            {openAccordion === 'shipping' && (
-              <p className="mt-3 text-[14.5px] text-[var(--ns-muted-2)] leading-relaxed">
-                Nationwide Cash on Delivery across Pakistan in 2–5 working days. Orders above Rs 1,999 ship free. If damaged upon arrival, contact us on WhatsApp within 48 hours for immediate replacement.
-              </p>
-            )}
-          </div>
+              <ChevronDown className="w-5 h-5 text-[var(--ns-muted)] transition-transform duration-200 group-open:rotate-180 group-open:text-[var(--ns-green)]" />
+            </summary>
+            <p className="mt-3 text-[14.5px] text-[var(--ns-muted-2)] leading-relaxed">
+              Nationwide Cash on Delivery across Pakistan in 2–5 working days. {FREE_DELIVERY_COPY.detail} If damaged upon arrival, contact us on WhatsApp within 48 hours for immediate replacement.
+            </p>
+          </details>
         </div>
       </div>
     </div>

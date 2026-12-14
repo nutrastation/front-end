@@ -13,15 +13,12 @@ const figtree = Figtree({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  alternates: {
-    canonical: './',
-  },
   title: {
     default: 'NutraStation | Organic Skincare & Superfoods Made in Pakistan',
     template: '%s | NutraStation',
   },
   description:
-    '100% natural face masks, ubtans and organic superfoods made in Pakistan. Cash on Delivery nationwide with free delivery on orders above Rs 1,999.',
+    '100% natural face masks, ubtans and organic superfoods made in Pakistan. Cash on Delivery nationwide with free delivery on orders Rs 1,999+.',
   keywords: [
     'NutraStation',
     'NutraGlow',

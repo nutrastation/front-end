@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/store/Breadcrumbs';
-import { STORE_CONTACT } from '@/lib/site';
+import { SITE_URL, STORE_CONTACT } from '@/lib/site';
 
 interface PolicyProps {
   params: Promise<{ slug: string }>;
@@ -23,8 +23,8 @@ const POLICIES: Record<
 
         <h2 className="text-[20px] font-bold text-[var(--ns-ink)] mt-4">Delivery Rates</h2>
         <ul className="list-disc pl-5 flex flex-col gap-2">
-          <li><strong>Orders of Rs 1,999 and above:</strong> FREE delivery nationwide.</li>
-          <li><strong>Orders below Rs 1,999:</strong> Standard delivery fee of Rs 250.</li>
+          <li><strong>Free delivery on orders Rs 1,999+:</strong> Applies automatically across Pakistan.</li>
+          <li><strong>Orders below Rs 1,999:</strong> Standard nationwide delivery fee of Rs 250.</li>
         </ul>
 
         <h2 className="text-[20px] font-bold text-[var(--ns-ink)] mt-4">Delivery Timelines</h2>
@@ -109,6 +109,9 @@ export async function generateMetadata({ params }: PolicyProps): Promise<Metadat
   return {
     title: policy.title,
     description: policy.subtitle,
+    alternates: {
+      canonical: `${SITE_URL}/policies/${slug}`,
+    },
   };
 }
 

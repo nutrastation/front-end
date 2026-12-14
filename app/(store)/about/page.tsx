@@ -3,11 +3,15 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/store/Breadcrumbs';
 import { WhyBlocks } from '@/components/store/WhyBlocks';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'About Us',
   description:
     'Learn about NutraStation, a Pakistani organic skincare and superfood brand devoted to 100% natural wellness.',
+  alternates: {
+    canonical: `${SITE_URL}/about`,
+  },
 };
 
 export default function AboutPage() {

@@ -98,7 +98,7 @@ export function OrderSummary({
             <Tag className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--ns-muted)]" />
             <input
               type="text"
-              placeholder="Discount code (e.g. NUTRA10)"
+              placeholder="Enter discount code"
               value={codeInput}
               onChange={(e) => setCodeInput(e.target.value)}
               className="w-full h-[46px] pl-10 pr-3 rounded-[12px] bg-white border-[1.5px] border-[var(--ns-line)] text-[14px] uppercase tracking-wider outline-none focus:border-[var(--ns-green)]"
@@ -139,7 +139,7 @@ export function OrderSummary({
         <div className="flex items-center gap-2 p-3 rounded-[12px] bg-white border border-[var(--ns-green-100)] text-[13px] text-[var(--ns-green)] font-medium">
           <Truck className="w-4 h-4 shrink-0" />
           <span>
-            Add <strong>{formatPKR(totals.amountAwayFromFreeDelivery)}</strong> more for free nationwide delivery!
+            Add <strong>{formatPKR(totals.amountAwayFromFreeDelivery)}</strong> more for free delivery on orders Rs 1,999+!
           </span>
         </div>
       )}

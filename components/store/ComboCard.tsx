@@ -38,8 +38,9 @@ export function ComboCard({ combo }: ComboCardProps) {
         <div className="relative w-full h-full min-h-[200px] md:min-h-[240px]">
           <Image
             src={combo.imageUrl}
-            alt={combo.name}
+            alt={`${combo.name} — ${combo.subtitle} NutraStation Pakistan`}
             fill
+            loading="lazy"
             className="object-contain"
             sizes="(max-width: 768px) 100vw, 25vw"
           />
@@ -94,7 +95,7 @@ export function ComboCard({ combo }: ComboCardProps) {
             {variant.price >= FREE_DELIVERY_THRESHOLD && (
               <li className="flex items-center gap-2 text-[13.5px] sm:text-[14px] text-[var(--ns-ink)] font-medium">
                 <Check className="w-4 h-4 text-[var(--ns-green)] stroke-[2.5] shrink-0" />
-                <span>Free nationwide delivery included</span>
+                <span>Free delivery on orders Rs 1,999+</span>
               </li>
             )}
             <li className="flex items-center gap-2 text-[13.5px] sm:text-[14px] text-[var(--ns-ink)] font-medium">

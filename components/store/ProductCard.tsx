@@ -119,8 +119,9 @@ export function ProductCard({ product }: ProductCardProps) {
             <div className="relative w-full h-full shrink-0">
               <Image
                 src={product.imageUrl}
-                alt={product.name}
+                alt={`${product.name} — ${product.subtitle} NutraStation Pakistan`}
                 fill
+                loading="lazy"
                 sizes="(max-width: 640px) 100vw, 25vw"
                 className="object-cover"
               />
@@ -130,8 +131,9 @@ export function ProductCard({ product }: ProductCardProps) {
               <div className="relative w-full h-full shrink-0">
                 <Image
                   src={product.lifestyleImageUrl}
-                  alt={`${product.name} lifestyle`}
+                  alt={`${product.name} organic skincare and wellness lifestyle use`}
                   fill
+                  loading="lazy"
                   sizes="(max-width: 640px) 100vw, 25vw"
                   className="object-cover"
                 />
@@ -143,8 +145,9 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="hidden sm:block absolute inset-0">
             <Image
               src={product.imageUrl}
-              alt={product.name}
+              alt={`${product.name} — ${product.subtitle} NutraStation Pakistan`}
               fill
+              loading="lazy"
               sizes="(max-width: 1100px) 50vw, 25vw"
               className={`object-cover transition-all duration-500 ${
                 product.lifestyleImageUrl
@@ -156,8 +159,9 @@ export function ProductCard({ product }: ProductCardProps) {
             {product.lifestyleImageUrl && (
               <Image
                 src={product.lifestyleImageUrl}
-                alt={`${product.name} lifestyle`}
+                alt={`${product.name} organic skincare and wellness lifestyle use`}
                 fill
+                loading="lazy"
                 sizes="(max-width: 1100px) 50vw, 25vw"
                 className="object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
               />

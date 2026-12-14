@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 
 const MESSAGES = [
-  'Free delivery on orders above Rs 1,999',
+  'Free delivery on orders Rs 1,999+',
   'Buy 4 products, get 1 free',
   'Cash on Delivery across Pakistan',
 ];
@@ -31,7 +31,7 @@ export function AnnouncementBar() {
     >
       {/* Desktop view: show all three joined by dots */}
       <p className="hidden md:block">
-        Free delivery on orders above Rs 1,999 · Buy 4 products, get 1 free · Cash on Delivery across Pakistan
+        Free delivery on orders Rs 1,999+ · Buy 4 products, get 1 free · Cash on Delivery across Pakistan
       </p>
 
       {/* Mobile view: rotate through the three every 4s */}

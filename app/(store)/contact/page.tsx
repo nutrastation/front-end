@@ -1,12 +1,15 @@
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/store/Breadcrumbs';
 import { MessageCircle, Mail, Clock, MapPin, Phone } from 'lucide-react';
-import { STORE_CONTACT } from '@/lib/site';
+import { STORE_CONTACT, SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
   description:
     'Contact NutraStation customer care for order tracking, skincare consultations, and wholesale inquiries.',
+  alternates: {
+    canonical: `${SITE_URL}/contact`,
+  },
 };
 
 export default function ContactPage() {
