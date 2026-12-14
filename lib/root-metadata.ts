@@ -1,17 +1,7 @@
 import type { Metadata } from 'next';
-import { Figtree } from 'next/font/google';
 import { SITE_URL } from '@/lib/site';
-import { MetaPixel } from '@/components/analytics/MetaPixel';
-import './globals.css';
 
-const figtree = Figtree({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
-  variable: '--font-figtree',
-  display: 'swap',
-});
-
-export const metadata: Metadata = {
+export const ROOT_METADATA: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: 'NutraStation | Organic Skincare & Superfoods Made in Pakistan',
@@ -52,18 +42,3 @@ export const metadata: Metadata = {
     follow: true,
   },
 };
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en" className={figtree.variable}>
-      <body className="min-h-screen bg-[var(--ns-surface)] text-[var(--ns-ink)] antialiased selection:bg-[var(--ns-green-100)] selection:text-[var(--ns-green)]">
-        <MetaPixel />
-        {children}
-      </body>
-    </html>
-  );
-}
