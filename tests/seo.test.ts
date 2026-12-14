@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { PRODUCTS } from '../lib/seed-data';
 import { PRODUCT_SEO, COLLECTION_SEO, GUIDES, SITE_FAQS } from '../lib/seo';
+import { STORE_SOCIALS, STORE_SAME_AS } from '../lib/site';
 
 const EXPECTED_PRODUCT_TITLES: Record<string, string> = {
   'beetroot-powder':
@@ -31,7 +32,23 @@ const EXPECTED_PRODUCT_TITLES: Record<string, string> = {
     '5 Roots of Wellness Superfood Bundle Rs. 1,999 | NutraStation Pakistan',
 };
 
-console.log('--- RUNNING SEO DATA & PRODUCT INTEGRITY TESTS ---');
+const EXPECTED_ROMAN_URDU_FAQS: Record<string, string[]> = {
+  'beetroot-powder': ['Chukandar powder ke fayde kya hain aur kese use karein?'],
+  'moringa-capsules': ['Sohanjna ke fayde kya hain aur moringa capsules kese use karein?'],
+  'turmeric-powder': ['Asli haldi kese pehchanein?', 'Haldi wala doodh kese banayein?'],
+  'ginger-powder': ['Adrak powder ke fayde kya hain aur adrak wali chai kese banayein?'],
+  'herbal-bliss-tea': ['Raat ko herbal tea peene ke fayde kya hain?'],
+  'dust-glow': ['Ubtan lagane ka tarika kya hai aur kitni der lagana chahiye?'],
+  'earth-glow': ['Multani mitti lagane ka tarika kya hai aur is me kya milayein?'],
+  'beet-glow': ['Chukandar chehre par lagane ke fayde kya hain?'],
+  'citrus-glow': ['Citrus face mask ke fayde kya hain?'],
+  'golden-glow': ['Haldi chehre par lagane ke fayde kya hain aur chehra peela ho jaye to kya karein?'],
+  'everyday-energy-pack': ['Chukandar, haldi aur sohanjna combo roz kese use karein?'],
+  '5-shades-of-glow': ['5 face masks haftay me kese use karein, konsa kab lagayein?'],
+  '5-roots-of-wellness': ['5 Roots of Wellness roz kese use karein?'],
+};
+
+console.log('--- RUNNING SEO & KEYWORD MAP TESTS ---');
 
 assert.equal(PRODUCTS.length, 13, 'Expected 13 products');
 for (const p of PRODUCTS) {
@@ -43,6 +60,16 @@ for (const p of PRODUCTS) {
     `Exact title mismatch for ${p.slug}`
   );
   assert.equal(seo.faqs.length, 6, `Expected 6 FAQs for ${p.slug}`);
+  for (const expectedQ of EXPECTED_ROMAN_URDU_FAQS[p.slug]) {
+    assert.ok(
+      seo.faqs.some((f) => f.question === expectedQ),
+      `Missing Roman Urdu FAQ "${expectedQ}" for ${p.slug}`
+    );
+  }
+  assert.ok(
+    seo.faqs.some((f) => f.answer.toLowerCase().includes('ask your doctor first')),
+    `Missing "ask your doctor first" safety answer for ${p.slug}`
+  );
   assert.ok(
     p.imageUrl.endsWith('.webp'),
     `Expected WebP imageUrl for ${p.slug}, got ${p.imageUrl}`
@@ -51,6 +78,35 @@ for (const p of PRODUCTS) {
     assert.ok(g.endsWith('.webp'), `Expected WebP gallery image for ${p.slug}: ${g}`);
   }
 }
+
+assert.ok(
+  !JSON.stringify(PRODUCT_SEO['ginger-powder']).toLowerCase().includes('sonth'),
+  'ginger-powder must not mention sonth'
+);
+assert.ok(
+  PRODUCT_SEO['beet-glow'].crossLinks?.some((c) => c.slug === 'beetroot-powder'),
+  'beet-glow must cross-link beetroot-powder'
+);
+assert.ok(
+  PRODUCT_SEO['beet-glow'].crossLinks?.some((c) => c.slug === '5-shades-of-glow'),
+  'beet-glow must cross-link 5-shades-of-glow'
+);
+assert.ok(
+  PRODUCT_SEO['golden-glow'].crossLinks?.some((c) => c.slug === 'turmeric-powder'),
+  'golden-glow must cross-link turmeric-powder'
+);
+assert.ok(
+  PRODUCT_SEO['golden-glow'].crossLinks?.some((c) => c.slug === 'dust-glow'),
+  'golden-glow must cross-link dust-glow'
+);
+
+assert.equal(
+  STORE_SOCIALS.find((s) => s.name === 'Facebook')?.url,
+  'https://www.facebook.com/profile.php?id=61583178764997'
+);
+assert.ok(
+  STORE_SAME_AS.includes('https://www.facebook.com/profile.php?id=61583178764997')
+);
 
 assert.equal(
   COLLECTION_SEO.nutrahealth.title,
@@ -63,4 +119,4 @@ assert.equal(
 assert.ok(GUIDES.length >= 4, 'Expected guides');
 assert.ok(SITE_FAQS.length >= 2, 'Expected categorized FAQ sections');
 
-console.log('✅ PASSED: All 13 product SEO configs, exact titles, 6 FAQs, WebP images, and collections verified');
+console.log('✅ PASSED: All 13 product SEO configs, Roman Urdu FAQs, Facebook URL, cross-links, and safety rules verified');

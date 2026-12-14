@@ -352,6 +352,37 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
         )}
 
+        {seo?.crossLinks && seo.crossLinks.length > 0 && (
+          <div>
+            <h2 className="text-[18px] sm:text-[20px] font-black text-[var(--ns-ink)]">
+              Complete your daily routine
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+              {seo.crossLinks.map((linkItem) => {
+                const target = PRODUCTS.find((p) => p.slug === linkItem.slug);
+                if (!target) return null;
+                return (
+                  <Link
+                    key={linkItem.slug}
+                    href={`/products/${target.slug}`}
+                    className="flex items-center justify-between gap-3 rounded-[16px] bg-white border border-[var(--ns-line)] px-4 py-3.5 hover:border-[var(--ns-green)] transition-colors"
+                  >
+                    <div>
+                      <p className="text-[14.5px] font-bold text-[var(--ns-green)] hover:underline">
+                        {linkItem.anchorText}
+                      </p>
+                      <p className="text-[12.5px] text-[var(--ns-muted)] mt-0.5">
+                        {linkItem.note} · {formatPKR(target.variants[0]?.price || 0)}
+                      </p>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-[var(--ns-green)] shrink-0" />
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[var(--ns-green-100)] text-[14px]">
           <span className="font-semibold text-[var(--ns-ink)]">Browse more:</span>
           <Link

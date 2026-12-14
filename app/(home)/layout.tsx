@@ -15,6 +15,7 @@ const HOME_ONLINE_STORE_JSON_LD = {
   telephone: '+923258960036',
   sameAs: [
     'https://www.instagram.com/nutrastation.co',
+    'https://www.facebook.com/profile.php?id=61583178764997',
     'https://youtube.com/@nutrastation-co',
     'https://www.tiktok.com/@nutrastation.co',
     'https://www.daraz.pk/shop/mjtfu87a/',

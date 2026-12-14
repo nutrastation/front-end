@@ -3,6 +3,12 @@ export interface ProductFaqItem {
   answer: string;
 }
 
+export interface ProductCrossLink {
+  slug: string;
+  anchorText: string;
+  note: string;
+}
+
 export interface ProductSeoConfig {
   title: string;
   description: string;
@@ -10,6 +16,7 @@ export interface ProductSeoConfig {
   urduName: string;
   intro: string;
   imageAlts: string[];
+  crossLinks?: ProductCrossLink[];
   faqs: ProductFaqItem[];
 }
 
@@ -18,45 +25,52 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
     title:
       'Beetroot Powder 100g (Chukandar Powder) Price in Pakistan — Rs. 799 | NutraStation',
     description:
-      'Buy Beetroot Powder 100g (Chukandar Powder) online in Pakistan for Rs. 799. Cash on Delivery nationwide, how to use in water or smoothies + honest customer reviews.',
+      'Beetroot powder price in Pakistan is Rs. 799 (100g). Buy Chukandar powder online in Pakistan with Cash on Delivery nationwide, how to use in water/smoothie + honest reviews.',
     h1: 'Beetroot Powder (Chukandar Powder)',
     urduName: 'Chukandar Powder',
     intro:
-      'Order pure organic Beetroot Powder (Chukandar Powder) 100g online in Pakistan for Rs. 799 with nationwide Cash on Delivery in 2–5 working days and free delivery on orders Rs 1,999+.',
+      'Checking the beetroot powder price in Pakistan? NutraStation 100% organic Beetroot Powder (Chukandar Powder, 100g) is Rs. 799 with nationwide Cash on Delivery in 2–5 working days and free delivery on orders Rs 1,999+.',
     imageAlts: [
-      'NutraStation Beetroot Powder 100g Chukandar Powder organic superfood in Pakistan',
-      'Pure dehydrated Beetroot Powder Chukandar smoothie mix lifestyle view NutraStation',
+      'Beetroot powder price in Pakistan Rs 799 — NutraStation 100g Chukandar powder pouch',
+      'Buy organic Chukandar beetroot powder online Pakistan for morning routine smoothie',
+    ],
+    crossLinks: [
+      {
+        slug: 'beet-glow',
+        anchorText: 'Explore Beet Glow beetroot face mask for your skin routine',
+        note: 'Pair inside-out nutrition with topical beetroot skincare',
+      },
     ],
     faqs: [
       {
-        question: 'What is the Beetroot Powder 100g (Chukandar Powder) price in Pakistan?',
+        question: 'Chukandar powder ke fayde kya hain aur kese use karein?',
         answer:
-          'NutraStation Organic Beetroot Powder (100g pouch) is priced at Rs. 799 in Pakistan (original price Rs. 999). You can also save by pairing it inside The Everyday Energy Pack (Rs. 1,499) or 5 Roots of Wellness box (Rs. 1,999).',
+          'Organic chukandar (beetroot) powder is a convenient whole-food part of an active morning routine—rich in natural beetroot nitrates and antioxidants. Mix 1 teaspoon into a glass of water, a smoothie, or fresh juice once a day before breakfast or workouts.',
       },
       {
-        question: 'How do I use Beetroot Powder daily?',
+        question: 'What is the beetroot powder price in Pakistan (100g)?',
         answer:
-          'Mix 1 teaspoon (around 3–5g) of Beetroot Powder into a glass of plain water, fresh juice, yogurt, or a morning smoothie once a day, ideally 30 minutes before exercise or breakfast.',
+          'NutraStation Chukandar Powder (100g) is Rs. 799 in Pakistan (compare Rs. 999). When you buy beetroot powder online in Pakistan through our value combos—like The Everyday Energy Pack (Rs. 1,499) or 5 Roots of Wellness (Rs. 1,999)—you save even more.',
       },
       {
-        question: 'What does organic Chukandar Powder taste like?',
+        question: 'What does Beetroot Powder taste like if mixed in plain water?',
         answer:
-          'It has a naturally mild, sweet, earthy beetroot flavour with no added sugar, artificial colours, or preservatives. Mixing it with lemon water, apple juice, or milk makes it smooth and refreshing.',
+          'Honestly, pure dehydrated chukandar has an earthy taste and can feel slightly karwa (bitter-earthy) to first-timers in plain water. Mix 1 teaspoon with a squeeze of lemon or a touch of honey in water, juice, or a fruit smoothie for a naturally pleasant taste.',
       },
       {
-        question: 'Is Beetroot Powder safe for everyone?',
+        question: 'Is Beetroot Powder safe to use daily?',
         answer:
-          'Our Beetroot Powder is 100% pure dehydrated beetroot with zero fillers. However, please consult your doctor first if you are pregnant, breastfeeding, prone to kidney stones, or taking blood pressure or blood-thinning medication.',
+          'It contains 100% pure dehydrated beetroot with zero preservatives or added colour. If you are pregnant, breastfeeding, taking any medication, or managing diabetes or another medical condition, ask your doctor first.',
       },
       {
-        question: 'How does delivery and Cash on Delivery (COD) work across Pakistan?',
+        question: 'How does Cash on Delivery (COD) work across Pakistan?',
         answer:
-          'We deliver nationwide to Karachi, Lahore, Islamabad, Rawalpindi, and all cities across Pakistan in 2–5 working days via Cash on Delivery. Free delivery on orders Rs 1,999+ (Rs 250 flat delivery below Rs 1,999).',
+          'We deliver nationwide to all cities in Pakistan within 2–5 working days via Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 flat delivery below Rs 1,999).',
       },
       {
-        question: 'How should I store Beetroot Powder and what is the shelf life?',
+        question: 'How should I store Chukandar Powder and what is its shelf life?',
         answer:
-          'Keep the zip-lock sealed tightly in a cool, dry cabinet away from moisture and direct sunlight. Avoid using a wet spoon. Stored properly, it stays fresh for 12–18 months from the batch packing date printed on the pack.',
+          'Reseal the pouch tightly in a cool, dry place away from moisture and sunlight, and always use a dry spoon. Shelf life is 12–18 months from the batch packing date on the label.',
       },
     ],
   },
@@ -64,45 +78,52 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
     title:
       'Moringa Capsules 50 (Sohanjna) Price in Pakistan — Rs. 699 | NutraStation',
     description:
-      'Buy Moringa Capsules 50 (Sohanjna) online in Pakistan for Rs. 699. 50 vegetarian capsules, COD nationwide, daily dosage how to use + honest customer reviews.',
+      'Moringa capsules price in Pakistan is Rs. 699 (50 Capsules). Buy pure Sohanjna capsules online with nationwide Cash on Delivery, daily dosage + honest reviews.',
     h1: 'Moringa Powder Capsules (Sohanjna)',
     urduName: 'Sohanjna',
     intro:
-      'Buy 100% pure organic Moringa Capsules (Sohanjna) 50 count online in Pakistan for Rs. 699 with Cash on Delivery nationwide in 2–5 working days and free delivery on orders Rs 1,999+.',
+      'Looking for the moringa capsules price in Pakistan? NutraStation 100% pure organic Moringa Capsules (Sohanjna, 50 Capsules) are Rs. 699 with Cash on Delivery across Pakistan in 2–5 working days.',
     imageAlts: [
-      'NutraStation Moringa Powder Capsules 50 count Sohanjna organic supplement Pakistan',
-      'Organic Sohanjna Moringa leaf capsules lifestyle routine NutraStation Pakistan',
+      'Moringa capsules price in Pakistan Rs 699 — NutraStation 50 Capsules Sohanjna pack',
+      'Pure Sohanjna capsules 50 count morning wellness routine NutraStation Pakistan',
+    ],
+    crossLinks: [
+      {
+        slug: 'beetroot-powder',
+        anchorText: 'Add Beetroot Powder to your morning routine',
+        note: 'Popular morning pairing alongside Sohanjna capsules',
+      },
     ],
     faqs: [
       {
-        question: 'What is the Moringa Capsules 50 (Sohanjna) price in Pakistan?',
+        question: 'Sohanjna ke fayde kya hain aur moringa capsules kese use karein?',
         answer:
-          'One bottle/pack of NutraStation Moringa Capsules (50 vegetarian capsules) costs Rs. 699 in Pakistan (original price Rs. 899). It is also included in The Everyday Energy Pack (Rs. 1,499) and 5 Roots of Wellness combo (Rs. 1,999).',
+          'Sohanjna (Moringa oleifera) leaves naturally offer plant vitamins, minerals, and antioxidants for an easy daily morning routine. Take 1 to 2 capsules a day with a glass of water after breakfast or lunch.',
       },
       {
-        question: 'How should I take Moringa Capsules?',
+        question: 'What is the moringa capsules price in Pakistan (50 Capsules)?',
         answer:
-          'Take 1 to 2 Moringa (Sohanjna) capsules daily with a full glass of water after breakfast or lunch.',
+          'NutraStation Sohanjna Capsules (50 Capsules) cost Rs. 699 in Pakistan (original price Rs. 899). They are also included inside The Everyday Energy Pack (Rs. 1,499) and 5 Roots of Wellness (Rs. 1,999).',
       },
       {
-        question: 'Do Moringa Capsules have a strong taste or smell?',
+        question: 'Do Sohanjna capsules have a bitter taste?',
         answer:
-          'Because the pure organic moringa leaf powder is enclosed in vegetable cellulose capsules, there is virtually no bitterness while swallowing—just a subtle herbal aroma.',
+          'No—the pure organic moringa leaf powder is enclosed inside vegetarian cellulose capsules, so you get zero leafy bitterness when swallowing with water.',
       },
       {
-        question: 'Are there any safety precautions before taking Sohanjna capsules?',
+        question: 'Are Moringa Capsules safe for everyone?',
         answer:
-          'NutraStation Moringa Capsules contain pure moringa leaf powder with no synthetic binders. Always consult your doctor first if you are pregnant, nursing, have thyroid conditions, or take diabetes or blood pressure medication.',
+          'Our capsules contain pure moringa leaf powder with no fillers. If you are pregnant, breastfeeding, taking any medication, or managing diabetes or another health condition, ask your doctor first.',
       },
       {
-        question: 'Can I order Moringa Capsules via Cash on Delivery in Pakistan?',
+        question: 'How does Cash on Delivery work across Pakistan?',
         answer:
-          'Yes! We ship across Pakistan (2–5 working days) with Cash on Delivery and WhatsApp order confirmation. Free delivery on orders Rs 1,999+ (Rs 250 shipping on orders below Rs 1,999).',
+          'Orders ship nationwide within 2–5 working days via Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
       },
       {
         question: 'How should I store Moringa Capsules and what is the expiry?',
         answer:
-          'Store in a cool, dry place below 25°C away from humidity and direct sunlight, with the pack tightly closed. Shelf life is 18 months from packaging (see batch date on label).',
+          'Store the sealed pack in a cool, dry cabinet below 25°C away from humidity and direct sunlight. Shelf life is 18 months from packaging (see batch date on pack).',
       },
     ],
   },
@@ -110,45 +131,52 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
     title:
       'Organic Turmeric Powder (Haldi) 50g/100g Price in Pakistan | NutraStation',
     description:
-      'Buy Organic Turmeric Powder (Haldi) 50g Rs. 250 or 100g Rs. 399 online in Pakistan. Pure golden milk haldi, COD nationwide, how to use + honest reviews.',
+      'Turmeric powder price in Pakistan: Haldi 50g Rs. 250 & 100g Rs. 399. Pure stone-ground haldi for golden milk & daily routines, COD nationwide + honest reviews.',
     h1: 'Organic Turmeric Powder (Haldi)',
     urduName: 'Haldi',
     intro:
-      'Shop 100% pure stone-ground Organic Turmeric Powder (Haldi) in 50g (Rs. 250) and 100g (Rs. 399) packs online in Pakistan, delivered nationwide with Cash on Delivery in 2–5 working days.',
+      'Compare pure turmeric powder price in Pakistan: NutraStation stone-ground Organic Turmeric Powder (Haldi) is Rs. 250 for 50g and Rs. 399 for 100g—delivered across Pakistan via Cash on Delivery in 2–5 working days.',
     imageAlts: [
-      'NutraStation Organic Turmeric Powder Haldi 50g and 100g pouch Pakistan',
-      'Pure Haldi Organic Turmeric Powder golden milk preparation NutraStation',
+      'Turmeric powder price in Pakistan — NutraStation pure organic Haldi 50g and 100g',
+      'Haldi wala doodh golden milk organic turmeric powder Pakistan NutraStation',
+    ],
+    crossLinks: [
+      {
+        slug: 'golden-glow',
+        anchorText: 'Try Golden Glow Kasturi haldi face mask for glowing skin',
+        note: 'External haldi skincare formulated to rinse cleanly',
+      },
     ],
     faqs: [
       {
-        question: 'What is the Organic Turmeric Powder (Haldi) price in Pakistan?',
+        question: 'Asli haldi kese pehchanein?',
         answer:
-          'NutraStation Organic Turmeric Powder (Haldi) is available in 50g for Rs. 250 (compare Rs. 450) and 100g for Rs. 399 (compare Rs. 599). Free delivery applies on orders Rs 1,999+.',
+          'Pure organic haldi has a warm, earthy aroma and a rich deep-orange-gold colour rather than neon yellow dye. In warm water, pure ground haldi slowly settles leaving a light golden tint, whereas chalky starch or artificial dyes leave heavy cloudy sediment or neon streaks.',
       },
       {
-        question: 'How do I use Organic Haldi for golden milk and cooking?',
+        question: 'Haldi wala doodh kese banayein?',
         answer:
-          'Stir ¼ to ½ teaspoon into warm milk (with a pinch of black pepper) for golden milk, blend into herbal kahwa, or use in everyday desi curries and lentils.',
+          'Warm 1 cup of milk on low heat, stir in ¼ to ½ teaspoon of NutraStation Organic Haldi with a pinch of black pepper (and optionally a tiny pinch of ginger powder or honey), simmer for 2 minutes, and enjoy as a comforting evening ritual.',
       },
       {
-        question: 'What does NutraStation Organic Turmeric Powder taste like?',
+        question: 'What is the haldi powder price in Pakistan (50g and 100g)?',
         answer:
-          'It has a warm, earthy, slightly peppery aroma and rich natural golden colour—distinctly fresher and more vibrant than adulterated bazaar haldi, with zero artificial dyes or starch.',
+          'NutraStation Organic Turmeric Powder is Rs. 250 for 50g (compare Rs. 450) and Rs. 399 for 100g (compare Rs. 599). Free delivery applies on orders Rs 1,999+.',
       },
       {
-        question: 'Should I check with a doctor before taking daily turmeric?',
+        question: 'Should I ask a doctor before taking daily haldi drinks?',
         answer:
-          'While safe in normal culinary amounts, please consult your physician first before taking concentrated daily haldi tonics if you are pregnant, breastfeeding, have gallbladder issues, or take blood thinners.',
+          'While safe in normal home cooking amounts, if you are pregnant, breastfeeding, taking medication, or managing diabetes or another medical condition, ask your doctor first before adding daily concentrated turmeric.',
       },
       {
-        question: 'How fast is Cash on Delivery for Haldi across Pakistan?',
+        question: 'How fast is Cash on Delivery for Organic Haldi in Pakistan?',
         answer:
-          'Orders dispatch within 24 hours after WhatsApp confirmation and arrive anywhere in Pakistan in 2–5 working days via COD. Free delivery on orders Rs 1,999+ (Rs 250 standard shipping below Rs 1,999).',
+          'We dispatch nationwide after WhatsApp confirmation for 2–5 working day COD delivery. Free delivery on orders Rs 1,999+ (Rs 250 shipping below Rs 1,999).',
       },
       {
-        question: 'How do I store Turmeric Powder and how long does it last?',
+        question: 'How do I store Organic Turmeric Powder and how long does it last?',
         answer:
-          'Keep it tightly sealed in an airtight jar or its resealable pouch away from kitchen steam and sunlight. Properly stored, it retains full aroma and potency for 18 months.',
+          'Seal tightly in an airtight jar or its zip pouch away from kitchen steam and direct sun. Stored properly, it stays aromatic for 18 months from packing.',
       },
     ],
   },
@@ -156,90 +184,104 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
     title:
       'Ginger Powder 30g (Adrak Powder) Price in Pakistan — Rs. 499 | NutraStation',
     description:
-      'Buy Ginger Powder 30g (Adrak Powder / Sonth) online in Pakistan for Rs. 499. 100% pure dried ginger, COD nationwide, how to use + honest customer reviews.',
-    h1: 'Ginger Powder (Adrak Powder / Sonth)',
-    urduName: 'Adrak Powder / Sonth',
+      'Ginger powder price in Pakistan is Rs. 499 (30g). Pure organic Adrak powder for kahwa, chai & cooking, COD nationwide, how to use + honest reviews.',
+    h1: 'Ginger Powder (Adrak Powder)',
+    urduName: 'Adrak Powder',
     intro:
-      'Buy 100% organic stone-ground Ginger Powder (Adrak Powder / Sonth) 30g online in Pakistan for Rs. 499 with nationwide Cash on Delivery in 2–5 working days and free delivery on orders Rs 1,999+.',
+      'Check the ginger powder price in Pakistan: NutraStation pure dried Ginger Powder (Adrak Powder, 30g) is Rs. 499 with nationwide Cash on Delivery in 2–5 working days and free delivery on orders Rs 1,999+.',
     imageAlts: [
-      'NutraStation Organic Ginger Powder 30g Adrak Powder Sonth Pakistan',
-      'Pure dried Adrak Ginger Powder tea and wellness ritual NutraStation',
+      'Ginger powder price in Pakistan Rs 499 — NutraStation 30g Adrak powder pack',
+      'Pure organic Adrak powder for adrak wali chai and daily wellness NutraStation',
+    ],
+    crossLinks: [
+      {
+        slug: 'turmeric-powder',
+        anchorText: 'Pair Adrak with Organic Haldi for warm evening drinks',
+        note: 'Classic winter & evening pantry duo',
+      },
     ],
     faqs: [
       {
-        question: 'What is the Ginger Powder 30g (Adrak Powder) price in Pakistan?',
+        question: 'Adrak powder ke fayde kya hain aur adrak wali chai kese banayein?',
         answer:
-          'NutraStation Organic Ginger Powder (30g) is Rs. 499 in Pakistan (original price Rs. 699). You can also get it bundled inside the 5 Roots of Wellness box (Rs. 1,999 with free delivery).',
+          'Dried adrak powder adds natural warmth and comforting flavour to daily teas and meals without peeling fresh root. For adrak wali chai, simmer 1 cup of water and milk with tea leaves and add a small pinch (1/8 to ¼ tsp) of NutraStation Ginger Powder before straining.',
       },
       {
-        question: 'How do I use Adrak Powder daily?',
+        question: 'What is the adrak powder price in Pakistan (30g)?',
         answer:
-          'Add a small pinch to ¼ teaspoon into hot water, green kahwa, herbal tea, warm honey water, or everyday cooking for digestion and seasonal warmth.',
+          'NutraStation Organic Ginger Powder (30g) is Rs. 499 in Pakistan (original price Rs. 699). It is also part of the 5 Roots of Wellness superfood bundle (Rs. 1,999 with free delivery).',
       },
       {
-        question: 'What is the taste and aroma of dried Ginger Powder?',
+        question: 'What does dried Ginger Powder taste like?',
         answer:
-          'It delivers a concentrated, zesty, warming ginger kick with a clean spicy aroma—much stronger than wet ginger per pinch, with zero fillers.',
+          'It has a bright, zesty, warming ginger flavour and concentrated spicy aroma—so a small pinch goes a long way in chai, kahwa, or curries.',
       },
       {
-        question: 'Are there any precautions with Ginger Powder?',
+        question: 'Are there any safety precautions for daily Ginger Powder?',
         answer:
-          'Ginger Powder is a pure natural root spice. Consult your doctor before using concentrated ginger daily if you are pregnant, have acid reflux/ulcers, gallstones, or take blood-thinning medication.',
+          'It is 100% pure dried ginger root with zero additives. If you are pregnant, breastfeeding, taking any medication, or managing diabetes or another health condition, ask your doctor first.',
       },
       {
         question: 'Is Cash on Delivery available across Pakistan?',
         answer:
-          'Yes, Cash on Delivery is available nationwide in 2–5 working days with WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
+          'Yes! Cash on Delivery is available nationwide in 2–5 working days after WhatsApp order confirmation. Free delivery on orders Rs 1,999+ (Rs 250 flat shipping below Rs 1,999).',
       },
       {
-        question: 'How should Ginger Powder be stored and what is its shelf life?',
+        question: 'How should I store Adrak Powder and what is its shelf life?',
         answer:
-          'Reseal tightly after every scoop and store in a cool, dry place away from steam and moisture so it does not clump. Best used within 18 months of packaging.',
+          'Keep the pouch tightly sealed in a cool, dry cupboard away from stove steam so the fine powder stays free-flowing. Best used within 18 months of packaging.',
       },
     ],
   },
   'herbal-bliss-tea': {
     title: 'Herbal Tea Price in Pakistan — Rs. 599 | NutraStation',
     description:
-      'Buy Herbal Bliss Tea 50g (Caffeine-Free Qahwa) online in Pakistan for Rs. 599. Chamomile, lemongrass, fennel & mint blend, COD nationwide + honest reviews.',
-    h1: 'Herbal Bliss Tea (Botanical Herbal Qahwa)',
+      'Herbal tea price in Pakistan is Rs. 599 (50g). Caffeine-free evening herbal tea with chamomile, lemongrass, fennel & mint. COD nationwide + honest reviews.',
+    h1: 'Herbal Bliss Tea (Evening Herbal Tea)',
     urduName: 'Herbal Qahwa',
     intro:
-      'Order NutraStation Herbal Bliss Tea (50g) online in Pakistan for Rs. 599—a caffeine-free botanical qahwa crafted for calm evenings and digestion, shipped across Pakistan via Cash on Delivery.',
+      'Looking for an evening herbal tea price in Pakistan? NutraStation Herbal Bliss Tea (50g) is Rs. 599—a 100% caffeine-free botanical qahwa for your calming evening ritual, shipped across Pakistan with Cash on Delivery.',
     imageAlts: [
-      'NutraStation Herbal Bliss Tea 50g caffeine-free herbal qahwa in Pakistan',
-      'Chamomile lemongrass fennel mint Herbal Bliss Tea steeped cup NutraStation',
+      'Herbal tea price in Pakistan Rs 599 — NutraStation Herbal Bliss Tea 50g pouch',
+      'Caffeine-free evening herbal tea ritual with chamomile lemongrass fennel mint',
+    ],
+    crossLinks: [
+      {
+        slug: 'ginger-powder',
+        anchorText: 'Add a pinch of Ginger Powder to warm herbal kahwa',
+        note: 'Warming spice companion for your evening cup',
+      },
     ],
     faqs: [
       {
-        question: 'What is the Herbal Bliss Tea 50g price in Pakistan?',
+        question: 'Raat ko herbal tea peene ke fayde kya hain?',
         answer:
-          'A 50g pack of NutraStation Herbal Bliss Tea costs Rs. 599 in Pakistan (original price Rs. 799) and yields roughly 25–30 soothing cups.',
+          'Steeping a caffeine-free chamomile, lemongrass, fennel (saunf), and mint blend at night is a soothing evening ritual after dinner—helping you unwind comfortably without tea or coffee caffeine keeping you awake.',
       },
       {
-        question: 'How do I brew Herbal Bliss Tea?',
+        question: 'What is the herbal tea price in Pakistan (50g)?',
         answer:
-          'Steep 1 level teaspoon of the whole-herb blend in 1 cup of freshly boiled water for 5–7 minutes covered. Strain and enjoy plain or with a touch of honey.',
+          'One 50g pack of NutraStation Herbal Bliss Tea is Rs. 599 in Pakistan (compare Rs. 799) and brews around 25–30 warm cups.',
       },
       {
-        question: 'What does Herbal Bliss Tea taste like?',
+        question: 'How do I brew Herbal Bliss Tea and what does it taste like?',
         answer:
-          'It has a naturally fragrant, crisp, gently sweet herbal flavour—soothing floral notes from chamomile balanced by citrusy lemongrass, cooling mint, and sweet fennel (saunf) with zero caffeine.',
+          'Steep 1 teaspoon in 1 cup of freshly boiled water for 5–7 minutes covered, then strain. It tastes gently floral and minty-sweet from fennel and lemongrass, with zero artificial flavouring.',
       },
       {
-        question: 'Is Herbal Bliss Tea safe to drink every night?',
+        question: 'Is Herbal Bliss Tea safe to drink every evening?',
         answer:
-          'It is 100% whole herbs with no artificial flavouring or caffeine. Because the blend includes chamomile, fennel, and licorice root, please consult your doctor first if you are pregnant, breastfeeding, have high blood pressure, or have ragweed/daisy plant allergies.',
+          'Our blend contains whole natural herbs without caffeine or additives. If you are pregnant, breastfeeding, taking any medication, or managing diabetes or another health condition, ask your doctor first.',
       },
       {
-        question: 'How is Herbal Bliss Tea delivered in Pakistan?',
+        question: 'How does Cash on Delivery work across Pakistan?',
         answer:
-          'We deliver via Cash on Delivery all over Pakistan in 2–5 working days. Free delivery on orders Rs 1,999+ (Rs 250 standard delivery fee below Rs 1,999).',
+          'We deliver nationwide in 2–5 working days via Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
       },
       {
-        question: 'How should I store Herbal Bliss Tea and how long does it last?',
+        question: 'How should I store Herbal Bliss Tea and what is its expiry?',
         answer:
-          'Store the resealable pack in a cool, dark cupboard away from moisture and strong kitchen odours to preserve volatile herbal oils. Shelf life is 12–18 months from packing.',
+          'Keep the pack sealed airtight in a cool, dark cupboard away from humidity and strong spice odours. Shelf life is 12–18 months from packing.',
       },
     ],
   },
@@ -247,45 +289,52 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
     title:
       'Ubtan Powder Face Mask 50g (Dust Glow) Price in Pakistan — Rs. 399 | NutraStation',
     description:
-      'Buy Dust Glow Ubtan Powder Face Mask 50g online in Pakistan for Rs. 399. Herbal besan, haldi & sandalwood bridal ubtan, COD nationwide + honest reviews.',
+      'Ubtan powder price in Pakistan is Rs. 399 (50g). Buy bridal ubtan (Dust Glow) with besan, sandalwood, haldi & rose petal in Pakistan. COD nationwide + reviews.',
     h1: 'Dust Glow (Herbal Ubtan Powder Face Mask)',
-    urduName: 'Herbal Ubtan',
+    urduName: 'Bridal Ubtan',
     intro:
-      'Buy NutraStation Dust Glow Ubtan Powder Face Mask (50g) online in Pakistan for Rs. 399. Handcrafted from besan, sandalwood, turmeric, orange peel, rose petal, and multani mitti with nationwide Cash on Delivery.',
+      'Checking the ubtan powder price in Pakistan? NutraStation Dust Glow bridal ubtan face mask (50g) is Rs. 399—handcrafted with chickpea flour (besan), sandalwood, turmeric, orange peel, rose petal, and multani mitti with nationwide Cash on Delivery.',
     imageAlts: [
-      'NutraStation Dust Glow Ubtan Powder Face Mask 50g herbal bridal ubtan Pakistan',
-      'Organic Ubtan Powder Dust Glow lifestyle skincare application NutraStation',
+      'Ubtan powder price in Pakistan Rs 399 — NutraStation Dust Glow 50g pack',
+      'Traditional bridal ubtan Pakistan Dust Glow herbal face mask application',
+    ],
+    crossLinks: [
+      {
+        slug: 'golden-glow',
+        anchorText: 'Compare with Golden Glow Kasturi haldi face pack',
+        note: 'Explore another traditional botanical mask for glowing skin',
+      },
     ],
     faqs: [
       {
-        question: 'What is the Dust Glow Ubtan Powder Face Mask 50g price in Pakistan?',
+        question: 'Ubtan lagane ka tarika kya hai aur kitni der lagana chahiye?',
         answer:
-          'Dust Glow (Ubtan) 50g is priced at Rs. 399 in Pakistan (original price Rs. 599), or get all 5 NutraGlow masks inside the 5 Shades of Glow box for Rs. 1,499.',
+          'Mix 1–2 teaspoons of Dust Glow Ubtan with rose water (for oily skin) or milk/yogurt (for normal to dry skin) into a smooth paste. Apply evenly to a clean face for 10–15 minutes—just until comfortable, before it cracks—then rinse gently with lukewarm water 1–2 times a week.',
       },
       {
-        question: 'How do I apply Dust Glow Ubtan Face Mask?',
+        question: 'What is the ubtan powder price in Pakistan (50g)?',
         answer:
-          'Mix 1–2 teaspoons with rose water (for oily skin) or milk/yogurt (for dry skin) into a smooth paste. Apply evenly on a clean face for 10–15 minutes, then rinse gently with lukewarm water 1–2 times weekly.',
+          'Dust Glow (50g) is Rs. 399 in Pakistan (original price Rs. 599), or save with all five masks in the 5 Shades of Glow Gift Box (Rs. 1,499).',
       },
       {
-        question: 'What is the texture and scent like? (Topical use only)',
+        question: 'What does Dust Glow Ubtan smell and feel like? (External use only)',
         answer:
-          'Dust Glow is for external skincare use only (not edible). It has a warm, traditional rose-and-sandalwood herbal aroma and a fine gentle exfoliating texture from chickpea flour and dried botanicals.',
+          'Dust Glow is for external skincare use only (not edible). It carries a natural rose-and-sandalwood scent with fine herbal grains for gentle exfoliation.',
       },
       {
-        question: 'Is Ubtan safe for sensitive or acne-prone skin?',
+        question: 'Is this bridal ubtan safe for sensitive skin?',
         answer:
-          'Our ubtan has zero synthetic fragrance or bleaching agents. Always perform a quick 24-hour patch test on your jawline or inner arm first, and consult a dermatologist if you have active eczema, open skin lesions, or medical skin conditions.',
+          'It contains 100% natural botanicals without synthetic perfume or bleach. Perform a 24-hour patch test first; if you are pregnant, breastfeeding, taking skin medication, or have a skin condition, ask your doctor first.',
       },
       {
-        question: 'Do you ship Dust Glow Ubtan with Cash on Delivery?',
+        question: 'How fast is Cash on Delivery across Pakistan?',
         answer:
-          'Yes! We ship nationwide across Pakistan in 2–5 working days on Cash on Delivery. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
+          'Delivered nationwide within 2–5 working days via Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
       },
       {
         question: 'How should I store Dust Glow and what is its shelf life?',
         answer:
-          'Keep the dry powder tightly sealed in a cool, dry place (never store outside the bathroom moisture zone or dip wet fingers into the pack). Shelf life is 18 months dry from packaging.',
+          'Keep the dry powder sealed in a cool, dry place away from bathroom steam. Unmixed powder lasts 18 months from the batch date on the pack.',
       },
     ],
   },
@@ -293,45 +342,52 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
     title:
       'Multani Mitti Face Mask 50g (Earth Glow) Price in Pakistan — Rs. 299 | NutraStation',
     description:
-      'Buy Earth Glow Multani Mitti Face Mask 50g online in Pakistan for Rs. 299 (100g Rs. 499). Pure Fuller’s earth clay for oily skin, COD nationwide + reviews.',
+      'Multani mitti price in Pakistan: Earth Glow 50g Rs. 299 & 100g Rs. 499. Pure Multani Mitti for oily skin & pores, COD nationwide, how to mix + honest reviews.',
     h1: 'Earth Glow (100% Pure Multani Mitti Face Mask)',
     urduName: 'Multani Mitti',
     intro:
-      'Order 100% natural Earth Glow Multani Mitti Face Mask 50g (Rs. 299) or 100g (Rs. 499) online in Pakistan with nationwide Cash on Delivery in 2–5 working days and free delivery on orders Rs 1,999+.',
+      'Check the Multani Mitti price in Pakistan: NutraStation Earth Glow 100% natural Multani Mitti for oily skin is Rs. 299 (50g) and Rs. 499 (100g), shipped across Pakistan via Cash on Delivery in 2–5 working days.',
     imageAlts: [
-      'NutraStation Earth Glow Multani Mitti Face Mask 50g Fullers Earth clay Pakistan',
-      'Pure Multani Mitti clay face pack Earth Glow oily skin care NutraStation',
+      'Multani mitti price in Pakistan Rs 299 — NutraStation Earth Glow 50g pack',
+      'Pure Multani Mitti for oily skin face mask ritual NutraStation Pakistan',
+    ],
+    crossLinks: [
+      {
+        slug: 'citrus-glow',
+        anchorText: 'Alternate oily-skin days with Citrus Glow face scrub',
+        note: 'Botanical oil-control pairing',
+      },
     ],
     faqs: [
       {
-        question: 'What is the Multani Mitti Face Mask 50g (Earth Glow) price in Pakistan?',
+        question: 'Multani mitti lagane ka tarika kya hai aur is me kya milayein?',
         answer:
-          'NutraStation Earth Glow (100% Pure Multani Mitti) costs Rs. 299 for 50g (original price Rs. 499) and Rs. 499 for the 100g pack.',
+          'For oily skin, mix 1–2 teaspoons of Earth Glow Multani Mitti with pure rose water (arq-e-gulab) or plain water into a smooth paste; for normal or sensitive skin, mix with yogurt or milk. Apply to the face or T-zone, rinse when 70–80% dry before it cracks, and apply a light moisturizer.',
       },
       {
-        question: 'How do I mix and use Multani Mitti on my face?',
+        question: 'What is the multani mitti price in Pakistan (50g and 100g)?',
         answer:
-          'Mix 1–2 teaspoons with rose water (arq-e-gulab) or plain water into a lump-free paste. Apply to face or oily T-zone, rinse when 70–80% dry (before it cracks tightly), and follow with moisturizer.',
+          'Earth Glow Pure Multani Mitti is Rs. 299 for 50g (compare Rs. 499) and Rs. 499 for 100g. It is also included inside the 5 Shades of Glow box (Rs. 1,499).',
       },
       {
-        question: 'What does Earth Glow smell and feel like? (Topical use only)',
+        question: 'What does Earth Glow smell and feel like? (External use only)',
         answer:
-          'This mineral clay is strictly for external skincare use (not edible). It has a clean, cooling earthy scent like wet rain-kissed soil and leaves oily skin feeling matte and refreshed.',
+          'Strictly for topical facial use (not edible), it has a clean cooling mineral scent and gives oily skin a refreshed, matte finish.',
       },
       {
-        question: 'Is Multani Mitti safe if I have dry or sensitive skin?',
+        question: 'Is Multani Mitti safe if I have sensitive skin?',
         answer:
-          'Because pure Fuller’s earth absorbs oil strongly, sensitive or dry skin types should mix it with yogurt/milk and rinse early while still damp. Patch test first and ask a dermatologist if treating active skin conditions.',
+          'Pure Fuller’s earth absorbs oil strongly, so rinse before it dries completely and patch test 24 hours before first use. If you are pregnant, breastfeeding, using prescription skin medication, or have a medical condition, ask your doctor first.',
       },
       {
-        question: 'Can I buy Earth Glow Multani Mitti with COD across Pakistan?',
+        question: 'How does Cash on Delivery work across Pakistan?',
         answer:
-          'Yes! Cash on Delivery is available across Pakistan in 2–5 working days, confirmed on WhatsApp. Free delivery on orders Rs 1,999+ (Rs 250 shipping below Rs 1,999).',
+          'Nationwide Cash on Delivery arrives in 2–5 working days after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
       },
       {
-        question: 'How should I store Multani Mitti and when does it expire?',
+        question: 'How should I store Multani Mitti and what is its expiry?',
         answer:
-          'Store sealed away from damp air so the clay powder stays dry and silky. Unmixed dry clay stays fresh for up to 24 months; discard any leftover wet paste after each use.',
+          'Reseal tightly in a dry cupboard away from moisture. Dry mineral clay stays fresh for up to 24 months; discard any leftover wet paste after use.',
       },
     ],
   },
@@ -339,90 +395,109 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
     title:
       'Beetroot Face Mask 50g (Beet Glow) Price in Pakistan — Rs. 399 | NutraStation',
     description:
-      'Buy Beet Glow Beetroot Face Mask 50g (Chukandar Mask) online in Pakistan for Rs. 399. Rose petal & kaolin clay, COD nationwide, how to use + honest reviews.',
+      'Beetroot face mask price in Pakistan is Rs. 399 (50g). Buy Chukandar face mask (Beet Glow) with rose petal & kaolin clay, COD nationwide + honest reviews.',
     h1: 'Beet Glow (Beetroot & Chukandar Face Mask)',
     urduName: 'Chukandar Face Mask',
     intro:
-      'Buy NutraStation Beet Glow Beetroot (Chukandar) Face Mask 50g online in Pakistan for Rs. 399—blended with dried beetroot, rose petal powder, and gentle kaolin clay with Cash on Delivery nationwide.',
+      'Looking for the beetroot face mask price in Pakistan? NutraStation Beet Glow Chukandar face mask (50g) is Rs. 399—blended with pure dried beetroot, rose petal powder, and gentle kaolin clay with Cash on Delivery nationwide.',
     imageAlts: [
-      'NutraStation Beet Glow Beetroot Face Mask 50g Chukandar glow mask Pakistan',
-      'Beetroot and rose petal Beet Glow face mask lifestyle routine NutraStation',
+      'Beetroot face mask price in Pakistan Rs 399 — NutraStation Beet Glow 50g pack',
+      'Chukandar face mask Pakistan for glowing skin ritual NutraStation',
+    ],
+    crossLinks: [
+      {
+        slug: 'beetroot-powder',
+        anchorText: 'Add Beetroot Powder inside-out to your morning routine',
+        note: 'Chukandar inside-out routine: drink in smoothies, mask externally',
+      },
+      {
+        slug: '5-shades-of-glow',
+        anchorText: 'Save with the 5 Shades of Glow mask set',
+        note: 'Includes Beet Glow plus 4 other natural masks',
+      },
     ],
     faqs: [
       {
-        question: 'What is the Beetroot Face Mask 50g (Beet Glow) price in Pakistan?',
+        question: 'Chukandar chehre par lagane ke fayde kya hain?',
         answer:
-          'NutraStation Beet Glow Face Mask (50g) is Rs. 399 in Pakistan (original price Rs. 599), or included in the 5 Shades of Glow gift box (Rs. 1,499).',
+          'In an external skincare routine, pure dried chukandar (beetroot) combined with rose petal powder and mild kaolin clay gently polishes dull skin for a fresh, rosy-looking glow without synthetic dyes or bleaches. Pair it with our drinkable Beetroot Powder for an inside-out daily habit.',
       },
       {
-        question: 'How do I apply Beet Glow Face Mask?',
+        question: 'What is the beetroot face mask price in Pakistan (50g)?',
         answer:
-          'Mix 1 teaspoon with yogurt or rose water to form a silky pink paste. Apply to clean skin for 10 minutes, then massage gently while rinsing with lukewarm water.',
+          'Beet Glow (50g) costs Rs. 399 in Pakistan (original price Rs. 599), and is also included in the 5 Shades of Glow gift box at Rs. 1,499.',
       },
       {
-        question: 'What is its aroma and finish? (Topical use only)',
+        question: 'How do I use Beet Glow and what does it smell like? (External use only)',
         answer:
-          'Beet Glow is formulated for external facial use only (not for consumption). It has a gentle floral-earthy scent from crushed rose petals and beetroot, rinsing cleanly for a fresh, rosy look.',
+          'Mix 1 teaspoon with yogurt or rose water for 10 minutes and rinse gently. Formulated for topical skincare only (not for eating), it has a subtle floral rose-and-beetroot scent.',
       },
       {
-        question: 'Is Beet Glow safe for dull or sensitive skin?',
+        question: 'Is Beet Glow safe for sensitive skin?',
         answer:
-          'Yes, kaolin clay is milder than heavy clays and paired with rose and beetroot. Always patch test on a small spot first, and consult a dermatologist before use if you have rosacea or broken skin.',
+          'Kaolin clay is mild for most skin types. Always patch test 24 hours before first use; if you are pregnant, breastfeeding, taking skin medication, or managing any skin condition, ask your doctor first.',
       },
       {
-        question: 'What are the Cash on Delivery and shipping terms?',
+        question: 'How fast is Cash on Delivery in Pakistan?',
         answer:
-          'We ship across Pakistan within 2–5 working days on Cash on Delivery. Free delivery on orders Rs 1,999+ (Rs 250 flat rate below Rs 1,999).',
+          'We deliver across Pakistan in 2–5 working days on Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
       },
       {
-        question: 'How do I store Beet Glow and what is its shelf life?',
+        question: 'How should I store Beet Glow and what is the expiry?',
         answer:
-          'Keep tightly sealed away from humidity and direct sun (which fades natural beetroot pigments). Shelf life is 12–18 months from packing date.',
+          'Keep sealed tightly away from bathroom steam and direct sun so natural beetroot colour stays vibrant. Shelf life is 12–18 months from packing.',
       },
     ],
   },
   'citrus-glow': {
     title: 'Citrus Face Mask 50g Price in Pakistan — Rs. 399 | NutraStation',
     description:
-      'Buy Citrus Glow Orange Peel Face Mask 50g online in Pakistan for Rs. 399. Natural tan-care scrub & mask, COD nationwide, how to use + honest reviews.',
-    h1: 'Citrus Glow (Orange & Lemon Peel Face Mask)',
-    urduName: 'Santra Peel Face Mask',
+      'Citrus face mask price in Pakistan is Rs. 399 (50g). Orange peel, lemon peel, sandalwood & chickpea flour scrub/mask for oily skin, COD nationwide + reviews.',
+    h1: 'Citrus Glow (Citrus Face Mask)',
+    urduName: 'Citrus Face Mask',
     intro:
-      'Shop NutraStation Citrus Glow Face Mask (50g) online in Pakistan for Rs. 399—crafted with sun-dried orange peel (santra chilka), lemon peel, sandalwood, and chickpea flour with Cash on Delivery nationwide.',
+      'Check the citrus face mask price in Pakistan: NutraStation Citrus Glow (50g) is Rs. 399—crafted from sun-dried orange peel powder, lemon peel, sandalwood, and chickpea flour with Cash on Delivery across Pakistan.',
     imageAlts: [
-      'NutraStation Citrus Glow Face Mask 50g orange peel tan scrub Pakistan',
-      'Sun-dried citrus peel Citrus Glow facial mask lifestyle NutraStation',
+      'Citrus face mask price in Pakistan Rs 399 — NutraStation Citrus Glow 50g pack',
+      'Sun-dried orange peel citrus face mask for oily skin NutraStation Pakistan',
+    ],
+    crossLinks: [
+      {
+        slug: 'earth-glow',
+        anchorText: 'Rotate with Earth Glow Multani Mitti on oily skin days',
+        note: 'Complements citrus oil-control exfoliation',
+      },
     ],
     faqs: [
       {
-        question: 'What is the Citrus Glow Face Mask 50g price in Pakistan?',
+        question: 'Citrus face mask ke fayde kya hain?',
         answer:
-          'Citrus Glow (50g) is priced at Rs. 399 in Pakistan (original price Rs. 599), and is also part of the 5 Shades of Glow 5-mask gift box (Rs. 1,499).',
+          'Blended with sun-dried orange peel (a natural source of vitamin C), lemon peel, sandalwood, and chickpea flour, Citrus Glow gently lifts daily dirt and excess oil for a refreshed, clean look—ideal for oily skin routines.',
       },
       {
-        question: 'How do I use Citrus Glow for tan removal and oily skin?',
+        question: 'What is the citrus face mask price in Pakistan (50g)?',
         answer:
-          'Mix 1 teaspoon with rose water or raw milk into a spreadable paste. Massage gently in circular motions, leave on for 5–8 minutes, and rinse with cool water 1–2 times weekly.',
+          'NutraStation Citrus Glow (50g) is Rs. 399 in Pakistan (compare Rs. 599), and is also included in the 5 Shades of Glow 5-mask box (Rs. 1,499).',
       },
       {
-        question: 'What does Citrus Glow feel and smell like? (Topical use only)',
+        question: 'How do I apply Citrus Glow and what is its texture? (External use only)',
         answer:
-          'Strictly for topical facial use (not edible), it carries a crisp, zesty citrus-and-sandalwood scent with fine natural scrub grains that lift surface oil and dust.',
+          'Mix 1 teaspoon with rose water or raw milk, massage lightly in circular motions, leave on for 5 minutes, and rinse cleanly. For external skincare use only (not edible), it has a crisp citrus-and-sandalwood aroma.',
       },
       {
-        question: 'Any skin safety precautions with citrus peel masks?',
+        question: 'Is Citrus Glow safe for sensitive skin?',
         answer:
-          'Natural citrus peels can feel tingly on sensitive skin. Do a patch test first, avoid the eye area, wear sunscreen during daytime, and consult a dermatologist if you have active acne cysts or broken skin.',
+          'Citrus peels can feel tingly on delicate skin. Do a 24-hour patch test first, avoid the eye area, and apply sunscreen during the day. If you are pregnant, breastfeeding, using skin medication, or have a skin condition, ask your doctor first.',
       },
       {
-        question: 'How fast do you deliver Citrus Glow in Pakistan?',
+        question: 'How does Cash on Delivery work across Pakistan?',
         answer:
-          'We dispatch Cash on Delivery orders within 24 hours across Pakistan for 2–5 working day delivery. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
+          'Delivered nationwide within 2–5 working days via Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 flat rate below Rs 1,999).',
       },
       {
-        question: 'How should Citrus Glow be stored and what is the expiry?',
+        question: 'How should Citrus Glow be stored and when does it expire?',
         answer:
-          'Reseal tightly after use in a dry, cool cabinet away from sunlight. Stored dry, it stays aromatic and fresh for 18 months.',
+          'Store sealed dry in a cool cupboard out of direct sunlight. Stored properly, it stays fresh for 18 months from packing.',
       },
     ],
   },
@@ -430,45 +505,58 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
     title:
       'Haldi Face Mask 50g (Golden Glow) Price in Pakistan — Rs. 399 | NutraStation',
     description:
-      'Buy Golden Glow Haldi Face Mask 50g online in Pakistan for Rs. 399. Wild Kasturi haldi, sandalwood & besan mask, COD nationwide + honest customer reviews.',
+      'Haldi face pack price in Pakistan is Rs. 399 (50g). Buy Golden Glow turmeric face mask with wild Kasturi haldi, sandalwood & besan, COD nationwide + reviews.',
     h1: 'Golden Glow (Kasturi Haldi Face Mask)',
-    urduName: 'Kasturi Haldi Mask',
+    urduName: 'Haldi Face Mask',
     intro:
-      'Buy NutraStation Golden Glow Haldi Face Mask (50g) online in Pakistan for Rs. 399—made with wild Kasturi haldi (anti-staining cosmetic turmeric), sandalwood, and besan with Cash on Delivery nationwide.',
+      'Check the haldi face pack price in Pakistan: NutraStation Golden Glow turmeric face mask (50g) is Rs. 399—crafted with wild Kasturi haldi, sandalwood, and chickpea flour (besan) with nationwide Cash on Delivery.',
     imageAlts: [
-      'NutraStation Golden Glow Haldi Face Mask 50g Kasturi turmeric Pakistan',
-      'Kasturi Haldi and sandalwood Golden Glow face mask lifestyle NutraStation',
+      'Haldi face pack price in Pakistan Rs 399 — NutraStation Golden Glow 50g pack',
+      'Turmeric face mask Pakistan Kasturi haldi skincare ritual NutraStation',
+    ],
+    crossLinks: [
+      {
+        slug: 'turmeric-powder',
+        anchorText: 'Explore edible Organic Turmeric Powder (Haldi) for golden milk',
+        note: 'Separate culinary-grade Haldi for drinks & cooking',
+      },
+      {
+        slug: 'dust-glow',
+        anchorText: 'Pair with Dust Glow herbal ubtan for event prep',
+        note: 'Traditional besan & sandalwood exfoliating ubtan',
+      },
     ],
     faqs: [
       {
-        question: 'What is the Haldi Face Mask 50g (Golden Glow) price in Pakistan?',
+        question:
+          'Haldi chehre par lagane ke fayde kya hain aur chehra peela ho jaye to kya karein?',
         answer:
-          'NutraStation Golden Glow (Haldi Face Mask, 50g) is Rs. 399 in Pakistan (original price Rs. 599), or included in the 5 Shades of Glow box at Rs. 1,499.',
+          'Golden Glow uses wild Kasturi haldi (cosmetic turmeric chosen specifically to minimize yellow staining) alongside sandalwood and besan to soothe your skin and support a natural golden glow. To avoid any leftover tint, mix 1 teaspoon with milk, yogurt, or aloe vera gel, rinse after 10–12 minutes with cool water, and gently wipe with a rose-water cotton pad or milk cleanser if needed.',
       },
       {
-        question: 'How do I apply Golden Glow without yellow staining?',
+        question: 'What is the haldi face pack price in Pakistan (50g)?',
         answer:
-          'We use wild Kasturi Manjal specifically chosen to minimize staining. Mix 1 teaspoon with milk, yogurt, aloe vera gel, or rose water, leave on for 10–12 minutes, and rinse thoroughly with cool water.',
+          'NutraStation Golden Glow Turmeric Face Mask (50g) is Rs. 399 in Pakistan (original price Rs. 599), or get it inside the 5 Shades of Glow box (Rs. 1,499).',
       },
       {
-        question: 'What is the scent and texture of Golden Glow? (Topical use only)',
+        question: 'What does Golden Glow smell and feel like? (External use only)',
         answer:
-          'For external skincare use only (not culinary haldi). It blends creamy chickpea flour with soothing sandalwood and warm aromatic wild turmeric for a smooth, calming paste.',
+          'Strictly for topical facial use (not for cooking—shop our Organic Turmeric Powder for kitchen/haldi milk use). It has a warm sandalwood-and-besan paste texture.',
       },
       {
-        question: 'Is Golden Glow safe for acne-prone or reactive skin?',
+        question: 'Is this turmeric face mask safe for reactive skin?',
         answer:
-          'While Kasturi haldi is traditionally used for blemish care without harsh bleaching chemicals, always patch test for 24 hours first and consult a dermatologist if using prescription retinoids or treating severe acne.',
+          'It contains zero artificial dyes or harsh bleaching agents. Perform a 24-hour patch test first; if you are pregnant, breastfeeding, using skin medication, or managing a skin condition, ask your doctor first.',
       },
       {
-        question: 'Can I order Golden Glow on Cash on Delivery in Pakistan?',
+        question: 'How does Cash on Delivery work across Pakistan?',
         answer:
-          'Yes! Nationwide Cash on Delivery across Pakistan in 2–5 working days after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
+          'Nationwide Cash on Delivery arrives in 2–5 working days after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
       },
       {
-        question: 'How should I store Golden Glow and what is its shelf life?',
+        question: 'How should I store Golden Glow and what is its expiry?',
         answer:
-          'Keep tightly closed in a cool, dry place away from bathroom humidity and direct sun. Shelf life is 18 months from packing.',
+          'Keep tightly sealed away from bathroom humidity and sunlight. Stored dry, it stays fresh for 18 months from packing.',
       },
     ],
   },
@@ -476,48 +564,48 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
     title:
       'Beetroot + Turmeric + Moringa Combo — Everyday Energy Pack Rs. 1,499 | NutraStation Pakistan',
     description:
-      'Buy The Everyday Energy Pack (Beetroot 100g + Turmeric 100g + Moringa 50 Capsules) in Pakistan for Rs. 1,499. Save 21%, COD nationwide, how to use + reviews.',
+      'Superfood bundle price in Pakistan: Beetroot (Chukandar) 100g + Turmeric (Haldi) 100g + Moringa (Sohanjna) 50 Capsules for Rs. 1,499. COD nationwide + reviews.',
     h1: 'The Everyday Energy Pack (Beetroot, Haldi & Sohanjna Combo)',
     urduName: 'Chukandar, Haldi & Sohanjna Pack',
     intro:
-      'Order The Everyday Energy Pack online in Pakistan for Rs. 1,499 (save 21% off Rs. 1,897)—combining Beetroot Powder 100g, Organic Turmeric Powder (Haldi) 100g, and Moringa Capsules (Sohanjna) 50 count with Cash on Delivery nationwide.',
+      'Shop our popular beetroot turmeric moringa combo in Pakistan for a superfood bundle price of Rs. 1,499 (save 21% off Rs. 1,897)—pairing Beetroot Powder (Chukandar) 100g, Organic Turmeric Powder (Haldi) 100g, and Moringa Capsules (Sohanjna) 50 Capsules with Cash on Delivery nationwide.',
     imageAlts: [
-      'NutraStation Everyday Energy Pack Beetroot 100g Turmeric 100g Moringa 50 Capsules Pakistan',
-      'Beetroot Haldi and Moringa daily wellness combo lifestyle NutraStation Pakistan',
-      'Included Organic Beetroot Powder 100g Chukandar in Everyday Energy Pack',
-      'Included Organic Turmeric Powder 100g Haldi in Everyday Energy Pack',
-      'Included Organic Moringa Capsules 50 count Sohanjna in Everyday Energy Pack',
+      'Beetroot turmeric moringa combo Pakistan — Everyday Energy Pack Rs 1,499',
+      'Chukandar haldi and sohanjna superfood bundle morning routine NutraStation',
+      'Included Chukandar Beetroot Powder 100g in Everyday Energy Pack',
+      'Included Organic Haldi Turmeric Powder 100g in Everyday Energy Pack',
+      'Included Sohanjna Moringa Capsules 50 Capsules in Everyday Energy Pack',
     ],
     faqs: [
       {
-        question: 'What is The Everyday Energy Pack price in Pakistan and what is inside?',
+        question: 'Chukandar, haldi aur sohanjna combo roz kese use karein?',
         answer:
-          'The Everyday Energy Pack is Rs. 1,499 in Pakistan (worth Rs. 1,897 individually—saving Rs. 398 / 21%). It includes Beetroot Powder (100g), Organic Turmeric Powder (100g), and Moringa Capsules (50 capsules).',
+          'For a simple daily routine: take 1–2 sohanjna (moringa) capsules with water after breakfast, mix 1 teaspoon chukandar (beetroot) powder into water, juice, or a smoothie once a day, and stir ½ teaspoon organic haldi (turmeric) into warm milk or meals in the evening.',
       },
       {
-        question: 'How do I use all 3 products in The Everyday Energy Pack daily?',
+        question: 'What is this superfood bundle price in Pakistan and what is inside?',
         answer:
-          'Take 1–2 Moringa capsules with water after breakfast, mix 1 tsp Beetroot Powder in water/juice before lunch or workout, and stir ½ tsp Turmeric Powder into warm golden milk or evening meals.',
+          'The Everyday Energy Pack is Rs. 1,499 in Pakistan (worth Rs. 1,897 separately, saving 21%). Inside you get Beetroot Powder (Chukandar, 100g), Organic Turmeric Powder (Haldi, 100g), and Moringa Capsules (Sohanjna, 50 Capsules).',
       },
       {
-        question: 'What do the blends inside the pack taste like?',
+        question: 'What do the 3 items inside taste like?',
         answer:
-          'Beetroot Powder is subtly sweet and earthy, Turmeric Powder is warm and aromatic for milk or food, and Moringa Capsules are tasteless plant capsules with mild herbal notes.',
+          'Chukandar powder is mildly sweet and earthy (mix with lemon or honey in water/smoothie if it feels slightly karwa), haldi powder is warm and golden for milk or food, and sohanjna capsules are tasteless vegetarian capsules.',
       },
       {
-        question: 'Are there any medical or safety precautions for this combo?',
+        question: 'Are there any safety precautions before using all three together?',
         answer:
-          'All three items are 100% pure organic single-ingredient herbs without additives. Please consult your doctor first if you are pregnant, breastfeeding, have gallbladder or kidney stone history, or take blood thinners, BP, or diabetes medicines.',
+          'All three items are 100% organic single-ingredient herbs with zero fillers. If you are pregnant, breastfeeding, taking any medication, or managing diabetes or another health condition, ask your doctor first.',
       },
       {
-        question: 'How does Cash on Delivery and shipping work for this combo?',
+        question: 'How does Cash on Delivery and shipping work?',
         answer:
-          'Delivered nationwide across Pakistan in 2–5 working days via Cash on Delivery. Standard shipping is Rs 250, or add any item of Rs 500+ to unlock free delivery on orders Rs 1,999+.',
+          'Delivered across Pakistan in 2–5 working days via Cash on Delivery. Standard shipping is Rs 250, or add Rs 500+ to unlock free delivery on orders Rs 1,999+.',
       },
       {
-        question: 'How should I store the 3 packs and what is the expiry?',
+        question: 'How should I store the combo packs and what is the shelf life?',
         answer:
-          'Seal each pouch tightly after use in a cool, dry pantry away from moisture and sunlight. Shelf life is 12–18 months from the batch date printed on each pack.',
+          'Seal each pouch tightly after use in a cool, dry cupboard away from moisture and sunlight. Shelf life is 12–18 months from the batch date on each pack.',
       },
     ],
   },
@@ -525,45 +613,45 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
     title:
       '5 Face Masks Gift Box (Ubtan, Multani Mitti, Haldi) Rs. 1,499 | NutraStation',
     description:
-      'Buy 5 Shades of Glow Herbal Face Masks Gift Box (5 x 50g: Ubtan, Multani Mitti, Haldi, Beetroot, Citrus) in Pakistan for Rs. 1,499. COD nationwide + reviews.',
+      'Face mask gift box price in Pakistan is Rs. 1,499. Natural face mask set online (5 x 50g: Ubtan, Multani Mitti, Haldi, Beetroot, Citrus), COD nationwide + reviews.',
     h1: '5 Shades of Glow (5 Herbal Face Masks Gift Box)',
-    urduName: '5 Face Masks Gift Box (Ubtan, Multani Mitti, Haldi)',
+    urduName: '5 Face Masks Gift Box',
     intro:
-      'Shop the 5 Shades of Glow Gift Box online in Pakistan for Rs. 1,499 (save 21% off Rs. 1,895)—featuring five full-size 50g packs of Dust Glow Ubtan, Earth Glow Multani Mitti, Golden Glow Haldi, Beet Glow, and Citrus Glow with nationwide Cash on Delivery.',
+      'Compare the face mask gift box price in Pakistan: order the 5 Shades of Glow natural face mask set online in Pakistan for Rs. 1,499 (save 21% off Rs. 1,895)—including Dust Glow Ubtan, Earth Glow Multani Mitti, Golden Glow Haldi, Beet Glow, and Citrus Glow (5 × 50g) with Cash on Delivery.',
     imageAlts: [
-      'NutraStation 5 Shades of Glow 5 Face Masks Gift Box Ubtan Multani Mitti Haldi Pakistan',
-      'All 5 organic NutraGlow face masks ritual gift box lifestyle NutraStation',
+      'Face mask gift box price in Pakistan Rs 1,499 — 5 Shades of Glow set',
+      'Natural face mask set online Pakistan for glowing skin and oily skin routines',
     ],
     faqs: [
       {
-        question: 'What is the 5 Shades of Glow Gift Box price in Pakistan?',
+        question: '5 face masks haftay me kese use karein, konsa kab lagayein?',
         answer:
-          'The 5 Shades of Glow Gift Box (5 × 50g full-size masks = 250g total) costs Rs. 1,499 in Pakistan instead of Rs. 1,895 separately—a 21% bundle saving.',
+          'Rotate 2–3 masks per week based on what your skin needs: use Earth Glow (Multani Mitti) on oily-skin days, Dust Glow (Ubtan) for weekly gentle exfoliation or event prep, Citrus Glow after dusty outdoor days, Beet Glow for a fresh morning routine, and Golden Glow (Haldi) when you want calm evening care.',
       },
       {
-        question: 'How do I rotate the 5 face masks during the week?',
+        question: 'What is the face mask gift box price in Pakistan?',
         answer:
-          'Use Earth Glow (Multani Mitti) for oily T-zone days, Dust Glow (Ubtan) for bridal exfoliation, Citrus Glow after sun exposure, Beet Glow for dull mornings, and Golden Glow (Haldi) to calm blemishes—2–3 masks per week total.',
+          'The 5 Shades of Glow Box (five 50g packs = 250g total) is Rs. 1,499 in Pakistan instead of Rs. 1,895 individually (21% bundle savings).',
       },
       {
-        question: 'What do these masks smell and feel like? (Topical use only)',
+        question: 'What are these masks made of and how do they feel? (External use only)',
         answer:
-          'All five blends are strictly for external skincare use (non-edible), featuring authentic earthy clay, sandalwood, rose, haldi, and citrus peel botanicals with zero synthetic perfume.',
+          'All five blends are strictly for topical facial use (non-edible), combining whole herbs, clays, besan, sandalwood, and dried peels with zero synthetic perfume.',
       },
       {
-        question: 'Is the gift box safe for all skin types?',
+        question: 'Are all 5 masks safe for sensitive skin?',
         answer:
-          'They contain 100% natural clays, besan, and herbs with zero harsh bleaches or parabens. Patch test each blend on a small area before full application, and consult a dermatologist if you have reactive skin disorders.',
+          'Every blend uses natural ingredients without harsh bleaching chemicals. Patch test each blend 24 hours before full facial use; if you are pregnant, breastfeeding, using skin medication, or have a skin condition, ask your doctor first.',
       },
       {
         question: 'How does Cash on Delivery work across Pakistan?',
         answer:
-          'We ship nationwide on Cash on Delivery in 2–5 working days. Shipping is Rs 250 on this box alone, or enjoy free delivery on orders Rs 1,999+ when paired with another favourite.',
+          'Delivered nationwide within 2–5 working days via Cash on Delivery. Shipping is Rs 250 for the box alone, or unlock free delivery on orders Rs 1,999+ by adding one extra favourite.',
       },
       {
-        question: 'How long do the 5 mask packs last in storage?',
+        question: 'How should I store the 5 mask packs and when do they expire?',
         answer:
-          'Keep every pouch sealed dry away from bathroom steam. Unmixed botanical powders stay potent for 18 months from batch packing.',
+          'Reseal each dry pouch tightly away from bathroom steam and moisture. Unmixed powders stay fresh for 18 months from packing.',
       },
     ],
   },
@@ -571,45 +659,45 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
     title:
       '5 Roots of Wellness Superfood Bundle Rs. 1,999 | NutraStation Pakistan',
     description:
-      'Buy 5 Roots of Wellness Superfood Bundle (Turmeric, Ginger, Beetroot, Moringa, Herbal Tea) in Pakistan for Rs. 1,999 with FREE COD delivery nationwide.',
+      'Superfood gift box price in Pakistan is Rs. 1,999 with free delivery. Wellness bundle Pakistan COD: Haldi, Adrak, Chukandar, Sohanjna 50 Capsules & Herbal Tea.',
     h1: '5 Roots of Wellness (5 Superfoods & Herbs Gift Box)',
     urduName: '5 Organic Superfoods Bundle',
     intro:
-      'Order the 5 Roots of Wellness Superfood Bundle online in Pakistan for Rs. 1,999 (save 33% off Rs. 2,995) with FREE nationwide Cash on Delivery in 2–5 working days—combining Turmeric 50g, Ginger 30g, Beetroot 100g, Moringa 50 Capsules, and Herbal Bliss Tea 50g.',
+      'Check our superfood gift box price in Pakistan: the 5 Roots of Wellness bundle is Rs. 1,999 (save 33% off Rs. 2,995) with nationwide Cash on Delivery and free delivery on orders Rs. 1,999+—uniting Turmeric 50g, Ginger 30g, Beetroot 100g, Moringa 50 Capsules, and Herbal Bliss Tea 50g.',
     imageAlts: [
-      'NutraStation 5 Roots of Wellness Superfood Bundle Haldi Adrak Chukandar Moringa Tea Pakistan',
-      'Organic 5 Roots of Wellness daily superfood box lifestyle NutraStation Pakistan',
+      'Superfood gift box price in Pakistan Rs 1,999 — 5 Roots of Wellness COD bundle',
+      'Wellness bundle Pakistan COD morning and evening superfood routine NutraStation',
     ],
     faqs: [
       {
-        question: 'What is the 5 Roots of Wellness bundle price in Pakistan?',
+        question: '5 Roots of Wellness roz kese use karein?',
         answer:
-          'The 5 Roots of Wellness Gift Box costs Rs. 1,999 in Pakistan (worth Rs. 2,995 separately—saving 33%) and qualifies automatically for free delivery on orders Rs 1,999+.',
+          'Build an easy morning-to-evening routine: take 1–2 Moringa (Sohanjna) capsules with water after breakfast, mix 1 tsp Beetroot (Chukandar) powder in water or a smoothie before lunch, add Organic Haldi and Adrak powder to warm milk or meals during the day, and wind down with caffeine-free Herbal Bliss Tea as your evening ritual.',
       },
       {
-        question: 'How do I fit all 5 superfoods into my daily routine?',
+        question: 'What is the superfood gift box price in Pakistan and does it get free delivery?',
         answer:
-          'Take Moringa Capsules (1–2) after breakfast, mix Beetroot Powder (1 tsp) before workouts or lunch, cook or brew Turmeric/Ginger during the day, and unwind at night with caffeine-free Herbal Bliss Tea.',
+          '5 Roots of Wellness is Rs. 1,999 in Pakistan (worth Rs. 2,995 separately—a 33% saving) and automatically qualifies for free delivery on orders Rs. 1,999+ nationwide.',
       },
       {
-        question: 'What do the blends inside 5 Roots of Wellness taste like?',
+        question: 'What do the 5 products inside taste like?',
         answer:
-          'You get earthy-sweet beetroot, warm golden turmeric, zesty spicy ginger, mellow herbal chamomile-fennel tea, and tasteless easy-swallow moringa leaf capsules.',
+          'Beetroot is earthy-sweet (great with lemon or honey), Turmeric and Ginger add warm spice to chai or golden milk, Herbal Bliss Tea is floral and minty without caffeine, and Moringa Capsules are tasteless plant capsules.',
       },
       {
-        question: 'Should I check with a doctor before taking these superfoods?',
+        question: 'Are there any safety precautions for this wellness bundle?',
         answer:
-          'Every item is pure whole plant food with zero fillers. Please consult your physician first if you are pregnant, breastfeeding, or taking prescription blood thinners, blood sugar, or blood pressure medicines.',
+          'Every item is 100% pure botanical food with zero artificial fillers. If you are pregnant, breastfeeding, taking any medication, or managing diabetes or another health condition, ask your doctor first.',
       },
       {
-        question: 'Does 5 Roots of Wellness include free Cash on Delivery?',
+        question: 'How does Cash on Delivery work across Pakistan?',
         answer:
-          'Yes! At Rs. 1,999, this bundle automatically unlocks free delivery on orders Rs 1,999+ anywhere in Pakistan within 2–5 working days via Cash on Delivery.',
+          'Orders dispatch within 24 hours after WhatsApp confirmation and reach all major cities and towns in Pakistan in 2–5 working days via COD—with free delivery on orders Rs. 1,999+ included.',
       },
       {
-        question: 'How should I store the bundle and what is the shelf life?',
+        question: 'How should I store the 5 packs and what is the shelf life?',
         answer:
-          'Reseal each pouch tightly in a cool, dry cupboard away from moisture and sunlight. Each pack carries a 12–18 month shelf life from packing.',
+          'Keep every pack sealed tightly in a cool, dry cabinet away from moisture and sunlight. Shelf life is 12–18 months from batch packing.',
       },
     ],
   },
@@ -628,29 +716,29 @@ export const COLLECTION_SEO: Record<string, CollectionSeoConfig> = {
     title:
       'Organic Superfoods in Pakistan — Beetroot, Moringa, Haldi | NutraStation',
     description:
-      'Shop 100% organic superfoods in Pakistan: Beetroot (Chukandar) Powder Rs. 799, Moringa (Sohanjna) Capsules Rs. 699, Turmeric (Haldi) from Rs. 250, Ginger & Herbal Tea. COD nationwide.',
+      'Shop organic superfoods in Pakistan: beetroot, moringa & turmeric powder Pakistan (Beetroot 100g Rs. 799, Moringa 50 Capsules Rs. 699, Haldi from Rs. 250), Ginger & Herbal Tea. COD nationwide.',
     h1: 'NutraHealth — Organic Superfoods in Pakistan',
     bannerCopy:
-      'Pure stone-ground roots, dehydrated superfood powders, vegetarian moringa capsules, and caffeine-free herbal tea with nationwide Cash on Delivery.',
+      'Shop pure organic superfoods in Pakistan—featuring beetroot, moringa, and turmeric powder in Pakistan alongside dried ginger and evening herbal tea with nationwide Cash on Delivery.',
     canonicalPath: '/collections/nutrahealth',
   },
   nutraglow: {
     title: 'Natural Face Masks & Ubtan in Pakistan | NutraStation',
     description:
-      'Buy natural face masks and bridal ubtan online in Pakistan: Dust Glow Ubtan Rs. 399, Earth Glow Multani Mitti Rs. 299, Golden Glow Haldi, Beet Glow & Citrus Glow. COD nationwide.',
+      'Buy natural face masks Pakistan and ubtan and face mask Pakistan online: Dust Glow Ubtan Rs. 399, Earth Glow Multani Mitti Rs. 299, Golden Glow Haldi, Beet Glow & Citrus Glow. COD nationwide.',
     h1: 'NutraGlow — Natural Face Masks & Ubtan',
     bannerCopy:
-      'Small-batch botanical face masks and traditional ubtans crafted with Multani Mitti, Kasturi Haldi, besan, sandalwood, and sun-dried peels.',
+      'Discover natural face masks in Pakistan: small-batch ubtan and face mask blends crafted with Multani Mitti, Kasturi Haldi, beetroot, citrus peel, and besan for glowing and oily skin routines.',
     canonicalPath: '/collections/nutraglow',
   },
   combos: {
     title:
       'Organic Skincare & Superfood Combo Gift Boxes in Pakistan | NutraStation',
     description:
-      'Save up to 33% on NutraStation value bundles in Pakistan: Everyday Energy Pack (Rs. 1,499), 5 Shades of Glow Face Mask Box (Rs. 1,499), and 5 Roots of Wellness (Rs. 1,999).',
-    h1: 'Combos — Value Bundles & Gift Boxes',
+      'Shop superfood bundle Pakistan & face mask gift box Pakistan: Everyday Energy Pack (Rs. 1,499), 5 Shades of Glow Face Mask Box (Rs. 1,499), and 5 Roots of Wellness (Rs. 1,999).',
+    h1: 'Combos — Superfood Bundles & Face Mask Gift Boxes',
     bannerCopy:
-      'Curated NutraGlow and NutraHealth bundles packed for daily routines and gifting, with Cash on Delivery nationwide and free delivery on orders Rs 1,999+.',
+      'Save up to 33% on every superfood bundle in Pakistan and natural face mask gift box in Pakistan—packed fresh with nationwide Cash on Delivery and free delivery on orders Rs 1,999+.',
     canonicalPath: '/collections/combos',
   },
   nutracare: {
@@ -665,10 +753,10 @@ export const COLLECTION_SEO: Record<string, CollectionSeoConfig> = {
     title:
       'Shop All Organic Skincare & Superfoods in Pakistan | NutraStation',
     description:
-      'Explore all 13 NutraStation organic face masks, ubtans, beetroot powder, moringa capsules, haldi, ginger, herbal tea & value combos with Cash on Delivery across Pakistan.',
+      'Explore all 13 NutraStation natural skincare face masks, ubtans, beetroot powder, moringa capsules, haldi, ginger, herbal tea & bundles in Pakistan with Cash on Delivery.',
     h1: 'Shop All Organic Products',
     bannerCopy:
-      'Every NutraStation blend—from natural face masks and ubtans to pure superfood powders, capsules, and combo gift boxes.',
+      'Every NutraStation blend—from natural skincare masks and ubtans to organic superfoods in Pakistan and value gift boxes.',
     canonicalPath: '/products',
   },
 };
@@ -693,113 +781,112 @@ export const GUIDES: GuideArticle[] = [
     title: 'Natural Skincare Secrets in Pakistan: Ubtan vs Multani Mitti vs Kasturi Haldi',
     metaTitle: 'Natural Skincare Guide: Ubtan, Multani Mitti & Haldi Masks | NutraStation',
     description:
-      'Learn how to choose and mix natural ubtan, Multani Mitti, beetroot, citrus peel, and Kasturi haldi face masks for Pakistani weather without harsh chemicals.',
+      'Learn how to choose and mix natural ubtan, Multani Mitti, beetroot, citrus peel, and Kasturi haldi face masks for oily skin and glowing skin routines in Pakistan.',
     category: 'NutraGlow Guide',
     readTime: '4 min read',
     publishedAt: '2026-06-15',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-15',
     excerpt:
-      'How to match traditional clay and herbal powder masks to oily, tan-prone, dull, or breakout-prone skin across humid summers and dry winters.',
+      'How to match traditional clay and herbal powder masks to oily skin, dullness, or event prep across humid summers and dry winters.',
     relatedSlugs: ['dust-glow', 'earth-glow', 'golden-glow', '5-shades-of-glow'],
     sections: [
       {
-        heading: '1. Choose the right base for your skin concern',
+        heading: '1. Choose the right base for your skincare routine',
         body: [
-          'Not every traditional powder serves the same purpose. Multani Mitti (Earth Glow, Rs. 299) strongly absorbs excess sebum and cools T-zone shine, making it ideal for humid summer weeks.',
-          'Traditional herbal ubtan (Dust Glow, Rs. 399) blends chickpea flour (besan), sandalwood, rose petal, orange peel, and turmeric to polish away dull surface buildup before events or Eid.',
+          'Not every traditional powder serves the same purpose. Multani Mitti (Earth Glow, Rs. 299) strongly absorbs excess oil for oily skin routines in warm humid weather.',
+          'Traditional herbal ubtan (Dust Glow, Rs. 399) blends chickpea flour (besan), sandalwood, rose petal, orange peel, and turmeric for gentle exfoliation and glowing skin before special events.',
         ],
       },
       {
         heading: '2. Pair dry powders with the right mixer',
         body: [
-          'For oily or congested skin, mix 1–2 teaspoons with pure rose water (arq-e-gulab). For dry or winter-tight skin, switch to raw milk, plain yogurt, or pure aloe vera gel so your barrier stays comfortable.',
-          'Always patch test on the jawline first, avoid harsh scrubbing, and rinse clay masks slightly before they crack completely dry.',
+          'For oily skin, mix 1–2 teaspoons with pure rose water (arq-e-gulab). For dry winter skin, switch to raw milk, plain yogurt, or pure aloe vera gel.',
+          'Always patch test on the jawline 24 hours first, and ask your doctor or dermatologist first if you are managing a skin condition or using prescription topical products.',
         ],
       },
     ],
   },
   {
     slug: 'health-benefits-of-moringa-sohanjna-capsules',
-    title: 'Moringa (Sohanjna) Benefits & Daily Routine in Pakistan',
-    metaTitle: 'Moringa (Sohanjna) Benefits & How to Use in Pakistan | NutraStation',
+    title: 'Moringa (Sohanjna) Capsules: Simple Daily Morning Routine in Pakistan',
+    metaTitle: 'Moringa (Sohanjna) 50 Capsules Usage Guide in Pakistan | NutraStation',
     description:
-      'Discover why Moringa oleifera (Sohanjna) is called the miracle tree, how 50 organic moringa capsules support daily nutrition, and safe dosage tips.',
+      'Learn how 50 organic moringa (Sohanjna) capsules fit into a balanced morning routine in Pakistan, plus safe daily usage and storage tips.',
     category: 'NutraHealth Guide',
     readTime: '3 min read',
     publishedAt: '2026-06-15',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-15',
     excerpt:
-      'Why Sohanjna leaf powder capsules are one of the simplest whole-food additions for steady daily nutrition without caffeine crashes.',
+      'Why Sohanjna leaf powder capsules (50 Capsules) are a convenient whole-food step for busy Pakistani mornings without caffeine.',
     relatedSlugs: ['moringa-capsules', 'everyday-energy-pack', '5-roots-of-wellness'],
     sections: [
       {
-        heading: 'Why Sohanjna is valued across South Asia',
+        heading: 'Why Sohanjna is part of daily wellness routines',
         body: [
-          'Shade-dried Moringa oleifera leaves naturally supply plant-based micronutrients, amino acids, iron, and antioxidants in whole-food form.',
-          'NutraStation Moringa Capsules (50 vegetarian capsules, Rs. 699) deliver 100% pure leaf powder without bitter taste or synthetic binders.',
+          'Shade-dried Moringa oleifera leaves naturally supply whole-food plant vitamins, minerals, and amino acids.',
+          'NutraStation Moringa Capsules (50 Capsules, Rs. 699) enclose 100% pure leaf powder inside vegetarian capsules with zero synthetic binders.',
         ],
       },
       {
-        heading: 'Best time to take Moringa Capsules',
+        heading: 'How to take Moringa Capsules safely',
         body: [
-          'Take 1–2 capsules with water after breakfast or lunch for steady daytime vitality. If you are pregnant, breastfeeding, or managing thyroid, blood sugar, or blood pressure medications, check with your doctor first.',
+          'Take 1–2 capsules daily with water after breakfast or lunch as part of your morning routine. If you are pregnant, breastfeeding, taking any medication, or managing diabetes or another condition, ask your doctor first.',
         ],
       },
     ],
   },
   {
     slug: 'beetroot-powder-chukandar-stamina-circulation',
-    title: 'Beetroot Powder (Chukandar) for Stamina, Circulation & Smoothies',
-    metaTitle: 'Beetroot Powder (Chukandar) Benefits & Daily Use | NutraStation',
+    title: 'Beetroot Powder (Chukandar) for Morning Smoothies & Active Routines',
+    metaTitle: 'Beetroot Powder (Chukandar) Mixing & Daily Use Guide | NutraStation',
     description:
-      'How dehydrated organic Beetroot Powder (Chukandar Powder) supports natural stamina and workouts, plus easy 30-second drink ideas in Pakistan.',
+      'How dehydrated organic Beetroot Powder (Chukandar Powder, 100g) fits into morning routines in Pakistan, plus simple lemon & honey drink recipes.',
     category: 'NutraHealth Guide',
     readTime: '3 min read',
     publishedAt: '2026-06-15',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-15',
     excerpt:
-      'From pre-workout citrus coolers to daily smoothies—how 1 teaspoon of pure dehydrated Chukandar powder fits effortlessly into busy mornings.',
+      'From lemon-honey water to morning smoothies—how 1 teaspoon of pure dehydrated Chukandar powder fits effortlessly into busy days.',
     relatedSlugs: ['beetroot-powder', 'everyday-energy-pack', 'beet-glow'],
     sections: [
       {
         heading: 'Whole beetroot convenience without daily juicing',
         body: [
-          'Fresh beetroots spoil quickly and stain blenders. Dehydrating organic roots into fine Beetroot Powder (100g, Rs. 799) keeps natural dietary nitrates, potassium, and vibrant colour ready in seconds.',
+          'Fresh beetroots spoil quickly. Dehydrating organic roots into fine Beetroot Powder (100g, Rs. 799) keeps vibrant beetroot nutrition ready in seconds.',
         ],
       },
       {
-        heading: 'Simple ways to mix Chukandar Powder',
+        heading: 'How to mix Chukandar Powder so it tastes great',
         body: [
-          'Whisk 1 teaspoon into cold water with a squeeze of lemon 30 minutes before exercise, or stir into yogurt and banana smoothies. Pairing it with Turmeric 100g and Moringa Capsules inside The Everyday Energy Pack (Rs. 1,499) covers morning stamina and immunity together.',
+          'Stir 1 teaspoon into water, juice, or a fruit smoothie once a day. If pure beetroot water tastes slightly karwa to you, adding fresh lemon juice and a little honey balances the earthy flavour right away.',
         ],
       },
     ],
   },
   {
     slug: 'organic-haldi-golden-milk-and-ginger-guide',
-    title: 'Organic Haldi & Adrak Powder: Golden Milk & Immunity Rituals',
-    metaTitle: 'Organic Haldi Golden Milk & Adrak Powder Guide | NutraStation',
+    title: 'Organic Haldi & Adrak Powder: Haldi Wala Doodh & Evening Rituals',
+    metaTitle: 'Organic Haldi Wala Doodh & Adrak Chai Guide | NutraStation',
     description:
-      'How pure stone-ground Organic Turmeric (Haldi) and Ginger (Adrak / Sonth) support nightly golden milk, warm kahwa, and clean everyday cooking.',
+      'Learn how to spot asli haldi and prepare soothing haldi wala doodh or adrak wali chai using pure stone-ground Organic Turmeric and Ginger Powder.',
     category: 'NutraHealth Guide',
     readTime: '4 min read',
     publishedAt: '2026-06-15',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-15',
     excerpt:
-      'Why purity matters for haldi and adrak—and how to prepare comforting bedtime golden milk or warming kahwa in under five minutes.',
+      'Simple tips to recognize pure haldi and make comforting bedtime haldi doodh or warming adrak chai at home in minutes.',
     relatedSlugs: ['turmeric-powder', 'ginger-powder', 'herbal-bliss-tea', '5-roots-of-wellness'],
     sections: [
       {
-        heading: 'Haldi doodh (Golden Milk) in 3 minutes',
+        heading: 'Haldi wala doodh in 3 minutes',
         body: [
-          'Simmer 1 cup of dairy or plant milk with ¼–½ teaspoon NutraStation Organic Turmeric Powder (Haldi, Rs. 250 for 50g / Rs. 399 for 100g), a tiny pinch of Ginger Powder (Adrak, Rs. 499), and a crack of black pepper.',
-          'Black pepper helps support natural curcumin absorption, while warm milk makes it a soothing bedtime habit.',
+          'Simmer 1 cup of dairy or plant milk with ¼–½ teaspoon NutraStation Organic Turmeric Powder (Haldi, Rs. 250 for 50g / Rs. 399 for 100g), a tiny pinch of Ginger Powder (Adrak, Rs. 499), and a crack of black pepper for a relaxing evening ritual.',
         ],
       },
       {
-        heading: 'Purity checks & medical note',
+        heading: 'Purity checks & doctor-first note',
         body: [
-          'Pure root powders contain zero yellow dye or cornstarch fillers. Always consult a physician if you are pregnant, breastfeeding, or taking blood-thinning medication.',
+          'Asli haldi carries a natural warm aroma and golden hue without neon dyes or cornstarch. If you are pregnant, breastfeeding, taking any medication, or managing diabetes or another health condition, ask your doctor first before taking daily concentrated spices.',
         ],
       },
     ],
@@ -813,7 +900,7 @@ export const SITE_FAQS: { category: string; items: ProductFaqItem[] }[] = [
       {
         question: 'How does Cash on Delivery (COD) work across Pakistan?',
         answer:
-          'Place your order online without paying upfront. Our team confirms your order via WhatsApp before dispatch, dispatches within 24 hours, and delivers across Pakistan in 2–5 working days via courier (pay cash at your doorstep).',
+          'Place your order online without paying upfront. Our team confirms your order via WhatsApp before dispatch, dispatches within 24 hours, and delivers across Pakistan in 2–5 working days via courier.',
       },
       {
         question: 'How do I qualify for free delivery?',
@@ -823,7 +910,7 @@ export const SITE_FAQS: { category: string; items: ProductFaqItem[] }[] = [
       {
         question: 'How can I track my NutraStation order?',
         answer:
-          'Visit our Track Order page with your order number (e.g. NS1005) and mobile number, or tap the WhatsApp button to message our support team directly at +92325 8960036.',
+          'Visit our Track Order page with your order number (e.g. NS1005) and mobile number, or message us on WhatsApp at +92325 8960036.',
       },
       {
         question: 'What happens when I order 5 single products?',
@@ -841,14 +928,14 @@ export const SITE_FAQS: { category: string; items: ProductFaqItem[] }[] = [
           'Yes. All NutraGlow masks and NutraHealth superfoods are packed fresh in small batches in Pakistan using whole herbs, roots, and clays with zero artificial colours, parabens, preservatives, or synthetic fragrance.',
       },
       {
-        question: 'Should I consult a doctor before taking NutraHealth supplements?',
+        question: 'Should I ask a doctor before taking NutraHealth supplements?',
         answer:
-          'Yes—while our superfoods are pure whole botanicals, please consult your doctor before daily use if you are pregnant, breastfeeding, managing a medical condition, or taking blood thinners, blood sugar, or blood pressure medications. For NutraGlow topical masks, always perform a 24-hour patch test first.',
+          'Yes—if you are pregnant, breastfeeding, taking any medication, or managing diabetes or another health condition, ask your doctor first. For NutraGlow topical masks, perform a 24-hour patch test first and ask your doctor or dermatologist if you have a skin condition.',
       },
       {
         question: 'How should I store my masks and superfood powders?',
         answer:
-          'Reseal every pouch tightly in a cool, dry cabinet away from moisture, steam, and direct sunlight. Always use a clean, dry spoon. Properly stored, powders retain freshness for 12–18 months from packing.',
+          'Reseal every pouch tightly in a cool, dry cabinet away from moisture, steam, and direct sunlight. Always use a clean, dry spoon. Properly stored, powders stay fresh for 12–18 months from packing.',
       },
       {
         question: 'What if my parcel arrives damaged or with the wrong item?',

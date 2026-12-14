@@ -30,7 +30,7 @@ export const STORE_SOCIALS = [
     name: 'Facebook',
     label: 'Facebook (Nutra Station)',
     handle: 'Nutra Station',
-    url: 'https://www.facebook.com/nutrastation.co',
+    url: 'https://www.facebook.com/profile.php?id=61583178764997',
   },
   {
     name: 'YouTube',

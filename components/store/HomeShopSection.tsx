@@ -33,7 +33,7 @@ export function HomeShopSection({ products }: HomeShopSectionProps) {
             Shop our organic products
           </h2>
           <p className="text-[18px] text-[var(--ns-muted)] mt-1.5 max-w-[600px]">
-            Face masks for clear, glowing skin and superfoods for everyday wellness.
+            Natural skincare face masks and organic superfoods made in Pakistan for everyday wellness routines.
           </p>
         </div>
 

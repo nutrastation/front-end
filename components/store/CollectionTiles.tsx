@@ -34,7 +34,7 @@ export function CollectionTiles() {
           Two ranges, one philosophy
         </h2>
         <p className="text-[18px] text-[var(--ns-muted)] mt-1">
-          Pure organic botanical care crafted for modern Pakistani lifestyles.
+          Explore natural skincare in Pakistan alongside pure organic superfoods crafted for everyday routines.
         </p>
       </div>
 
