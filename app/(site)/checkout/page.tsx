@@ -12,8 +12,11 @@ import {
 import { useCartStore } from '@/lib/cart-store';
 import { formatPKR } from '@/lib/format';
 import { isValidPhoneNumber } from '@/lib/validators';
+import { isCapturableCheckoutPhone } from '@/lib/abandoned-checkout';
 import { trackInitiateCheckout, trackPurchase } from '@/lib/meta-pixel';
 import { OrderSummary } from '@/components/checkout/OrderSummary';
+
+const ABANDONED_SESSION_KEY = 'ns_checkout_session_id';
 
 const PAKISTAN_CITIES = [
   'Karachi',
@@ -48,6 +51,32 @@ export default function CheckoutPage() {
   const [placedOrderNumber, setPlacedOrderNumber] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
   const initiatedCheckoutTrackedRef = useRef(false);
+  const checkoutSessionIdRef = useRef<string>('');
+  const captureTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastCapturedFingerprintRef = useRef<string>('');
+  const orderCompletedRef = useRef(false);
+
+  const getOrCreateCheckoutSessionId = () => {
+    if (checkoutSessionIdRef.current) return checkoutSessionIdRef.current;
+    try {
+      const existing = sessionStorage.getItem(ABANDONED_SESSION_KEY);
+      if (existing && existing.length >= 8) {
+        checkoutSessionIdRef.current = existing;
+        return existing;
+      }
+      const generated =
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `nschk_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+      sessionStorage.setItem(ABANDONED_SESSION_KEY, generated);
+      checkoutSessionIdRef.current = generated;
+      return generated;
+    } catch {
+      const fallback = `nschk_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+      checkoutSessionIdRef.current = fallback;
+      return fallback;
+    }
+  };
 
   useEffect(() => {
     if (
@@ -72,9 +101,122 @@ export default function CheckoutPage() {
     lastName: '',
     address: '',
     address2: '',
-    city: 'Karachi',
+    city: '',
     postalCode: '',
     notes: '',
+  });
+
+  const buildAbandonedCapturePayload = () => {
+    if (
+      orderCompletedRef.current ||
+      submitting ||
+      placedOrderNumber ||
+      items.length === 0 ||
+      !isCapturableCheckoutPhone(formData.phone)
+    ) {
+      return null;
+    }
+
+    return {
+      checkoutSessionId: getOrCreateCheckoutSessionId(),
+      phone: formData.phone.trim(),
+      firstName: formData.firstName.trim(),
+      lastName: formData.lastName.trim(),
+      email: formData.email.trim(),
+      address: formData.address.trim(),
+      address2: formData.address2.trim(),
+      city: formData.city.trim(),
+      discountCode: discountCode || '',
+      items: items.map((i) => ({
+        id: i.id,
+        slug: i.slug,
+        variantId: i.variantId,
+        qty: i.qty,
+      })),
+    };
+  };
+
+  const sendAbandonedCapture = (payload: NonNullable<ReturnType<typeof buildAbandonedCapturePayload>>) => {
+    const fingerprint = JSON.stringify(payload);
+    if (fingerprint === lastCapturedFingerprintRef.current) return;
+    lastCapturedFingerprintRef.current = fingerprint;
+
+    fetch('/api/abandoned-checkouts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: fingerprint,
+      keepalive: true,
+    }).catch(() => {
+      // Allow retry if network call failed
+      if (lastCapturedFingerprintRef.current === fingerprint) {
+        lastCapturedFingerprintRef.current = '';
+      }
+    });
+  };
+
+  const flushAbandonedCapture = () => {
+    if (captureTimerRef.current) {
+      clearTimeout(captureTimerRef.current);
+      captureTimerRef.current = null;
+    }
+    const payload = buildAbandonedCapturePayload();
+    if (payload) {
+      sendAbandonedCapture(payload);
+    }
+  };
+
+  useEffect(() => {
+    const payload = buildAbandonedCapturePayload();
+    if (!payload) return;
+
+    const fingerprint = JSON.stringify(payload);
+    if (fingerprint === lastCapturedFingerprintRef.current) return;
+
+    if (captureTimerRef.current) {
+      clearTimeout(captureTimerRef.current);
+    }
+    captureTimerRef.current = setTimeout(() => {
+      captureTimerRef.current = null;
+      sendAbandonedCapture(payload);
+    }, 650);
+
+    return () => {
+      if (captureTimerRef.current) {
+        clearTimeout(captureTimerRef.current);
+        captureTimerRef.current = null;
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    formData.phone,
+    formData.firstName,
+    formData.lastName,
+    formData.email,
+    formData.address,
+    formData.address2,
+    formData.city,
+    discountCode,
+    items,
+    submitting,
+    placedOrderNumber,
+  ]);
+
+  useEffect(() => {
+    const handleLeave = () => {
+      flushAbandonedCapture();
+    };
+    const handleVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        flushAbandonedCapture();
+      }
+    };
+    window.addEventListener('pagehide', handleLeave);
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      window.removeEventListener('pagehide', handleLeave);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   });
 
   const handleChange = (
@@ -123,6 +265,16 @@ export default function CheckoutPage() {
       return;
     }
 
+    if (!formData.city.trim() || formData.city.trim().length < 2) {
+      setErrorMessage('Please select your city.');
+      return;
+    }
+
+    if (captureTimerRef.current) {
+      clearTimeout(captureTimerRef.current);
+      captureTimerRef.current = null;
+    }
+
     setSubmitting(true);
 
     try {
@@ -138,6 +290,7 @@ export default function CheckoutPage() {
           },
           items,
           discountCode,
+          checkoutSessionId: getOrCreateCheckoutSessionId(),
         }),
       });
 
@@ -150,6 +303,16 @@ export default function CheckoutPage() {
       }
 
       // Order created successfully!
+      orderCompletedRef.current = true;
+      if (captureTimerRef.current) {
+        clearTimeout(captureTimerRef.current);
+        captureTimerRef.current = null;
+      }
+      try {
+        sessionStorage.removeItem(ABANDONED_SESSION_KEY);
+      } catch {
+        // Ignore storage errors
+      }
       if (data.order) {
         trackPurchase({
           orderNumber: data.order.orderNumber,
@@ -317,6 +480,7 @@ export default function CheckoutPage() {
                       placeholder="Your mobile number"
                       value={formData.phone}
                       onChange={handleChange}
+                      onBlur={flushAbandonedCapture}
                       className="w-full h-[54px] px-4 rounded-[12px] bg-white border-[1.5px] border-[var(--ns-line)] text-[15px] outline-none focus:border-[var(--ns-green)] text-[var(--ns-ink)]"
                     />
                     <p className="text-[12px] text-[var(--ns-muted)] mt-1">
@@ -334,6 +498,7 @@ export default function CheckoutPage() {
                       placeholder="Your email address"
                       value={formData.email}
                       onChange={handleChange}
+                      onBlur={flushAbandonedCapture}
                       className="w-full h-[54px] px-4 rounded-[12px] bg-white border-[1.5px] border-[var(--ns-line)] text-[15px] outline-none focus:border-[var(--ns-green)] text-[var(--ns-ink)]"
                     />
                   </div>
@@ -358,6 +523,7 @@ export default function CheckoutPage() {
                       placeholder="First name"
                       value={formData.firstName}
                       onChange={handleChange}
+                      onBlur={flushAbandonedCapture}
                       className="w-full h-[54px] px-4 rounded-[12px] bg-white border-[1.5px] border-[var(--ns-line)] text-[15px] outline-none focus:border-[var(--ns-green)]"
                     />
                   </div>
@@ -372,6 +538,7 @@ export default function CheckoutPage() {
                       placeholder="Last name"
                       value={formData.lastName}
                       onChange={handleChange}
+                      onBlur={flushAbandonedCapture}
                       className="w-full h-[54px] px-4 rounded-[12px] bg-white border-[1.5px] border-[var(--ns-line)] text-[15px] outline-none focus:border-[var(--ns-green)]"
                     />
                   </div>
@@ -388,6 +555,7 @@ export default function CheckoutPage() {
                     placeholder="House / Flat / Street address"
                     value={formData.address}
                     onChange={handleChange}
+                    onBlur={flushAbandonedCapture}
                     className="w-full h-[54px] px-4 rounded-[12px] bg-white border-[1.5px] border-[var(--ns-line)] text-[15px] outline-none focus:border-[var(--ns-green)]"
                   />
                 </div>
@@ -402,6 +570,7 @@ export default function CheckoutPage() {
                     placeholder="Sector, Phase, Near landmark"
                     value={formData.address2}
                     onChange={handleChange}
+                    onBlur={flushAbandonedCapture}
                     className="w-full h-[54px] px-4 rounded-[12px] bg-white border-[1.5px] border-[var(--ns-line)] text-[15px] outline-none focus:border-[var(--ns-green)]"
                   />
                 </div>
@@ -413,10 +582,13 @@ export default function CheckoutPage() {
                     </label>
                     <select
                       name="city"
+                      required
                       value={formData.city}
                       onChange={handleChange}
+                      onBlur={flushAbandonedCapture}
                       className="w-full h-[54px] px-4 rounded-[12px] bg-white border-[1.5px] border-[var(--ns-line)] text-[15px] outline-none focus:border-[var(--ns-green)] cursor-pointer"
                     >
+                      <option value="">Select city</option>
                       {PAKISTAN_CITIES.map((c) => (
                         <option key={c} value={c}>
                           {c}

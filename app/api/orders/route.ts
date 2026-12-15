@@ -5,6 +5,7 @@ import { calculateCartTotals } from '@/lib/pricing';
 import { createOrder } from '@/lib/orders-store';
 import { recordFormSubmission } from '@/lib/submissions-store';
 import { validateDiscountCode } from '@/lib/data/products';
+import { markAbandonedCheckoutConverted } from '@/lib/abandoned-checkouts-store';
 
 export async function POST(req: NextRequest) {
   try {
@@ -14,6 +15,7 @@ export async function POST(req: NextRequest) {
       customer,
       items,
       discountCode,
+      checkoutSessionId,
     } = body;
 
     // 1. Validate customer checkout details
@@ -117,6 +119,20 @@ export async function POST(req: NextRequest) {
       notes: cust.notes || undefined,
       items: verifiedItems,
     });
+
+    try {
+      await markAbandonedCheckoutConverted({
+        checkoutSessionId:
+          typeof checkoutSessionId === 'string' && checkoutSessionId.trim()
+            ? checkoutSessionId.trim()
+            : undefined,
+        phone: order.phone,
+        orderId: order.id,
+        orderNumber: order.orderNumber,
+      });
+    } catch (convErr) {
+      console.error('markAbandonedCheckoutConverted error:', convErr);
+    }
 
     await recordFormSubmission({
       formType: 'checkout',

@@ -20,11 +20,12 @@ export async function middleware(req: NextRequest) {
     return res;
   }
 
-  // 2. Protected Admin APIs: /api/orders/status, /api/adminportal/orders, /api/adminportal/submissions
+  // 2. Protected Admin APIs: /api/orders/status, /api/adminportal/orders, /api/adminportal/submissions, /api/adminportal/abandoned-checkouts
   if (
     pathname.startsWith('/api/orders/status') ||
     pathname.startsWith('/api/adminportal/orders') ||
-    pathname.startsWith('/api/adminportal/submissions')
+    pathname.startsWith('/api/adminportal/submissions') ||
+    pathname.startsWith('/api/adminportal/abandoned-checkouts')
   ) {
     if (!session) {
       return NextResponse.json(
@@ -80,5 +81,6 @@ export const config = {
     '/api/orders/status',
     '/api/adminportal/orders',
     '/api/adminportal/submissions',
+    '/api/adminportal/abandoned-checkouts',
   ],
 };

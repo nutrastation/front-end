@@ -199,9 +199,9 @@ export async function getAllFormSubmissions(): Promise<StoredFormSubmission[]> {
         console.error('Supabase form_submissions fetch error:', submissionsRes.error);
       }
 
-      const stored = ((submissionsRes.data as DbFormSubmission[] | null) || []).map(
-        mapDbSubmission
-      );
+      const stored = ((submissionsRes.data as DbFormSubmission[] | null) || [])
+        .filter((row) => row.form_type !== 'abandoned_checkout')
+        .map(mapDbSubmission);
 
       const trackedNewsletterEmails = new Set(
         stored

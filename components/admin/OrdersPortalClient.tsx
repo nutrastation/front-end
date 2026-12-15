@@ -13,14 +13,17 @@ import {
   AlertTriangle,
   FileText,
   ShoppingBag,
+  ShoppingCart,
 } from 'lucide-react';
 import type { StoredOrder } from '@/lib/orders-store';
 import type { StoredFormSubmission } from '@/lib/submissions-store';
+import type { StoredAbandonedCheckout } from '@/lib/abandoned-checkout';
 import { createClient as createSupabaseBrowserClient } from '@/lib/supabase/client';
 import {
   ORDERS_REALTIME_CHANNEL,
   ORDERS_REALTIME_EVENT,
   SUBMISSIONS_REALTIME_EVENT,
+  ABANDONED_REALTIME_EVENT,
 } from '@/lib/realtime-constants';
 import { formatPKR } from '@/lib/format';
 import { Button } from '@/components/ui/button';
@@ -50,6 +53,7 @@ import {
 } from '@/components/ui/dialog';
 import { OrderDetailContent } from './OrderDetailContent';
 import { SubmissionsTabPanel } from './SubmissionsTabPanel';
+import { AbandonedCheckoutsTabPanel } from './AbandonedCheckoutsTabPanel';
 import {
   ORDER_STATUS_CONFIG,
   ORDER_STATUS_LIST,
@@ -62,20 +66,25 @@ import {
 interface OrdersPortalClientProps {
   initialOrders: StoredOrder[];
   initialSubmissions?: StoredFormSubmission[];
+  initialAbandonedCheckouts?: StoredAbandonedCheckout[];
   databaseConnected?: boolean;
 }
 
 export function OrdersPortalClient({
   initialOrders,
   initialSubmissions = [],
+  initialAbandonedCheckouts = [],
   databaseConnected = true,
 }: OrdersPortalClientProps) {
-  const [portalSection, setPortalSection] = useState<'orders' | 'submissions'>(
-    'orders'
-  );
+  const [portalSection, setPortalSection] = useState<
+    'orders' | 'abandoned' | 'submissions'
+  >('orders');
   const [orders, setOrders] = useState<StoredOrder[]>(initialOrders);
   const [submissions, setSubmissions] =
     useState<StoredFormSubmission[]>(initialSubmissions);
+  const [abandonedCheckouts, setAbandonedCheckouts] = useState<
+    StoredAbandonedCheckout[]
+  >(initialAbandonedCheckouts);
   const [dbConnected, setDbConnected] = useState<boolean>(databaseConnected);
   const [activeTab, setActiveTab] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -98,6 +107,7 @@ export function OrdersPortalClient({
   );
   const fetchingRef = useRef<boolean>(false);
   const submissionsFetchingRef = useRef<boolean>(false);
+  const abandonedFetchingRef = useRef<boolean>(false);
 
   const fetchLatestOrders = useCallback(async (showSpinner = false) => {
     if (fetchingRef.current) return;
@@ -216,6 +226,35 @@ export function OrdersPortalClient({
     }
   }, []);
 
+  const fetchLatestAbandonedCheckouts = useCallback(async (showSpinner = false) => {
+    if (abandonedFetchingRef.current) return;
+    abandonedFetchingRef.current = true;
+    if (showSpinner) setRefreshing(true);
+
+    try {
+      const res = await fetch('/api/adminportal/abandoned-checkouts', {
+        method: 'GET',
+        cache: 'no-store',
+      });
+
+      if (res.status === 401) {
+        window.location.assign('/adminportal/login?reason=timeout');
+        return;
+      }
+
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data.success || !Array.isArray(data.abandonedCheckouts)) return;
+
+      setAbandonedCheckouts(data.abandonedCheckouts as StoredAbandonedCheckout[]);
+    } catch {
+      // Ignore transient network errors
+    } finally {
+      abandonedFetchingRef.current = false;
+      if (showSpinner) setRefreshing(false);
+    }
+  }, []);
+
   // Subscribe to Supabase Realtime broadcast channel + 15s fallback sync
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
@@ -228,9 +267,13 @@ export function OrdersPortalClient({
         .on('broadcast', { event: ORDERS_REALTIME_EVENT }, () => {
           fetchLatestOrders(false);
           fetchLatestSubmissions(false);
+          fetchLatestAbandonedCheckouts(false);
         })
         .on('broadcast', { event: SUBMISSIONS_REALTIME_EVENT }, () => {
           fetchLatestSubmissions(false);
+        })
+        .on('broadcast', { event: ABANDONED_REALTIME_EVENT }, () => {
+          fetchLatestAbandonedCheckouts(false);
         })
         .subscribe((status) => {
           if (status === 'SUBSCRIBED') {
@@ -251,6 +294,7 @@ export function OrdersPortalClient({
       if (document.visibilityState === 'visible') {
         fetchLatestOrders(false);
         fetchLatestSubmissions(false);
+        fetchLatestAbandonedCheckouts(false);
       }
     };
 
@@ -261,6 +305,7 @@ export function OrdersPortalClient({
       if (document.visibilityState === 'visible') {
         fetchLatestOrders(false);
         fetchLatestSubmissions(false);
+        fetchLatestAbandonedCheckouts(false);
       }
     }, 15_000);
 
@@ -271,7 +316,7 @@ export function OrdersPortalClient({
         supabase.removeChannel(channel);
       }
     };
-  }, [fetchLatestOrders, fetchLatestSubmissions]);
+  }, [fetchLatestOrders, fetchLatestSubmissions, fetchLatestAbandonedCheckouts]);
 
   // Sync status edits immediately in local table state + modal
   const handleStatusUpdated = (
@@ -289,7 +334,23 @@ export function OrdersPortalClient({
   const handleRefresh = () => {
     fetchLatestOrders(true);
     fetchLatestSubmissions(true);
+    fetchLatestAbandonedCheckouts(true);
   };
+
+  const handleAbandonedUpdated = (updated: StoredAbandonedCheckout) => {
+    setAbandonedCheckouts((prev) =>
+      prev.map((r) => (r.id === updated.id ? updated : r))
+    );
+  };
+
+  const handleAbandonedDeleted = (id: string) => {
+    setAbandonedCheckouts((prev) => prev.filter((r) => r.id !== id));
+  };
+
+  const uncontactedAbandonedCount = useMemo(
+    () => abandonedCheckouts.filter((r) => !r.contacted).length,
+    [abandonedCheckouts]
+  );
 
   const handleSubmissionUpdated = (updated: StoredFormSubmission) => {
     setSubmissions((prev) => {
@@ -452,11 +513,17 @@ export function OrdersPortalClient({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3 flex-wrap">
           <h1 className="text-[22px] font-bold tracking-tight text-zinc-950">
-            {portalSection === 'orders' ? 'Orders' : 'Form Submissions'}
+            {portalSection === 'orders'
+              ? 'Orders'
+              : portalSection === 'abandoned'
+              ? 'Abandoned Checkouts'
+              : 'Form Submissions'}
           </h1>
           <Badge variant="secondary">
             {portalSection === 'orders'
               ? `${orders.length} total`
+              : portalSection === 'abandoned'
+              ? `${abandonedCheckouts.length} active`
               : `${submissions.length} total`}
           </Badge>
           <Badge
@@ -498,6 +565,32 @@ export function OrdersPortalClient({
               >
                 {orders.length}
               </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPortalSection('abandoned')}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[12.5px] font-medium transition-colors cursor-pointer ${
+                portalSection === 'abandoned'
+                  ? 'bg-zinc-950 text-white'
+                  : 'text-zinc-600 hover:text-zinc-950'
+              }`}
+            >
+              <ShoppingCart className="w-3.5 h-3.5" />
+              <span>Abandoned Checkouts</span>
+              <span
+                className={`text-[11px] tabular-nums ${
+                  portalSection === 'abandoned'
+                    ? 'text-zinc-300'
+                    : 'text-zinc-400'
+                }`}
+              >
+                {abandonedCheckouts.length}
+              </span>
+              {uncontactedAbandonedCount > 0 && (
+                <span className="ml-0.5 rounded-full bg-amber-500 px-1.5 py-0.2 text-[10px] font-semibold text-white">
+                  {uncontactedAbandonedCount}
+                </span>
+              )}
             </button>
             <button
               type="button"
@@ -641,7 +734,13 @@ export function OrdersPortalClient({
         </div>
       )}
 
-      {portalSection === 'submissions' ? (
+      {portalSection === 'abandoned' ? (
+        <AbandonedCheckoutsTabPanel
+          records={abandonedCheckouts}
+          onRecordUpdated={handleAbandonedUpdated}
+          onRecordDeleted={handleAbandonedDeleted}
+        />
+      ) : portalSection === 'submissions' ? (
         <SubmissionsTabPanel
           submissions={submissions}
           onSubmissionUpdated={handleSubmissionUpdated}
