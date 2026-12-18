@@ -95,7 +95,7 @@ export function ComboCard({ combo }: ComboCardProps) {
             {variant.price >= FREE_DELIVERY_THRESHOLD && (
               <li className="flex items-center gap-2 text-[13.5px] sm:text-[14px] text-[var(--ns-ink)] font-medium">
                 <Check className="w-4 h-4 text-[var(--ns-green)] stroke-[2.5] shrink-0" />
-                <span>Free delivery on orders Rs 1,999+</span>
+                <span>FREE delivery (orders Rs. 1,999+)</span>
               </li>
             )}
             <li className="flex items-center gap-2 text-[13.5px] sm:text-[14px] text-[var(--ns-ink)] font-medium">
@@ -107,18 +107,18 @@ export function ComboCard({ combo }: ComboCardProps) {
 
         {/* Pricing & Add to Cart button */}
         <div className="pt-4 border-t border-[var(--ns-green-100)] flex items-center justify-between gap-4 flex-wrap">
-          <div className="flex items-baseline gap-3">
+          <div className="flex items-baseline gap-3 flex-wrap">
             <div className="text-[26px] sm:text-[30px] font-black text-[var(--ns-ink)]">
               {formatPKR(variant.price)}
             </div>
-            {variant.compareAtPrice && (
+            {variant.compareAtPrice && variant.compareAtPrice > variant.price && (
               <div className="text-[15px] text-[var(--ns-muted)] line-through">
                 {formatPKR(variant.compareAtPrice)}
               </div>
             )}
-            {variant.compareAtPrice && (
-              <span className="text-[13px] text-[var(--ns-green)] font-semibold hidden sm:inline-block">
-                (Save {Math.round(((variant.compareAtPrice - variant.price) / variant.compareAtPrice) * 100)}%)
+            {variant.compareAtPrice && variant.compareAtPrice > variant.price && (
+              <span className="px-2.5 py-0.5 rounded-full bg-white border border-[var(--ns-green-100)] text-[12.5px] text-[var(--ns-green)] font-semibold">
+                Save Rs. {new Intl.NumberFormat('en-PK').format(variant.compareAtPrice - variant.price)} ({Math.round(((variant.compareAtPrice - variant.price) / variant.compareAtPrice) * 100)}%)
               </span>
             )}
           </div>

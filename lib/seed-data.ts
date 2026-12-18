@@ -19,7 +19,7 @@ export interface Product {
   ingredients: string;
   concerns: string[];
   helpsWith: string[];
-  badge?: 'New' | 'Save 20%' | 'Save 21%' | 'Save 25%' | 'Save 33%';
+  badge?: 'New' | 'Save 20%' | 'Save 21%' | 'Save 25%' | 'Save 31%' | 'Save 33%' | 'Save 37%';
   imageUrl: string;
   lifestyleImageUrl?: string;
   gallery: string[];
@@ -97,7 +97,7 @@ export const CATEGORIES: Category[] = [
     slug: 'combos',
     name: 'Combos',
     description: 'Curated combo packs at one price, with Cash on Delivery.',
-    productCountText: '3 combos · save up to 33%',
+    productCountText: '3 combos · save up to 37%',
   },
 ];
 
@@ -410,8 +410,8 @@ export const PRODUCTS: Product[] = [
     benefits: [
       'All 5 signature facial blends in one gift set',
       'Tailored routines for tan removal, deep cleansing, and bridal radiance',
-      'Eligible for free delivery on orders Rs 1,999+',
-      'Save 21% compared to individual purchase',
+      'Includes FREE delivery across Pakistan',
+      'Save Rs. 896 (31%) compared to individual purchase',
     ],
     howToUse:
       'Rotate masks throughout the week: Earth Glow for oily days, Dust Glow before weekends, and Citrus Glow for midweek refreshment.',
@@ -419,7 +419,7 @@ export const PRODUCTS: Product[] = [
       'Dust Glow (50g), Earth Glow (50g), Beet Glow (50g), Citrus Glow (50g), Golden Glow (50g).',
     concerns: ['tan', 'oily', 'acne', 'dull'],
     helpsWith: ['Brightening', 'Refreshing', 'Cleansing', 'Glow', 'Detox'],
-    badge: 'Save 21%',
+    badge: 'Save 31%',
     imageUrl: '/products/5-shades-of-glow.webp',
     lifestyleImageUrl: '/products/5-shades-of-glow-lifestyle.webp',
     gallery: ['/products/5-shades-of-glow.webp', '/products/5-shades-of-glow-lifestyle.webp'],
@@ -430,8 +430,8 @@ export const PRODUCTS: Product[] = [
       {
         id: 'var-combo-glow',
         label: 'Box',
-        price: 1499,
-        compareAtPrice: 1895,
+        price: 1999,
+        compareAtPrice: 2895,
         sku: 'NS-CB-5SG',
       },
     ],
@@ -448,9 +448,9 @@ export const PRODUCTS: Product[] = [
       'Five daily superfoods for whole-body vitality. Features organic Turmeric, Ginger, Beetroot, Moringa Capsules, and Herbal Bliss Tea in a beautiful gift box.',
     benefits: [
       'Complete herbal wellness ritual for the family',
-      'Immunity, stamina, digestion and calm covered',
-      'Free delivery on orders Rs 1,999+ (unlocked with this box)',
-      'Save 33% compared to individual purchase',
+      'Immunity, vitality, digestion and calm covered',
+      'Includes FREE delivery across Pakistan',
+      'Save Rs. 1,496 (37%) compared to individual purchase',
     ],
     howToUse:
       'Enjoy morning moringa capsules, afternoon beetroot juice, evening herbal bliss tea, and bedtime golden milk with organic turmeric.',
@@ -458,7 +458,7 @@ export const PRODUCTS: Product[] = [
       'Turmeric Powder (50g), Ginger Powder (30g), Beetroot Powder (100g), Moringa Capsules (50 caps), Herbal Bliss Tea (50g).',
     concerns: ['immunity', 'digestion', 'energy', 'golden-milk'],
     helpsWith: ['Immunity', 'Energy', 'Digestion', 'Detox', 'Wellness'],
-    badge: 'Save 33%',
+    badge: 'Save 37%',
     imageUrl: '/products/5-roots-of-wellness.webp',
     lifestyleImageUrl: '/products/5-roots-of-wellness-lifestyle.webp',
     gallery: ['/products/5-roots-of-wellness.webp', '/products/5-roots-of-wellness-lifestyle.webp'],
@@ -475,8 +475,8 @@ export const PRODUCTS: Product[] = [
       {
         id: 'var-combo-wellness',
         label: 'Box',
-        price: 1999,
-        compareAtPrice: 2995,
+        price: 2499,
+        compareAtPrice: 3995,
         sku: 'NS-CB-5RW',
       },
     ],
@@ -490,20 +490,20 @@ export const PRODUCTS: Product[] = [
     category: 'combos',
     subtitle: '3 NutraHealth essentials, combo pack',
     description:
-      'The Everyday Energy Pack brings together three of our best-selling superfoods in one box: Organic Beetroot Powder (100g) for stamina, energy and circulation, Organic Turmeric Powder (100g) for immunity and everyday wellness, and Organic Moringa Capsules (50 capsules) for daily nutrition and vitality. 100% organic, no artificial colours, preservatives or additives. Mix 1 teaspoon of beetroot or turmeric powder into water, smoothies or juices, and take moringa capsules daily as part of your routine.',
+      'The Everyday Energy Pack brings together three of our best-selling superfoods in one box: Organic Beetroot Powder (100g), Organic Turmeric Powder (100g), and Organic Moringa Capsules (50 capsules) for your daily wellness routine. 100% organic, no artificial colours, preservatives or additives. Mix 1 teaspoon of beetroot or turmeric powder into water, smoothies or juices, and take moringa capsules daily as directed on the label.',
     benefits: [
-      'Beetroot powder for stamina, energy and circulation',
-      'Turmeric powder for immunity and everyday wellness',
-      'Moringa capsules for daily nutrition and vitality',
-      '100% organic, with no artificial colours, preservatives or additives',
+      'Beetroot Powder 100g — morning beetroot drink in water, juice or smoothie',
+      'Turmeric Powder 100g — haldi in warm milk or daily cooking',
+      'Moringa Capsules 50 capsules — daily plant nutrition as directed on label',
+      '100% organic, sealed pouch, no artificial colours, preservatives or additives',
     ],
     howToUse:
-      'Mix 1 teaspoon of beetroot or turmeric powder into water, smoothies or juices, and take moringa capsules daily as part of your routine.',
+      'Simple routine: morning beetroot drink (1 tsp in water/juice), haldi (¼–½ tsp) in food or warm milk, and moringa capsules daily as directed on the label.',
     ingredients:
       'Organic Beetroot Powder (100g), Organic Turmeric Powder (100g), Organic Moringa Capsules (50 capsules).',
     concerns: ['energy', 'immunity'],
     helpsWith: ['Energy', 'Stamina', 'Immunity', 'Vitality', 'Wellness'],
-    badge: 'Save 21%',
+    badge: 'Save 20%',
     imageUrl: '/products/everyday-energy-pack.webp',
     lifestyleImageUrl: '/products/everyday-energy-pack-lifestyle.webp',
     gallery: [
@@ -520,8 +520,8 @@ export const PRODUCTS: Product[] = [
       {
         id: 'var-everyday-energy-pack',
         label: 'Pack',
-        price: 1499,
-        compareAtPrice: 1897,
+        price: 1999,
+        compareAtPrice: 2497,
         sku: 'NS-CB-EEP',
       },
     ],

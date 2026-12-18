@@ -84,4 +84,29 @@ console.log('--- Running Pricing Engine Tests ---');
   console.log('✓ Discount pushing total below Rs 1,999 properly applies shipping passed');
 }
 
+// Test 7: Exact v8 bundle & threshold cases
+{
+  const turmericSingle = calculateCartTotals([{ unitPrice: 399, qty: 1, isCombo: false }]);
+  assert(turmericSingle.shipping === 250 && turmericSingle.total === 649 && turmericSingle.amountAwayFromFreeDelivery === 1600,
+    `Single Turmeric 100g expected shipping=250 total=649 away=1600`);
+
+  const belowByOne = calculateCartTotals([{ unitPrice: 1998, qty: 1, isCombo: true }]);
+  assert(belowByOne.freeDeliveryUnlocked === false && belowByOne.shipping === 250 && belowByOne.total === 2248,
+    `Subtotal 1998 expected shipping=250 total=2248`);
+
+  const twoEnergyPacks = calculateCartTotals([{ unitPrice: 1999, qty: 2, isCombo: true }]);
+  assert(twoEnergyPacks.subtotal === 3998 && twoEnergyPacks.shipping === 0 && twoEnergyPacks.total === 3998,
+    `2x Energy Pack expected total=3998 FREE delivery`);
+
+  const oneFiveRoots = calculateCartTotals([{ unitPrice: 2499, qty: 1, isCombo: true }]);
+  assert(oneFiveRoots.subtotal === 2499 && oneFiveRoots.shipping === 0 && oneFiveRoots.total === 2499,
+    `1x 5 Roots expected total=2499 FREE delivery`);
+
+  const twoFiveRoots = calculateCartTotals([{ unitPrice: 2499, qty: 2, isCombo: true }]);
+  assert(twoFiveRoots.subtotal === 4998 && twoFiveRoots.shipping === 0 && twoFiveRoots.total === 4998,
+    `2x 5 Roots expected total=4998 FREE delivery`);
+
+  console.log('✓ Bundle quantity maths & Rs 1,998 vs Rs 1,999 delivery threshold passed');
+}
+
 console.log('ALL PRICING ENGINE TESTS PASSED SUCCESSFULLY! 🎉');

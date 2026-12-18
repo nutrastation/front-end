@@ -15,22 +15,9 @@ import { isValidPhoneNumber } from '@/lib/validators';
 import { isCapturableCheckoutPhone } from '@/lib/abandoned-checkout';
 import { trackInitiateCheckout, trackPurchase } from '@/lib/meta-pixel';
 import { OrderSummary } from '@/components/checkout/OrderSummary';
+import { CitySelector } from '@/components/checkout/CitySelector';
 
 const ABANDONED_SESSION_KEY = 'ns_checkout_session_id';
-
-const PAKISTAN_CITIES = [
-  'Karachi',
-  'Lahore',
-  'Islamabad',
-  'Rawalpindi',
-  'Faisalabad',
-  'Multan',
-  'Peshawar',
-  'Quetta',
-  'Sialkot',
-  'Hyderabad',
-  'Other',
-];
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -580,21 +567,13 @@ export default function CheckoutPage() {
                     <label className="block text-[13.5px] font-semibold text-[var(--ns-ink)] mb-1">
                       City <span className="text-red-500">*</span>
                     </label>
-                    <select
-                      name="city"
-                      required
+                    <CitySelector
                       value={formData.city}
-                      onChange={handleChange}
-                      onBlur={flushAbandonedCapture}
-                      className="w-full h-[54px] px-4 rounded-[12px] bg-white border-[1.5px] border-[var(--ns-line)] text-[15px] outline-none focus:border-[var(--ns-green)] cursor-pointer"
-                    >
-                      <option value="">Select city</option>
-                      {PAKISTAN_CITIES.map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </select>
+                      onChange={(nextCity) =>
+                        setFormData((prev) => ({ ...prev, city: nextCity }))
+                      }
+                      onBlurFlush={flushAbandonedCapture}
+                    />
                   </div>
 
                   <div>

@@ -190,10 +190,10 @@ export function CartPageClient() {
                   <Truck className="w-4 h-4 shrink-0" />
                   <span>
                     {totals.freeDeliveryUnlocked
-                      ? 'Free delivery on orders Rs 1,999+ unlocked!'
-                      : `Add ${formatPKR(
+                      ? 'Delivery: FREE — Free delivery on orders Rs. 1,999+ unlocked!'
+                      : `Add Rs. ${new Intl.NumberFormat('en-PK').format(
                           totals.amountAwayFromFreeDelivery
-                        )} more for free delivery on orders Rs 1,999+`}
+                        )} more for FREE delivery`}
                   </span>
                 </div>
                 <div className="w-full h-[6px] bg-[#DAF0E5] rounded-full overflow-hidden">
@@ -444,9 +444,15 @@ export function CartPageClient() {
               )}
 
               <div className="flex justify-between text-[var(--ns-muted-2)]">
-                <span>Shipping</span>
-                <span className="font-semibold text-[var(--ns-ink)]">
-                  {totals.shipping === 0 ? 'Free' : formatPKR(totals.shipping)}
+                <span>Delivery</span>
+                <span
+                  className={`font-semibold ${
+                    totals.shipping === 0
+                      ? 'text-[var(--ns-green)] uppercase text-[13px]'
+                      : 'text-[var(--ns-ink)]'
+                  }`}
+                >
+                  {totals.shipping === 0 ? 'FREE' : formatPKR(totals.shipping)}
                 </span>
               </div>
 

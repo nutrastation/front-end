@@ -295,16 +295,25 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* Row: Price and 44px round bag button (§4) */}
-        <div className="flex items-center justify-between pt-3 border-t border-[var(--ns-line)] mt-2">
-          <PriceTag
-            price={defaultVariant.price}
-            compareAtPrice={defaultVariant.compareAtPrice}
-          />
+        <div className="flex items-center justify-between gap-2 pt-3 border-t border-[var(--ns-line)] mt-2">
+          <div className="flex flex-col gap-0.5 min-w-0">
+            <PriceTag
+              price={defaultVariant.price}
+              compareAtPrice={defaultVariant.compareAtPrice}
+            />
+            {product.isCombo &&
+              defaultVariant.compareAtPrice &&
+              defaultVariant.compareAtPrice > defaultVariant.price && (
+                <span className="text-[11.5px] font-semibold text-[var(--ns-green)]">
+                  Save Rs. {new Intl.NumberFormat('en-PK').format(defaultVariant.compareAtPrice - defaultVariant.price)} ({Math.round(((defaultVariant.compareAtPrice - defaultVariant.price) / defaultVariant.compareAtPrice) * 100)}%) · FREE delivery
+                </span>
+              )}
+          </div>
 
           <button
             type="button"
             onClick={handleQuickAdd}
-            className="w-[44px] h-[44px] rounded-full bg-[var(--ns-green)] text-white hover:bg-[var(--ns-green-hover)] flex items-center justify-center transition-transform active:scale-90 shadow-xs"
+            className="w-[44px] h-[44px] shrink-0 rounded-full bg-[var(--ns-green)] text-white hover:bg-[var(--ns-green-hover)] flex items-center justify-center transition-transform active:scale-90 shadow-xs"
             aria-label={`Add ${product.name} to cart`}
           >
             <ShoppingBag className="w-5 h-5 stroke-[2]" />

@@ -256,7 +256,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       : null;
 
   return (
-    <div className="ns-container py-6">
+    <div className={`ns-container py-6 ${product.isCombo ? 'pb-24 md:pb-6' : ''}`}>
       {/* Structured Data: Product, BreadcrumbList, FAQPage */}
       <script
         type="application/ld+json"
@@ -287,7 +287,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       {/* Product Detail Two-Column View */}
       <div className="my-8">
-        <ProductDetailView product={product} />
+        <ProductDetailView
+          product={product}
+          realReviewCount={reviews.length}
+          realAvgRating={realAvgRating}
+        />
       </div>
 
       {/* Product <-> Bundle <-> Collection Internal Links */}
@@ -449,12 +453,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
       )}
 
       {/* Customer Reviews (Shopify-style live submissions) */}
-      <ProductReviewsSection
-        productId={product.id}
-        productSlug={product.slug}
-        productName={product.name}
-        initialReviews={reviews}
-      />
+      <div id="reviews">
+        <ProductReviewsSection
+          productId={product.id}
+          productSlug={product.slug}
+          productName={product.name}
+          initialReviews={reviews}
+        />
+      </div>
 
       {/* Complete the ritual (§5.3: 4 related products) */}
       <section className="my-20 pt-12 border-t border-[var(--ns-line)]">

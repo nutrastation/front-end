@@ -222,7 +222,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
           href="/collections/combos"
           className="px-3.5 py-1.5 rounded-full bg-[var(--ns-green-50)] text-[var(--ns-green)] font-semibold hover:underline"
         >
-          Value Combos (Save up to 33%)
+          Value Combos (Save up to 37%)
         </Link>
         <Link
           href="/products"

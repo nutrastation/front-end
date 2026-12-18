@@ -19,7 +19,7 @@ const TILES = [
   },
   {
     title: 'Combos',
-    subtitle: '3 combos · save up to 33%',
+    subtitle: '3 combos · save up to 37%',
     href: '/collections/combos',
     image: '/products/5-shades-of-glow.webp',
     alt: 'NutraStation organic skincare and superfood gift boxes in Pakistan',

@@ -8,7 +8,7 @@ export const ROOT_METADATA: Metadata = {
     template: '%s | NutraStation',
   },
   description:
-    '100% natural face masks, ubtans and organic superfoods made in Pakistan. Cash on Delivery nationwide with free delivery on orders Rs 1,999+.',
+    '100% natural face masks, ubtans and organic superfoods made in Pakistan. Cash on Delivery nationwide with free delivery on orders Rs. 1,999+.',
   keywords: [
     'NutraStation',
     'NutraGlow',

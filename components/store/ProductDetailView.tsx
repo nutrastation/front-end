@@ -15,6 +15,8 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  ShieldCheck,
+  Star,
 } from 'lucide-react';
 import { Product, ProductVariant } from '@/lib/seed-data';
 import { PRODUCT_SEO } from '@/lib/seo';
@@ -25,14 +27,25 @@ import { formatPKR } from '@/lib/format';
 import { QtyStepper } from './QtyStepper';
 import { Badge } from './Badge';
 
-interface ProductDetailViewProps {
-  product: Product;
+function formatPKRWithDot(amount: number): string {
+  return `Rs. ${new Intl.NumberFormat('en-PK').format(Math.round(amount))}`;
 }
 
-export function ProductDetailView({ product }: ProductDetailViewProps) {
+interface ProductDetailViewProps {
+  product: Product;
+  realReviewCount?: number;
+  realAvgRating?: number | null;
+}
+
+export function ProductDetailView({
+  product,
+  realReviewCount = 0,
+  realAvgRating = null,
+}: ProductDetailViewProps) {
   const router = useRouter();
   const { addItem } = useCartStore();
   const seo = PRODUCT_SEO[product.slug];
+  const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '923258960036';
   const categoryLabels: Record<string, string> = {
     nutraglow: 'NutraGlow',
     nutrahealth: 'NutraHealth',
@@ -40,10 +53,15 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
     combos: 'Combos',
   };
 
-  const [selectedVariant, setSelectedVariant] = useState<ProductVariant>(
-    product.variants[0]
-  );
+  const defaultVariant =
+    (product.slug === 'turmeric-powder'
+      ? product.variants.find((v) => v.id === 'var-turmeric-100')
+      : undefined) || product.variants[0];
+
+  const [selectedVariant, setSelectedVariant] =
+    useState<ProductVariant>(defaultVariant);
   const [qty, setQty] = useState(1);
+  const [showMobileSticky, setShowMobileSticky] = useState(false);
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: product.gallery.length > 1,
@@ -51,6 +69,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
   });
   const [selectedIndex, setSelectedIndex] = useState(0);
   const trackedViewContentIdRef = useRef<string | null>(null);
+  const ctaContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (trackedViewContentIdRef.current === product.id) return;
@@ -60,9 +79,22 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
       id: product.id,
       name: product.name,
       category: product.category,
-      price: product.variants[0]?.price || 0,
+      price: defaultVariant?.price || 0,
     });
-  }, [product.id, product.name, product.category, product.variants]);
+  }, [product.id, product.name, product.category, defaultVariant]);
+
+  useEffect(() => {
+    if (!product.isCombo || !ctaContainerRef.current) return;
+    const el = ctaContainerRef.current;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setShowMobileSticky(!entry.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [product.isCombo]);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -246,14 +278,32 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
             {product.description}
           </p>
 
-          {/* Price + Pay on delivery */}
-          <div className="flex items-center gap-3 pt-2">
-            <span className="text-[28px] font-bold text-[var(--ns-ink)]">
-              {formatPKR(selectedVariant.price)}
+          {/* Price + Compare-at + Save badge + FREE Delivery / Pay on delivery */}
+          <div className="flex flex-wrap items-center gap-2.5 pt-2">
+            <span className="text-[30px] sm:text-[32px] font-black text-[var(--ns-ink)]">
+              {formatPKRWithDot(selectedVariant.price)}
             </span>
-            {selectedVariant.compareAtPrice && (
-              <span className="text-[16px] text-[var(--ns-muted)] line-through">
-                {formatPKR(selectedVariant.compareAtPrice)}
+            {selectedVariant.compareAtPrice &&
+              selectedVariant.compareAtPrice > selectedVariant.price && (
+                <span className="text-[16px] text-[var(--ns-muted)] line-through">
+                  {formatPKRWithDot(selectedVariant.compareAtPrice)}
+                </span>
+              )}
+            {selectedVariant.compareAtPrice &&
+              selectedVariant.compareAtPrice > selectedVariant.price && (
+                <span className="px-3 py-1 rounded-full bg-[var(--ns-green)] text-white text-[12.5px] font-semibold">
+                  Save {formatPKRWithDot(selectedVariant.compareAtPrice - selectedVariant.price)} (
+                  {Math.round(
+                    ((selectedVariant.compareAtPrice - selectedVariant.price) /
+                      selectedVariant.compareAtPrice) *
+                      100
+                  )}
+                  %)
+                </span>
+              )}
+            {product.isCombo && (
+              <span className="px-3 py-1 rounded-full bg-[var(--ns-green-50)] text-[var(--ns-green)] text-[12.5px] font-bold border border-[var(--ns-green-100)]">
+                FREE Delivery
               </span>
             )}
             <span className="px-3 py-1 rounded-full bg-[var(--ns-green-50)] text-[var(--ns-green)] text-[12.5px] font-semibold border border-[var(--ns-green-100)]">
@@ -311,7 +361,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
         )}
 
         {/* Action Buttons: Qty + Add to Cart + Buy Now (§5.3) */}
-        <div className="flex flex-col gap-3 pt-2">
+        <div ref={ctaContainerRef} className="flex flex-col gap-3 pt-2">
           <div className="flex items-center gap-3">
             <QtyStepper
               qty={qty}
@@ -322,9 +372,9 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
             <button
               type="button"
               onClick={handleAddToCart}
-              className="flex-1 btn-secondary !min-h-[50px] text-[16px] flex items-center justify-center gap-2"
+              className="flex-1 btn-secondary !min-h-[50px] text-[15.5px] sm:text-[16px] flex items-center justify-center gap-2"
             >
-              <ShoppingBag className="w-5 h-5" />
+              <ShoppingBag className="w-5 h-5 shrink-0" />
               <span>Add to cart · {formatPKR(currentPrice)}</span>
             </button>
           </div>
@@ -337,20 +387,87 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
             <span>Buy now, pay on delivery</span>
             <ArrowRight className="w-5 h-5" />
           </button>
+
+          {product.isCombo && (
+            <div className="flex flex-col gap-1 pt-0.5 text-center sm:text-left">
+              <p className="text-[14px] font-bold text-[var(--ns-green)]">
+                Total {formatPKRWithDot(currentPrice)} — FREE delivery, Cash on Delivery, pay at your door.
+              </p>
+              <p className="text-[13px] text-[var(--ns-muted)]">
+                Delivery in 2-5 working days, all Pakistan.
+              </p>
+            </div>
+          )}
         </div>
+
+        {/* Energy Pack Trust Block + WhatsApp Help + Honest Reviews Summary (visible without opening accordions) */}
+        {product.slug === 'everyday-energy-pack' && (
+          <div className="rounded-[20px] border-[1.5px] border-[var(--ns-green-100)] bg-white p-4 sm:p-5 flex flex-col gap-3.5 shadow-2xs">
+            <div className="flex items-start gap-2.5 text-[13.5px] font-semibold text-[var(--ns-ink)] leading-snug">
+              <ShieldCheck className="w-4.5 h-4.5 text-[var(--ns-green)] shrink-0 mt-0.5" />
+              <span>
+                100% organic • No artificial colours/preservatives/additives • Sealed pouch • Cash on Delivery • FREE delivery
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--ns-line)]">
+              <a
+                href={`https://wa.me/${waNumber}?text=${encodeURIComponent(
+                  'Assalam o Alaikum! Mujhe Everyday Energy Pack ke baray mein sawal hai.'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--ns-green-50)] border border-[var(--ns-green)] text-[var(--ns-green)] text-[13.5px] font-semibold hover:bg-[var(--ns-green)] hover:text-white transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" />
+                <span>Sawal hai? WhatsApp karein</span>
+              </a>
+
+              <a
+                href="#reviews"
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--ns-muted-2)] hover:text-[var(--ns-green)] transition-colors"
+              >
+                {realReviewCount > 0 && realAvgRating !== null ? (
+                  <>
+                    <Star className="w-4 h-4 text-[var(--ns-star)] fill-[var(--ns-star)] shrink-0" />
+                    <span className="font-bold text-[var(--ns-ink)]">
+                      {realAvgRating}
+                    </span>
+                    <span>
+                      ({realReviewCount} verified review
+                      {realReviewCount === 1 ? '' : 's'})
+                    </span>
+                  </>
+                ) : (
+                  <span>Customer reviews below (COD verified)</span>
+                )}
+              </a>
+            </div>
+          </div>
+        )}
 
         {/* Outlined Offer Box (§5.3) */}
         <div className="rounded-[20px] border-[1.5px] border-[var(--ns-line)] bg-[var(--ns-green-50)]/50 p-5 flex flex-col gap-3">
-          <div className="flex items-center gap-3 text-[14px] text-[var(--ns-ink)] font-medium">
-            <Sparkles className="w-4 h-4 text-[var(--ns-green)] shrink-0" />
-            <span>
-              <strong>Buy 4, get 1 free:</strong> Mix & match any single products.
-            </span>
-          </div>
+          {!product.isCombo && (
+            <div className="flex items-center gap-3 text-[14px] text-[var(--ns-ink)] font-medium">
+              <Sparkles className="w-4 h-4 text-[var(--ns-green)] shrink-0" />
+              <span>
+                <strong>Buy 4, get 1 free:</strong> Mix &amp; match any single products.
+              </span>
+            </div>
+          )}
           <div className="flex items-center gap-3 text-[14px] text-[var(--ns-ink)] font-medium">
             <Truck className="w-4 h-4 text-[var(--ns-green)] shrink-0" />
             <span>
-              <strong>Free delivery:</strong> {FREE_DELIVERY_COPY.detail}
+              {product.isCombo ? (
+                <>
+                  <strong>FREE delivery:</strong> Included across Pakistan · 2-5 working days.
+                </>
+              ) : (
+                <>
+                  <strong>Free delivery:</strong> {FREE_DELIVERY_COPY.detail}
+                </>
+              )}
             </span>
           </div>
           <div className="flex items-center gap-3 text-[14px] text-[var(--ns-ink)] font-medium">
@@ -383,10 +500,14 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
 
         {/* Native HTML Details Sections (always present in SSR HTML, not JS-only) */}
         <div className="border-t border-[var(--ns-line)] divide-y divide-[var(--ns-line)] pt-1">
-          {/* 1. Benefits */}
+          {/* 1. Benefits / What's inside */}
           <details open className="group py-4">
             <summary className="w-full flex items-center justify-between text-left text-[16px] font-bold text-[var(--ns-ink)] cursor-pointer list-none">
-              <span>Benefits</span>
+              <span>
+                {product.slug === 'everyday-energy-pack'
+                  ? "What's inside & benefits"
+                  : 'Benefits'}
+              </span>
               <ChevronDown className="w-5 h-5 text-[var(--ns-muted)] transition-transform duration-200 group-open:rotate-180 group-open:text-[var(--ns-green)]" />
             </summary>
             <ul className="mt-3 flex flex-col gap-2 pl-4 list-disc text-[14.5px] text-[var(--ns-muted-2)] leading-relaxed">
@@ -402,9 +523,23 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               <span>How to use</span>
               <ChevronDown className="w-5 h-5 text-[var(--ns-muted)] transition-transform duration-200 group-open:rotate-180 group-open:text-[var(--ns-green)]" />
             </summary>
-            <p className="mt-3 text-[14.5px] text-[var(--ns-muted-2)] leading-relaxed">
-              {product.howToUse}
-            </p>
+            {product.slug === 'everyday-energy-pack' ? (
+              <ul className="mt-3 flex flex-col gap-2 pl-4 list-disc text-[14.5px] text-[var(--ns-muted-2)] leading-relaxed">
+                <li>
+                  <strong>Morning beetroot drink:</strong> Mix 1 tsp Beetroot Powder in water, fresh juice, or a smoothie.
+                </li>
+                <li>
+                  <strong>Haldi in food/milk:</strong> Stir ¼–½ tsp Organic Turmeric Powder in warm milk or daily cooking.
+                </li>
+                <li>
+                  <strong>Moringa capsules:</strong> Take daily as directed on the label with water.
+                </li>
+              </ul>
+            ) : (
+              <p className="mt-3 text-[14.5px] text-[var(--ns-muted-2)] leading-relaxed">
+                {product.howToUse}
+              </p>
+            )}
           </details>
 
           {/* 3. Ingredients */}
@@ -421,15 +556,39 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           {/* 4. Shipping and returns */}
           <details className="group py-4">
             <summary className="w-full flex items-center justify-between text-left text-[16px] font-bold text-[var(--ns-ink)] cursor-pointer list-none">
-              <span>Shipping & returns</span>
+              <span>Shipping &amp; returns</span>
               <ChevronDown className="w-5 h-5 text-[var(--ns-muted)] transition-transform duration-200 group-open:rotate-180 group-open:text-[var(--ns-green)]" />
             </summary>
             <p className="mt-3 text-[14.5px] text-[var(--ns-muted-2)] leading-relaxed">
-              Nationwide Cash on Delivery across Pakistan in 2–5 working days. {FREE_DELIVERY_COPY.detail} If damaged upon arrival, contact us on WhatsApp within 48 hours for immediate replacement.
+              {product.isCombo
+                ? 'FREE delivery nationwide across Pakistan in 2–5 working days via Cash on Delivery. If damaged upon arrival, contact us on WhatsApp within 48 hours for immediate replacement.'
+                : `Nationwide Cash on Delivery across Pakistan in 2–5 working days. ${FREE_DELIVERY_COPY.detail} If damaged upon arrival, contact us on WhatsApp within 48 hours for immediate replacement.`}
             </p>
           </details>
         </div>
       </div>
+
+      {/* Mobile Sticky Add to Cart (Bundles only, shown only when main CTA scrolls out of view) */}
+      {product.isCombo && showMobileSticky && (
+        <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[var(--ns-line)] px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+          <div className="min-w-0">
+            <p className="text-[12px] font-semibold text-[var(--ns-ink)] truncate">
+              {product.name}
+            </p>
+            <p className="text-[14px] font-black text-[var(--ns-green)]">
+              {formatPKRWithDot(selectedVariant.price)} — FREE delivery
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            className="btn-primary !min-h-[44px] !px-5 text-[14px] font-semibold shrink-0 flex items-center gap-1.5"
+          >
+            <ShoppingBag className="w-4 h-4" />
+            <span>Add to cart</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }

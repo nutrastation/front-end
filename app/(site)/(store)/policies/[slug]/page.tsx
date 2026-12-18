@@ -23,8 +23,8 @@ const POLICIES: Record<
 
         <h2 className="text-[20px] font-bold text-[var(--ns-ink)] mt-4">Delivery Rates</h2>
         <ul className="list-disc pl-5 flex flex-col gap-2">
-          <li><strong>Free delivery on orders Rs 1,999+:</strong> Applies automatically across Pakistan.</li>
-          <li><strong>Orders below Rs 1,999:</strong> Standard nationwide delivery fee of Rs 250.</li>
+          <li><strong>Free delivery on orders Rs. 1,999+:</strong> Applies automatically across Pakistan.</li>
+          <li><strong>Orders below Rs. 1,999:</strong> Standard nationwide delivery fee of Rs. 250.</li>
         </ul>
 
         <h2 className="text-[20px] font-bold text-[var(--ns-ink)] mt-4">Delivery Timelines</h2>

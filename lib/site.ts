@@ -12,11 +12,11 @@ export const STORE_CONTACT = {
 } as const;
 
 export const FREE_DELIVERY_COPY = {
-  short: 'Free delivery on orders Rs 1,999+',
+  short: 'Free delivery on orders Rs. 1,999+',
   banner:
-    'Free delivery on orders Rs 1,999+ · Buy 4 products, get 1 free · Cash on Delivery across Pakistan',
+    'Free delivery on orders Rs. 1,999+ · Buy 4 products, get 1 free · Cash on Delivery across Pakistan',
   detail:
-    'Free delivery on orders Rs 1,999+ (Rs 250 flat delivery below Rs 1,999) · 2–5 working days nationwide.',
+    'Free delivery on orders Rs. 1,999+ (Rs. 250 flat delivery below Rs. 1,999) · 2–5 working days nationwide.',
 } as const;
 
 export const STORE_SOCIALS = [

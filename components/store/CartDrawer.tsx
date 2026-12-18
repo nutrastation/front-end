@@ -170,10 +170,10 @@ export function CartDrawer() {
                 <Truck className="w-4 h-4 shrink-0" />
                 <span>
                   {totals.freeDeliveryUnlocked
-                    ? 'Free delivery on orders Rs 1,999+ unlocked!'
-                    : `Add ${formatPKR(
+                    ? 'Delivery: FREE — Free delivery on orders Rs. 1,999+ unlocked!'
+                    : `Add Rs. ${new Intl.NumberFormat('en-PK').format(
                         totals.amountAwayFromFreeDelivery
-                      )} more for free delivery on orders Rs 1,999+`}
+                      )} more for FREE delivery`}
                 </span>
               </div>
               <div className="w-full h-[6px] bg-[#DAF0E5] rounded-full overflow-hidden">
@@ -344,16 +344,32 @@ export function CartDrawer() {
                 </div>
               )}
 
+              {/* Delivery row */}
+              <div className="flex items-center justify-between text-[14px]">
+                <span className="text-[var(--ns-muted)]">Delivery</span>
+                <span
+                  className={`font-semibold ${
+                    totals.shipping === 0
+                      ? 'text-[var(--ns-green)] uppercase text-[13px]'
+                      : 'text-[var(--ns-ink)]'
+                  }`}
+                >
+                  {totals.shipping === 0 ? 'FREE' : formatPKR(totals.shipping)}
+                </span>
+              </div>
+
               {/* Total */}
               <div className="flex items-center justify-between text-[17px] font-bold border-t border-[var(--ns-line)] pt-2.5">
-                <span>Estimated total</span>
+                <span>Total (COD)</span>
                 <span className="text-[20px] font-black text-[var(--ns-ink)]">
-                  {formatPKR(totals.afterDiscount)}
+                  {formatPKR(totals.total)}
                 </span>
               </div>
 
               <p className="text-[12.5px] text-[var(--ns-muted)] leading-tight">
-                Delivery calculated at checkout. Cash on Delivery available across Pakistan.
+                {totals.shipping === 0
+                  ? 'Delivery: FREE (orders Rs. 1,999+) · Cash on Delivery across Pakistan.'
+                  : 'Flat Rs. 250 delivery below Rs. 1,999 · Cash on Delivery across Pakistan.'}
               </p>
 
               {/* Primary Checkout Button */}
@@ -362,7 +378,7 @@ export function CartDrawer() {
                 onClick={closeCart}
                 className="w-full btn-primary !min-h-[52px] text-[16px] font-semibold"
               >
-                <span>Check out · {formatPKR(totals.afterDiscount)}</span>
+                <span>Check out · {formatPKR(totals.total)}</span>
                 <ArrowRight className="w-5 h-5" />
               </Link>
 

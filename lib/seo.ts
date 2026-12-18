@@ -29,7 +29,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
     h1: 'Beetroot Powder (Chukandar Powder)',
     urduName: 'Chukandar Powder',
     intro:
-      'Checking the beetroot powder price in Pakistan? NutraStation 100% organic Beetroot Powder (Chukandar Powder, 100g) is Rs. 799 with nationwide Cash on Delivery in 2–5 working days and free delivery on orders Rs 1,999+.',
+      'Checking the beetroot powder price in Pakistan? NutraStation 100% organic Beetroot Powder (Chukandar Powder, 100g) is Rs. 799 with nationwide Cash on Delivery in 2–5 working days and free delivery on orders Rs. 1,999+.',
     imageAlts: [
       'Beetroot powder price in Pakistan Rs 799 — NutraStation 100g Chukandar powder pouch',
       'Buy organic Chukandar beetroot powder online Pakistan for morning routine smoothie',
@@ -50,7 +50,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'What is the beetroot powder price in Pakistan (100g)?',
         answer:
-          'NutraStation Chukandar Powder (100g) is Rs. 799 in Pakistan (compare Rs. 999). When you buy beetroot powder online in Pakistan through our value combos—like The Everyday Energy Pack (Rs. 1,499) or 5 Roots of Wellness (Rs. 1,999)—you save even more.',
+          'NutraStation Chukandar Powder (100g) is Rs. 799 in Pakistan (compare Rs. 999). When you buy beetroot powder online in Pakistan through our value combos—like The Everyday Energy Pack (Rs. 1,999 with FREE delivery) or 5 Roots of Wellness (Rs. 2,499 with FREE delivery)—you save even more.',
       },
       {
         question: 'What does Beetroot Powder taste like if mixed in plain water?',
@@ -65,7 +65,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'How does Cash on Delivery (COD) work across Pakistan?',
         answer:
-          'We deliver nationwide to all cities in Pakistan within 2–5 working days via Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 flat delivery below Rs 1,999).',
+          'We deliver nationwide to all cities in Pakistan within 2–5 working days via Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs. 1,999+ (Rs. 250 flat delivery below Rs. 1,999).',
       },
       {
         question: 'How should I store Chukandar Powder and what is its shelf life?',
@@ -103,7 +103,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'What is the moringa capsules price in Pakistan (50 Capsules)?',
         answer:
-          'NutraStation Sohanjna Capsules (50 Capsules) cost Rs. 699 in Pakistan (original price Rs. 899). They are also included inside The Everyday Energy Pack (Rs. 1,499) and 5 Roots of Wellness (Rs. 1,999).',
+          'NutraStation Sohanjna Capsules (50 Capsules) cost Rs. 699 in Pakistan (original price Rs. 899). They are also included inside The Everyday Energy Pack (Rs. 1,999 with FREE delivery) and 5 Roots of Wellness (Rs. 2,499 with FREE delivery).',
       },
       {
         question: 'Do Sohanjna capsules have a bitter taste?',
@@ -118,7 +118,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'How does Cash on Delivery work across Pakistan?',
         answer:
-          'Orders ship nationwide within 2–5 working days via Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
+          'Orders ship nationwide within 2–5 working days via Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs. 1,999+ (Rs. 250 below Rs. 1,999).',
       },
       {
         question: 'How should I store Moringa Capsules and what is the expiry?',
@@ -161,7 +161,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'What is the haldi powder price in Pakistan (50g and 100g)?',
         answer:
-          'NutraStation Organic Turmeric Powder is Rs. 250 for 50g (compare Rs. 450) and Rs. 399 for 100g (compare Rs. 599). Free delivery applies on orders Rs 1,999+.',
+          'NutraStation Organic Turmeric Powder is Rs. 250 for 50g (compare Rs. 450) and Rs. 399 for 100g (compare Rs. 599). Free delivery applies on orders Rs. 1,999+.',
       },
       {
         question: 'Should I ask a doctor before taking daily haldi drinks?',
@@ -171,7 +171,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'How fast is Cash on Delivery for Organic Haldi in Pakistan?',
         answer:
-          'We dispatch nationwide after WhatsApp confirmation for 2–5 working day COD delivery. Free delivery on orders Rs 1,999+ (Rs 250 shipping below Rs 1,999).',
+          'We dispatch nationwide after WhatsApp confirmation for 2–5 working day COD delivery. Free delivery on orders Rs. 1,999+ (Rs. 250 shipping below Rs. 1,999).',
       },
       {
         question: 'How do I store Organic Turmeric Powder and how long does it last?',
@@ -188,7 +188,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
     h1: 'Ginger Powder (Adrak Powder)',
     urduName: 'Adrak Powder',
     intro:
-      'Check the ginger powder price in Pakistan: NutraStation pure dried Ginger Powder (Adrak Powder, 30g) is Rs. 499 with nationwide Cash on Delivery in 2–5 working days and free delivery on orders Rs 1,999+.',
+      'Check the ginger powder price in Pakistan: NutraStation pure dried Ginger Powder (Adrak Powder, 30g) is Rs. 499 with nationwide Cash on Delivery in 2–5 working days and free delivery on orders Rs. 1,999+.',
     imageAlts: [
       'Ginger powder price in Pakistan Rs 499 — NutraStation 30g Adrak powder pack',
       'Pure organic Adrak powder for adrak wali chai and daily wellness NutraStation',
@@ -209,7 +209,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'What is the adrak powder price in Pakistan (30g)?',
         answer:
-          'NutraStation Organic Ginger Powder (30g) is Rs. 499 in Pakistan (original price Rs. 699). It is also part of the 5 Roots of Wellness superfood bundle (Rs. 1,999 with free delivery).',
+          'NutraStation Organic Ginger Powder (30g) is Rs. 499 in Pakistan (original price Rs. 699). It is also part of the 5 Roots of Wellness superfood bundle (Rs. 2,499 with FREE delivery).',
       },
       {
         question: 'What does dried Ginger Powder taste like?',
@@ -224,7 +224,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'Is Cash on Delivery available across Pakistan?',
         answer:
-          'Yes! Cash on Delivery is available nationwide in 2–5 working days after WhatsApp order confirmation. Free delivery on orders Rs 1,999+ (Rs 250 flat shipping below Rs 1,999).',
+          'Yes! Cash on Delivery is available nationwide in 2–5 working days after WhatsApp order confirmation. Free delivery on orders Rs. 1,999+ (Rs. 250 flat shipping below Rs. 1,999).',
       },
       {
         question: 'How should I store Adrak Powder and what is its shelf life?',
@@ -276,7 +276,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'How does Cash on Delivery work across Pakistan?',
         answer:
-          'We deliver nationwide in 2–5 working days via Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
+          'We deliver nationwide in 2–5 working days via Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs. 1,999+ (Rs. 250 below Rs. 1,999).',
       },
       {
         question: 'How should I store Herbal Bliss Tea and what is its expiry?',
@@ -314,7 +314,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'What is the ubtan powder price in Pakistan (50g)?',
         answer:
-          'Dust Glow (50g) is Rs. 399 in Pakistan (original price Rs. 599), or save with all five masks in the 5 Shades of Glow Gift Box (Rs. 1,499).',
+          'Dust Glow (50g) is Rs. 399 in Pakistan (original price Rs. 599), or save with all five masks in the 5 Shades of Glow Gift Box (Rs. 1,999 with FREE delivery).',
       },
       {
         question: 'What does Dust Glow Ubtan smell and feel like? (External use only)',
@@ -329,7 +329,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'How fast is Cash on Delivery across Pakistan?',
         answer:
-          'Delivered nationwide within 2–5 working days via Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
+          'Delivered nationwide within 2–5 working days via Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs. 1,999+ (Rs. 250 below Rs. 1,999).',
       },
       {
         question: 'How should I store Dust Glow and what is its shelf life?',
@@ -367,7 +367,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'What is the multani mitti price in Pakistan (50g and 100g)?',
         answer:
-          'Earth Glow Pure Multani Mitti is Rs. 299 for 50g (compare Rs. 499) and Rs. 499 for 100g. It is also included inside the 5 Shades of Glow box (Rs. 1,499).',
+          'Earth Glow Pure Multani Mitti is Rs. 299 for 50g (compare Rs. 499) and Rs. 499 for 100g. It is also included inside the 5 Shades of Glow box (Rs. 1,999 with FREE delivery).',
       },
       {
         question: 'What does Earth Glow smell and feel like? (External use only)',
@@ -382,7 +382,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'How does Cash on Delivery work across Pakistan?',
         answer:
-          'Nationwide Cash on Delivery arrives in 2–5 working days after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
+          'Nationwide Cash on Delivery arrives in 2–5 working days after WhatsApp confirmation. Free delivery on orders Rs. 1,999+ (Rs. 250 below Rs. 1,999).',
       },
       {
         question: 'How should I store Multani Mitti and what is its expiry?',
@@ -425,7 +425,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'What is the beetroot face mask price in Pakistan (50g)?',
         answer:
-          'Beet Glow (50g) costs Rs. 399 in Pakistan (original price Rs. 599), and is also included in the 5 Shades of Glow gift box at Rs. 1,499.',
+          'Beet Glow (50g) costs Rs. 399 in Pakistan (original price Rs. 599), and is also included in the 5 Shades of Glow gift box at Rs. 1,999 with FREE delivery.',
       },
       {
         question: 'How do I use Beet Glow and what does it smell like? (External use only)',
@@ -440,7 +440,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'How fast is Cash on Delivery in Pakistan?',
         answer:
-          'We deliver across Pakistan in 2–5 working days on Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
+          'We deliver across Pakistan in 2–5 working days on Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs. 1,999+ (Rs. 250 below Rs. 1,999).',
       },
       {
         question: 'How should I store Beet Glow and what is the expiry?',
@@ -477,7 +477,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'What is the citrus face mask price in Pakistan (50g)?',
         answer:
-          'NutraStation Citrus Glow (50g) is Rs. 399 in Pakistan (compare Rs. 599), and is also included in the 5 Shades of Glow 5-mask box (Rs. 1,499).',
+          'NutraStation Citrus Glow (50g) is Rs. 399 in Pakistan (compare Rs. 599), and is also included in the 5 Shades of Glow 5-mask box (Rs. 1,999 with FREE delivery).',
       },
       {
         question: 'How do I apply Citrus Glow and what is its texture? (External use only)',
@@ -492,7 +492,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'How does Cash on Delivery work across Pakistan?',
         answer:
-          'Delivered nationwide within 2–5 working days via Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 flat rate below Rs 1,999).',
+          'Delivered nationwide within 2–5 working days via Cash on Delivery after WhatsApp confirmation. Free delivery on orders Rs. 1,999+ (Rs. 250 flat rate below Rs. 1,999).',
       },
       {
         question: 'How should Citrus Glow be stored and when does it expire?',
@@ -536,7 +536,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'What is the haldi face pack price in Pakistan (50g)?',
         answer:
-          'NutraStation Golden Glow Turmeric Face Mask (50g) is Rs. 399 in Pakistan (original price Rs. 599), or get it inside the 5 Shades of Glow box (Rs. 1,499).',
+          'NutraStation Golden Glow Turmeric Face Mask (50g) is Rs. 399 in Pakistan (original price Rs. 599), or get it inside the 5 Shades of Glow box (Rs. 1,999 with FREE delivery).',
       },
       {
         question: 'What does Golden Glow smell and feel like? (External use only)',
@@ -551,7 +551,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'How does Cash on Delivery work across Pakistan?',
         answer:
-          'Nationwide Cash on Delivery arrives in 2–5 working days after WhatsApp confirmation. Free delivery on orders Rs 1,999+ (Rs 250 below Rs 1,999).',
+          'Nationwide Cash on Delivery arrives in 2–5 working days after WhatsApp confirmation. Free delivery on orders Rs. 1,999+ (Rs. 250 below Rs. 1,999).',
       },
       {
         question: 'How should I store Golden Glow and what is its expiry?',
@@ -562,15 +562,15 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
   },
   'everyday-energy-pack': {
     title:
-      'Beetroot + Turmeric + Moringa Combo — Everyday Energy Pack Rs. 1,499 | NutraStation Pakistan',
+      'Beetroot + Turmeric + Moringa Combo — Everyday Energy Pack Rs. 1,999 | NutraStation Pakistan',
     description:
-      'Superfood bundle price in Pakistan: Beetroot (Chukandar) 100g + Turmeric (Haldi) 100g + Moringa (Sohanjna) 50 Capsules for Rs. 1,499. COD nationwide + reviews.',
+      'Superfood bundle price in Pakistan: Beetroot (Chukandar) 100g + Turmeric (Haldi) 100g + Moringa (Sohanjna) 50 Capsules for Rs. 1,999 with FREE delivery. COD nationwide + reviews.',
     h1: 'The Everyday Energy Pack (Beetroot, Haldi & Sohanjna Combo)',
     urduName: 'Chukandar, Haldi & Sohanjna Pack',
     intro:
-      'Shop our popular beetroot turmeric moringa combo in Pakistan for a superfood bundle price of Rs. 1,499 (save 21% off Rs. 1,897)—pairing Beetroot Powder (Chukandar) 100g, Organic Turmeric Powder (Haldi) 100g, and Moringa Capsules (Sohanjna) 50 Capsules with Cash on Delivery nationwide.',
+      'Shop our popular beetroot turmeric moringa combo in Pakistan for Rs. 1,999 with FREE delivery (save Rs. 498 / 20% off Rs. 2,497)—pairing Beetroot Powder (Chukandar) 100g, Organic Turmeric Powder (Haldi) 100g, and Moringa Capsules (Sohanjna) 50 Capsules with Cash on Delivery nationwide.',
     imageAlts: [
-      'Beetroot turmeric moringa combo Pakistan — Everyday Energy Pack Rs 1,499',
+      'Beetroot turmeric moringa combo Pakistan — Everyday Energy Pack Rs. 1,999 with FREE delivery',
       'Chukandar haldi and sohanjna superfood bundle morning routine NutraStation',
       'Included Chukandar Beetroot Powder 100g in Everyday Energy Pack',
       'Included Organic Haldi Turmeric Powder 100g in Everyday Energy Pack',
@@ -578,48 +578,43 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
     ],
     faqs: [
       {
+        question: 'Total kitna pay karna hai?',
+        answer: 'Sirf Rs. 1,999 (compare Rs. 2,497 — save Rs. 498 / 20%), delivery FREE, Cash on Delivery.',
+      },
+      {
+        question: 'Delivery kitne din mein?',
+        answer: '2-5 working days across all cities and towns in Pakistan.',
+      },
+      {
+        question: 'Payment kese?',
+        answer: 'Cash on Delivery, pay at your door.',
+      },
+      {
+        question: 'Product original/organic hai?',
+        answer: 'Sealed pouch, 100% organic herbs & roots, full ingredients listed with no artificial colours or preservatives.',
+      },
+      {
+        question: 'Order confirm kese hoga?',
+        answer: 'WhatsApp confirmation first, then dispatch within 24 hours.',
+      },
+      {
         question: 'Chukandar, haldi aur sohanjna combo roz kese use karein?',
         answer:
-          'For a simple daily routine: take 1–2 sohanjna (moringa) capsules with water after breakfast, mix 1 teaspoon chukandar (beetroot) powder into water, juice, or a smoothie once a day, and stir ½ teaspoon organic haldi (turmeric) into warm milk or meals in the evening.',
-      },
-      {
-        question: 'What is this superfood bundle price in Pakistan and what is inside?',
-        answer:
-          'The Everyday Energy Pack is Rs. 1,499 in Pakistan (worth Rs. 1,897 separately, saving 21%). Inside you get Beetroot Powder (Chukandar, 100g), Organic Turmeric Powder (Haldi, 100g), and Moringa Capsules (Sohanjna, 50 Capsules).',
-      },
-      {
-        question: 'What do the 3 items inside taste like?',
-        answer:
-          'Chukandar powder is mildly sweet and earthy (mix with lemon or honey in water/smoothie if it feels slightly karwa), haldi powder is warm and golden for milk or food, and sohanjna capsules are tasteless vegetarian capsules.',
-      },
-      {
-        question: 'Are there any safety precautions before using all three together?',
-        answer:
-          'All three items are 100% organic single-ingredient herbs with zero fillers. If you are pregnant, breastfeeding, taking any medication, or managing diabetes or another health condition, ask your doctor first.',
-      },
-      {
-        question: 'How does Cash on Delivery and shipping work?',
-        answer:
-          'Delivered across Pakistan in 2–5 working days via Cash on Delivery. Standard shipping is Rs 250, or add Rs 500+ to unlock free delivery on orders Rs 1,999+.',
-      },
-      {
-        question: 'How should I store the combo packs and what is the shelf life?',
-        answer:
-          'Seal each pouch tightly after use in a cool, dry cupboard away from moisture and sunlight. Shelf life is 12–18 months from the batch date on each pack.',
+          'Morning beetroot drink: 1 tsp Beetroot Powder in water, juice or smoothie; Haldi ½ tsp in warm milk or food; Moringa Capsules as directed on label (1–2 capsules with water). If you are pregnant, breastfeeding, taking any medication, or managing diabetes or another health condition, ask your doctor first.',
       },
     ],
   },
   '5-shades-of-glow': {
     title:
-      '5 Face Masks Gift Box (Ubtan, Multani Mitti, Haldi) Rs. 1,499 | NutraStation',
+      '5 Face Masks Gift Box (Ubtan, Multani Mitti, Haldi) Rs. 1,999 | NutraStation',
     description:
-      'Face mask gift box price in Pakistan is Rs. 1,499. Natural face mask set online (5 x 50g: Ubtan, Multani Mitti, Haldi, Beetroot, Citrus), COD nationwide + reviews.',
+      'Face mask gift box price in Pakistan is Rs. 1,999 with FREE delivery. Natural face mask set online (5 x 50g: Ubtan, Multani Mitti, Haldi, Beetroot, Citrus), COD nationwide + reviews.',
     h1: '5 Shades of Glow (5 Herbal Face Masks Gift Box)',
     urduName: '5 Face Masks Gift Box',
     intro:
-      'Compare the face mask gift box price in Pakistan: order the 5 Shades of Glow natural face mask set online in Pakistan for Rs. 1,499 (save 21% off Rs. 1,895)—including Dust Glow Ubtan, Earth Glow Multani Mitti, Golden Glow Haldi, Beet Glow, and Citrus Glow (5 × 50g) with Cash on Delivery.',
+      'Compare the face mask gift box price in Pakistan: order the 5 Shades of Glow natural face mask set online in Pakistan for Rs. 1,999 with FREE delivery (save Rs. 896 / 31% off Rs. 2,895)—including Dust Glow Ubtan, Earth Glow Multani Mitti, Golden Glow Haldi, Beet Glow, and Citrus Glow (5 × 50g) with Cash on Delivery.',
     imageAlts: [
-      'Face mask gift box price in Pakistan Rs 1,499 — 5 Shades of Glow set',
+      'Face mask gift box price in Pakistan Rs. 1,999 — 5 Shades of Glow set with FREE delivery',
       'Natural face mask set online Pakistan for glowing skin and oily skin routines',
     ],
     faqs: [
@@ -631,7 +626,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'What is the face mask gift box price in Pakistan?',
         answer:
-          'The 5 Shades of Glow Box (five 50g packs = 250g total) is Rs. 1,499 in Pakistan instead of Rs. 1,895 individually (21% bundle savings).',
+          'The 5 Shades of Glow Box (five 50g packs = 250g total) is Rs. 1,999 in Pakistan with FREE delivery instead of Rs. 2,895 individually (Save Rs. 896 / 31%).',
       },
       {
         question: 'What are these masks made of and how do they feel? (External use only)',
@@ -646,7 +641,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'How does Cash on Delivery work across Pakistan?',
         answer:
-          'Delivered nationwide within 2–5 working days via Cash on Delivery. Shipping is Rs 250 for the box alone, or unlock free delivery on orders Rs 1,999+ by adding one extra favourite.',
+          'Delivered nationwide within 2–5 working days via Cash on Delivery with FREE delivery included across Pakistan.',
       },
       {
         question: 'How should I store the 5 mask packs and when do they expire?',
@@ -657,15 +652,15 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
   },
   '5-roots-of-wellness': {
     title:
-      '5 Roots of Wellness Superfood Bundle Rs. 1,999 | NutraStation Pakistan',
+      '5 Roots of Wellness Superfood Bundle Rs. 2,499 | NutraStation Pakistan',
     description:
-      'Superfood gift box price in Pakistan is Rs. 1,999 with free delivery. Wellness bundle Pakistan COD: Haldi, Adrak, Chukandar, Sohanjna 50 Capsules & Herbal Tea.',
+      'Superfood gift box price in Pakistan is Rs. 2,499 with FREE delivery. Wellness bundle Pakistan COD: Haldi, Adrak, Chukandar, Sohanjna 50 Capsules & Herbal Tea.',
     h1: '5 Roots of Wellness (5 Superfoods & Herbs Gift Box)',
     urduName: '5 Organic Superfoods Bundle',
     intro:
-      'Check our superfood gift box price in Pakistan: the 5 Roots of Wellness bundle is Rs. 1,999 (save 33% off Rs. 2,995) with nationwide Cash on Delivery and free delivery on orders Rs. 1,999+—uniting Turmeric 50g, Ginger 30g, Beetroot 100g, Moringa 50 Capsules, and Herbal Bliss Tea 50g.',
+      'Check our superfood gift box price in Pakistan: the 5 Roots of Wellness bundle is Rs. 2,499 with FREE nationwide delivery (save Rs. 1,496 / 37% off Rs. 3,995)—uniting Turmeric, Ginger 30g, Beetroot 100g, Moringa 50 Capsules, and Herbal Bliss Tea 50g with Cash on Delivery.',
     imageAlts: [
-      'Superfood gift box price in Pakistan Rs 1,999 — 5 Roots of Wellness COD bundle',
+      'Superfood gift box price in Pakistan Rs. 2,499 — 5 Roots of Wellness COD bundle with FREE delivery',
       'Wellness bundle Pakistan COD morning and evening superfood routine NutraStation',
     ],
     faqs: [
@@ -677,7 +672,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'What is the superfood gift box price in Pakistan and does it get free delivery?',
         answer:
-          '5 Roots of Wellness is Rs. 1,999 in Pakistan (worth Rs. 2,995 separately—a 33% saving) and automatically qualifies for free delivery on orders Rs. 1,999+ nationwide.',
+          '5 Roots of Wellness is Rs. 2,499 in Pakistan (worth Rs. 3,995 separately — saving Rs. 1,496 / 37%) and includes FREE delivery nationwide via Cash on Delivery.',
       },
       {
         question: 'What do the 5 products inside taste like?',
@@ -692,7 +687,7 @@ export const PRODUCT_SEO: Record<string, ProductSeoConfig> = {
       {
         question: 'How does Cash on Delivery work across Pakistan?',
         answer:
-          'Orders dispatch within 24 hours after WhatsApp confirmation and reach all major cities and towns in Pakistan in 2–5 working days via COD—with free delivery on orders Rs. 1,999+ included.',
+          'Orders dispatch within 24 hours after WhatsApp confirmation and reach all major cities and towns in Pakistan in 2–5 working days via COD—with FREE delivery included nationwide.',
       },
       {
         question: 'How should I store the 5 packs and what is the shelf life?',
@@ -735,10 +730,10 @@ export const COLLECTION_SEO: Record<string, CollectionSeoConfig> = {
     title:
       'Organic Skincare & Superfood Combo Gift Boxes in Pakistan | NutraStation',
     description:
-      'Shop superfood bundle Pakistan & face mask gift box Pakistan: Everyday Energy Pack (Rs. 1,499), 5 Shades of Glow Face Mask Box (Rs. 1,499), and 5 Roots of Wellness (Rs. 1,999).',
+      'Shop superfood bundle Pakistan & face mask gift box Pakistan: Everyday Energy Pack (Rs. 1,999), 5 Shades of Glow Face Mask Box (Rs. 1,999), and 5 Roots of Wellness (Rs. 2,499). All with FREE delivery.',
     h1: 'Combos — Superfood Bundles & Face Mask Gift Boxes',
     bannerCopy:
-      'Save up to 33% on every superfood bundle in Pakistan and natural face mask gift box in Pakistan—packed fresh with nationwide Cash on Delivery and free delivery on orders Rs 1,999+.',
+      'Save up to 37% on every superfood bundle in Pakistan and natural face mask gift box in Pakistan—packed fresh with nationwide Cash on Delivery and free delivery on orders Rs. 1,999+.',
     canonicalPath: '/collections/combos',
   },
   nutracare: {
@@ -905,7 +900,7 @@ export const SITE_FAQS: { category: string; items: ProductFaqItem[] }[] = [
       {
         question: 'How do I qualify for free delivery?',
         answer:
-          'Free delivery on orders Rs 1,999+ nationwide! Orders below Rs 1,999 carry a flat Rs 250 nationwide shipping fee.',
+          'Free delivery on orders Rs. 1,999+ nationwide! Orders below Rs. 1,999 carry a flat Rs. 250 nationwide shipping fee.',
       },
       {
         question: 'How can I track my NutraStation order?',

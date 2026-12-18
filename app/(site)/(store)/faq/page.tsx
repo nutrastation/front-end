@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     absolute: 'Frequently Asked Questions (FAQ) — COD, Pricing & Usage | NutraStation Pakistan',
   },
   description:
-    'Answers to common questions about NutraStation organic skincare masks, beetroot powder, moringa capsules, haldi, Cash on Delivery nationwide, free delivery Rs 1,999+ & returns.',
+    'Answers to common questions about NutraStation organic skincare masks, beetroot powder, moringa capsules, haldi, Cash on Delivery nationwide, free delivery Rs. 1,999+ & returns.',
   alternates: {
     canonical: `${SITE_URL}/faq`,
   },
@@ -74,7 +74,7 @@ export default function FaqPage() {
             Frequently Asked Questions
           </h1>
           <p className="text-[16.5px] text-[var(--ns-muted-2)] mt-2 leading-relaxed">
-            Clear answers on Cash on Delivery across Pakistan, free delivery on orders Rs 1,999+, usage routines, medical safety guidance, and storage.
+            Clear answers on Cash on Delivery across Pakistan, free delivery on orders Rs. 1,999+, usage routines, medical safety guidance, and storage.
           </p>
           <div className="flex flex-wrap gap-3 mt-5">
             <Link href="/track-order" className="btn-primary !min-h-[44px] !px-6 text-[14px]">

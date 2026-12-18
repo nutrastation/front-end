@@ -293,9 +293,26 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
                     {/* Price & Action */}
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-[15px] sm:text-[16px] font-extrabold text-[var(--ns-ink)]">
-                        {formatPKR(product.variants[0].price)}
-                      </span>
+                      <div className="flex flex-col items-end">
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="text-[15px] sm:text-[16px] font-extrabold text-[var(--ns-ink)]">
+                            {formatPKR(product.variants[0].price)}
+                          </span>
+                          {product.variants[0].compareAtPrice &&
+                            product.variants[0].compareAtPrice > product.variants[0].price && (
+                              <span className="text-[12.5px] text-[var(--ns-muted)] line-through">
+                                {formatPKR(product.variants[0].compareAtPrice)}
+                              </span>
+                            )}
+                        </div>
+                        {product.isCombo &&
+                          product.variants[0].compareAtPrice &&
+                          product.variants[0].compareAtPrice > product.variants[0].price && (
+                            <span className="text-[11px] font-semibold text-[var(--ns-green)]">
+                              Save Rs. {new Intl.NumberFormat('en-PK').format(product.variants[0].compareAtPrice - product.variants[0].price)} ({Math.round(((product.variants[0].compareAtPrice - product.variants[0].price) / product.variants[0].compareAtPrice) * 100)}%)
+                            </span>
+                          )}
+                      </div>
                       <button
                         type="button"
                         onClick={(e) => handleQuickAdd(e, product)}

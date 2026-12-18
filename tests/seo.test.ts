@@ -25,11 +25,11 @@ const EXPECTED_PRODUCT_TITLES: Record<string, string> = {
   'golden-glow':
     'Haldi Face Mask 50g (Golden Glow) Price in Pakistan — Rs. 399 | NutraStation',
   'everyday-energy-pack':
-    'Beetroot + Turmeric + Moringa Combo — Everyday Energy Pack Rs. 1,499 | NutraStation Pakistan',
+    'Beetroot + Turmeric + Moringa Combo — Everyday Energy Pack Rs. 1,999 | NutraStation Pakistan',
   '5-shades-of-glow':
-    '5 Face Masks Gift Box (Ubtan, Multani Mitti, Haldi) Rs. 1,499 | NutraStation',
+    '5 Face Masks Gift Box (Ubtan, Multani Mitti, Haldi) Rs. 1,999 | NutraStation',
   '5-roots-of-wellness':
-    '5 Roots of Wellness Superfood Bundle Rs. 1,999 | NutraStation Pakistan',
+    '5 Roots of Wellness Superfood Bundle Rs. 2,499 | NutraStation Pakistan',
 };
 
 const EXPECTED_ROMAN_URDU_FAQS: Record<string, string[]> = {
@@ -43,7 +43,14 @@ const EXPECTED_ROMAN_URDU_FAQS: Record<string, string[]> = {
   'beet-glow': ['Chukandar chehre par lagane ke fayde kya hain?'],
   'citrus-glow': ['Citrus face mask ke fayde kya hain?'],
   'golden-glow': ['Haldi chehre par lagane ke fayde kya hain aur chehra peela ho jaye to kya karein?'],
-  'everyday-energy-pack': ['Chukandar, haldi aur sohanjna combo roz kese use karein?'],
+  'everyday-energy-pack': [
+    'Total kitna pay karna hai?',
+    'Delivery kitne din mein?',
+    'Payment kese?',
+    'Product original/organic hai?',
+    'Order confirm kese hoga?',
+    'Chukandar, haldi aur sohanjna combo roz kese use karein?',
+  ],
   '5-shades-of-glow': ['5 face masks haftay me kese use karein, konsa kab lagayein?'],
   '5-roots-of-wellness': ['5 Roots of Wellness roz kese use karein?'],
 };
