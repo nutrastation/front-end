@@ -455,7 +455,7 @@ export const PRODUCTS: Product[] = [
     howToUse:
       'Enjoy morning moringa capsules, afternoon beetroot juice, evening herbal bliss tea, and bedtime golden milk with organic turmeric.',
     ingredients:
-      'Turmeric Powder (50g), Ginger Powder (30g), Beetroot Powder (100g), Moringa Capsules (50 caps), Herbal Bliss Tea (50g).',
+      'Turmeric Powder (100g), Ginger Powder (30g), Beetroot Powder (100g), Moringa Capsules (50 caps), Herbal Bliss Tea (50g).',
     concerns: ['immunity', 'digestion', 'energy', 'golden-milk'],
     helpsWith: ['Immunity', 'Energy', 'Digestion', 'Detox', 'Wellness'],
     badge: 'Save 37%',

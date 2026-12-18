@@ -20,7 +20,7 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with NutraStation on WhatsApp"
-      className="fixed bottom-[22px] right-[22px] z-40 w-[58px] h-[58px] rounded-full bg-[var(--ns-whatsapp)] text-white flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-transform"
+      className="fixed bottom-[22px] [[data-ns-sticky-bar='true']_&]:bottom-[88px] md:[[data-ns-sticky-bar='true']_&]:bottom-[22px] right-[18px] sm:right-[22px] z-40 w-[54px] h-[54px] sm:w-[58px] sm:h-[58px] rounded-full bg-[var(--ns-whatsapp)] text-white flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all"
     >
       <MessageCircle className="w-8 h-8 fill-white stroke-none" />
     </a>

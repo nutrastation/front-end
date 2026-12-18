@@ -305,23 +305,29 @@ export default async function ProductPage({ params }: ProductPageProps) {
               Explore each full-size product included in this bundle:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
-              {includedProducts.map((item) => (
-                <Link
-                  key={item.id}
-                  href={`/products/${item.slug}`}
-                  className="flex items-center justify-between gap-3 rounded-[16px] bg-white border border-[var(--ns-line)] px-4 py-3 hover:border-[var(--ns-green)] transition-colors"
-                >
-                  <div>
-                    <p className="text-[14.5px] font-bold text-[var(--ns-ink)]">
-                      {item.name}
-                    </p>
-                    <p className="text-[12.5px] text-[var(--ns-muted)]">
-                      {item.variants[0]?.label} · {formatPKR(item.variants[0]?.price || 0)} separately
-                    </p>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-[var(--ns-green)] shrink-0" />
-                </Link>
-              ))}
+              {includedProducts.map((item) => {
+                const displayVariant =
+                  (item.slug === 'turmeric-powder'
+                    ? item.variants.find((v) => v.id === 'var-turmeric-100')
+                    : undefined) || item.variants[0];
+                return (
+                  <Link
+                    key={item.id}
+                    href={`/products/${item.slug}`}
+                    className="flex items-center justify-between gap-3 rounded-[16px] bg-white border border-[var(--ns-line)] px-4 py-3 hover:border-[var(--ns-green)] transition-colors"
+                  >
+                    <div>
+                      <p className="text-[14.5px] font-bold text-[var(--ns-ink)]">
+                        {item.name}
+                      </p>
+                      <p className="text-[12.5px] text-[var(--ns-muted)]">
+                        {displayVariant?.label} · {formatPKR(displayVariant?.price || 0)} separately
+                      </p>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-[var(--ns-green)] shrink-0" />
+                  </Link>
+                );
+              })}
             </div>
           </div>
         )}

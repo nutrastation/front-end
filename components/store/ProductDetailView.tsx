@@ -85,15 +85,43 @@ export function ProductDetailView({
 
   useEffect(() => {
     if (!product.isCombo || !ctaContainerRef.current) return;
-    const el = ctaContainerRef.current;
-    const observer = new IntersectionObserver(
+    const ctaEl = ctaContainerRef.current;
+    const footerEl = document.querySelector('footer');
+    let ctaVisible = true;
+    let footerVisible = false;
+
+    const syncSticky = () => {
+      const next = !ctaVisible && !footerVisible;
+      setShowMobileSticky(next);
+      document.body.dataset.nsStickyBar = next ? 'true' : 'false';
+    };
+
+    const ctaObserver = new IntersectionObserver(
       ([entry]) => {
-        setShowMobileSticky(!entry.isIntersecting);
+        ctaVisible = entry.isIntersecting;
+        syncSticky();
       },
       { threshold: 0.1 }
     );
-    observer.observe(el);
-    return () => observer.disconnect();
+    ctaObserver.observe(ctaEl);
+
+    let footerObserver: IntersectionObserver | null = null;
+    if (footerEl) {
+      footerObserver = new IntersectionObserver(
+        ([entry]) => {
+          footerVisible = entry.isIntersecting;
+          syncSticky();
+        },
+        { threshold: 0.01 }
+      );
+      footerObserver.observe(footerEl);
+    }
+
+    return () => {
+      ctaObserver.disconnect();
+      footerObserver?.disconnect();
+      delete document.body.dataset.nsStickyBar;
+    };
   }, [product.isCombo]);
 
   const onSelect = useCallback(() => {
